@@ -6,15 +6,16 @@ import AboutFeatureStrip from "@/components/about/AboutFeatureStrip";
 import AboutOriginStory from "@/components/about/AboutOriginStory";
 import AboutStatsStrip from "@/components/about/AboutStatsStrip";
 import AboutLiveProjects from "@/components/about/AboutLiveProjects";
+import AboutOperator from "@/components/about/AboutOperator";
 
 export const metadata: Metadata = {
   title: "소개",
   description:
-    "Side-Sync는 사이드 프로젝트 탐색·팀 매칭·검증된 워크스페이스·활동 확인서로 완주 경험을 커리어로 연결합니다. 팀 빌딩, 실시간 지원, 링크드인 연동 증명서까지 한 흐름으로 안내합니다.",
+    "Side-Sync는 아일 스튜디오(Aisle Studio)가 운영하는 사이드 프로젝트·단기 협업 플랫폼입니다. 팀 빌딩·완주 기록과 운영사 정보를 안내합니다.",
   openGraph: {
     title: "소개 | Side-Sync",
     description:
-      "여러분의 완주가 커리어가 되는 곳. 검증된 프로젝트, 실시간 팀 매칭, 활발한 커뮤니티와 Live Ecosystem 프로젝트를 만나 보세요.",
+      "아일 스튜디오가 운영하는 Side-Sync. 협업·완주 경험과 운영사(사업자) 정보를 확인하세요.",
     url: "https://sidesync.io/about",
     siteName: "Side-Sync",
     locale: "ko_KR",
@@ -29,6 +30,7 @@ export default function AboutPage() {
         <AboutHeroSplit />
         <AboutFeatureStrip />
         <AboutOriginStory />
+        <AboutOperator />
         <AboutStatsStrip />
         <AboutLiveProjects />
       </main>
