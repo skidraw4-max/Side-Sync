@@ -14,18 +14,17 @@ interface HeaderProps {
   variant?: "default" | "onboarding";
 }
 
-/** 랜딩·로그아웃 상태 네비 라벨 (벤토 시안: Homes, Explorer, …) */
+/** 공통 네비 — 일자리·공고·내 근무·소개 (공수는 전용 화면 후 노출) */
 const NAV_LINKS = {
   default: [
     { label: "일자리 찾기", href: "/explore" },
     { label: "공고 올리기", href: "/projects/create" },
     { label: "내 근무", href: "/dashboard" },
-    { label: "공수 관리", href: "/dashboard" },
-    { label: "About", href: "/about" },
+    { label: "소개", href: "/about" },
   ],
   onboarding: [
-    { label: "Process", href: "#" },
-    { label: "Support", href: "#" },
+    { label: "소개", href: "/about" },
+    { label: "일자리 찾기", href: "/explore" },
   ],
 };
 
@@ -260,12 +259,8 @@ export default function Header({ variant = "default" }: HeaderProps) {
           <Link href="/profile/edit" onClick={() => setDropdownOpen(false)} className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50">
             프로필 수정
           </Link>
-          <Link
-            href="/projects/create"
-            onClick={() => setDropdownOpen(false)}
-            className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50"
-          >
-            새 공고 올리기
+          <Link href="/projects" onClick={() => setDropdownOpen(false)} className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50">
+            내 공고·근무
           </Link>
           <button type="button" onClick={handleLogout} className="w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-slate-50">
             로그아웃
@@ -280,7 +275,7 @@ export default function Header({ variant = "default" }: HeaderProps) {
     if (variant === "onboarding") {
       return (
         <Link href="/login" className={signInButtonClass}>
-          Sign In
+          로그인
         </Link>
       );
     }
@@ -297,7 +292,7 @@ export default function Header({ variant = "default" }: HeaderProps) {
     }
     return (
       <Link href="/login" className={signInButtonClass}>
-        Sign In
+        로그인
       </Link>
     );
   };
@@ -314,21 +309,11 @@ export default function Header({ variant = "default" }: HeaderProps) {
         <div className="hidden h-5 w-40 animate-pulse rounded-xl bg-slate-100 md:block" aria-hidden />
       ) : isLoggedIn ? (
         <>
-          <Link href="/explore" className={navLinkClass}>
-            일자리 찾기
-          </Link>
-          <Link href="/projects/create" className={navLinkClass}>
-            공고 올리기
-          </Link>
-          <Link href="/dashboard" className={navLinkClass}>
-            내 근무
-          </Link>
-          <Link href="/dashboard" className={navLinkClass}>
-            공수 관리
-          </Link>
-          <Link href="/about" className={navLinkClass}>
-            About
-          </Link>
+          {NAV_LINKS.default.map(({ label, href }) => (
+            <Link key={label} href={href} className={navLinkClass}>
+              {label}
+            </Link>
+          ))}
         </>
       ) : (
         links.map(({ label, href }) => (
@@ -434,8 +419,8 @@ export default function Header({ variant = "default" }: HeaderProps) {
                 <Link href="/profile/edit" onClick={closeMobileMenu} className={mobileNavLinkClass}>
                   프로필 수정
                 </Link>
-                <Link href="/projects/create" onClick={closeMobileMenu} className={mobileNavLinkClass}>
-                  새 공고 올리기
+                <Link href="/projects" onClick={closeMobileMenu} className={mobileNavLinkClass}>
+                  내 공고·근무
                 </Link>
                 <button type="button" onClick={() => void handleLogout()} className={`${mobileNavLinkClass} w-full text-left`}>
                   로그아웃
@@ -450,7 +435,7 @@ export default function Header({ variant = "default" }: HeaderProps) {
                   onClick={closeMobileMenu}
                   className="text-sm font-medium text-slate-500 transition hover:text-[#2563EB]"
                 >
-                  Sign In
+                  로그인
                 </Link>
               </div>
             ) : null}

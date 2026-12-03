@@ -9,9 +9,9 @@ import CreateProjectFloatingButton from "@/components/CreateProjectFloatingButto
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
-  title: "내 프로젝트",
+  title: "내 공고·근무",
   description:
-    "내가 모집·참여 중인 사이드 프로젝트 목록을 확인하고 새 프로젝트를 만들거나 워크스페이스로 이동하세요.",
+    "내가 올린 시프트 공고와 참여 중인 근무를 확인하고, 새 공고를 올리거나 지원 현황을 관리하세요.",
   robots: { index: false, follow: true },
 };
 
@@ -39,10 +39,10 @@ export default async function ProjectsPage() {
         <div className="px-6 md:px-12 lg:px-24">
           <nav className="mb-8 text-sm text-gray-500">
             <Link href="/" className="hover:text-gray-700">
-              Home
+              홈
             </Link>
             <span className="mx-2">›</span>
-            <span className="text-gray-900">Projects</span>
+            <span className="text-gray-900">내 공고·근무</span>
           </nav>
         </div>
         <div className="mt-24">

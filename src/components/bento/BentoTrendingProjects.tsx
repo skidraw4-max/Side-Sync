@@ -84,11 +84,11 @@ export default function BentoTrendingProjects() {
       )}
 
       {isError && (
-        <p className="mt-4 text-sm text-red-200">프로젝트를 불러오지 못했습니다.</p>
+        <p className="mt-4 text-sm text-red-200">일자리를 불러오지 못했습니다.</p>
       )}
 
       {!isLoading && !isError && pageSlice.length === 0 && (
-        <p className="mt-6 text-sm text-white/85">표시할 프로젝트가 없습니다.</p>
+        <p className="mt-6 text-sm text-white/85">표시할 시프트가 없습니다.</p>
       )}
 
       {!isLoading && !isError && pageSlice.length > 0 && (

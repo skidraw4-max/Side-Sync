@@ -29,9 +29,9 @@ export default function MyProjectsSection() {
   return (
     <section className="px-6 md:px-12 lg:px-24">
       <div className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900">참여 중인 프로젝트</h2>
+        <h2 className="text-2xl font-bold text-gray-900">내 시프트·공고</h2>
         <p className="mt-1 text-sm text-gray-500">
-          내가 리드하거나 참여 중인 프로젝트입니다.
+          내가 올린 공고와 확정·참여 중인 근무입니다.
         </p>
       </div>
 
@@ -53,11 +53,11 @@ export default function MyProjectsSection() {
               <path d="M16 3.13a4 4 0 0 1 0 7.75" />
             </svg>
           }
-          title="아직 참여 중인 프로젝트가 없어요"
-          description="멋진 프로젝트에 지원하거나 직접 만들어보세요!"
+          title="아직 등록·참여 중인 시프트가 없어요"
+          description="일자리를 찾아 지원하거나, 필요한 인력을 공고로 올려 보세요."
           actions={[
-            { label: "프로젝트 탐색하기", href: "/projects", primary: true },
-            { label: "새 프로젝트 만들기", href: "/projects/create", primary: false },
+            { label: "일자리 찾기", href: "/explore", primary: true },
+            { label: "공고 올리기", href: "/projects/create", primary: false },
           ]}
         />
       )}

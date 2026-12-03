@@ -68,7 +68,7 @@ export default function CreateProjectPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) {
-      toast.error("프로젝트 제목을 입력해주세요.");
+      toast.error("공고 제목을 입력해주세요.");
       return;
     }
 
@@ -122,12 +122,12 @@ export default function CreateProjectPage() {
       }
 
       if (json.id) {
-        toast.success("프로젝트가 생성되었습니다!");
+        toast.success("시프트 공고가 등록되었습니다!");
         void queryClient.invalidateQueries({ queryKey: ["projects", "mine"] });
         router.push(`/projects/${json.id}`);
         router.refresh();
       } else {
-        toast.error("저장은 되었으나 결과를 확인할 수 없습니다. 프로젝트 목록을 확인해주세요.");
+        toast.error("저장은 되었으나 결과를 확인할 수 없습니다. 내 공고·근무 목록을 확인해 주세요.");
         router.push("/projects");
         router.refresh();
       }
@@ -152,23 +152,23 @@ export default function CreateProjectPage() {
       <main className="page-content-scale px-6 pb-16 pt-8 md:px-12 lg:px-24">
         <div className="mx-auto max-w-2xl">
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-gray-900">새 프로젝트 개설</h1>
+            <h1 className="text-2xl font-bold text-gray-900">시프트 공고 올리기</h1>
             <p className="mt-1 text-gray-500">
-              함께할 팀원을 찾고 멋진 프로젝트를 시작해보세요.
+              날짜·장소·시급을 정해 필요한 인력을 빠르게 모집하세요.
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-              <h2 className="text-lg font-semibold text-gray-900">프로젝트 정보</h2>
+              <h2 className="text-lg font-semibold text-gray-900">공고 정보</h2>
               <div className="mt-6 space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">프로젝트 제목</label>
+                  <label className="block text-sm font-medium text-gray-700">공고 제목</label>
                   <input
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    placeholder='예: 운동 기록 공유 서비스 "핏링크"'
+                    placeholder='예: 주말 물류센터 상하차 (오전)'
                     className="mt-1.5 w-full rounded-lg border border-gray-200 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
                   />
                 </div>
@@ -177,23 +177,23 @@ export default function CreateProjectPage() {
                   <textarea
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    placeholder="프로젝트의 핵심 가치를 한 줄로 설명해주세요"
+                    placeholder="업무 요약과 근무 조건을 한 줄로 적어 주세요"
                     rows={2}
                     className="mt-1.5 w-full resize-none rounded-lg border border-gray-200 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">상세 목표 및 내용</label>
+                  <label className="block text-sm font-medium text-gray-700">상세 업무·유의사항</label>
                   <textarea
                     value={goal}
                     onChange={(e) => setGoal(e.target.value)}
-                    placeholder="프로젝트를 시작하게 된 계기와 최종 목표에 대해 작성해주세요."
+                    placeholder="집합 장소, 복장, 자격, 업무 내용을 적어 주세요."
                     rows={5}
                     className="mt-1.5 w-full resize-y rounded-lg border border-gray-200 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">기술 스택</label>
+                  <label className="block text-sm font-medium text-gray-700">업종·태그</label>
                   <div className="mt-1.5 flex flex-wrap gap-2">
                     {techStack.map((tech) => (
                       <span
@@ -374,7 +374,7 @@ export default function CreateProjectPage() {
                 disabled={isLoading}
                 className="rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#1d4ed8] disabled:opacity-70"
               >
-                {isLoading ? "생성 중..." : "프로젝트 생성"}
+                {isLoading ? "등록 중..." : "공고 등록"}
               </button>
             </div>
           </form>

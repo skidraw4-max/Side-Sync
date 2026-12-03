@@ -100,8 +100,6 @@ export default function BentoWorkspaceKanban() {
 
   const { data: preview, isFetching: previewLoading } = useProjectKanbanPreview(selectedId);
 
-  const workspaceHref = selectedId ? `/projects/${selectedId}/workspace` : "/login";
-
   if (!userId) {
     return (
       <article
@@ -146,7 +144,7 @@ export default function BentoWorkspaceKanban() {
 
       <div className="mt-3">
         <label htmlFor="bento-workspace-project" className="sr-only">
-          워크스페이스 프로젝트 선택
+          공고·시프트 선택
         </label>
         {myLoading ? (
           <div className="h-10 animate-pulse rounded-xl bg-white/10" />
@@ -165,7 +163,7 @@ export default function BentoWorkspaceKanban() {
           </select>
         ) : (
           <p className="rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs text-white/80">
-            참여 중인 프로젝트가 없습니다. 프로젝트에 지원하거나 새로 만든 뒤 워크스페이스를 이용해 보세요.
+            표시할 공고가 없습니다. 시프트 공고를 올리거나 일자리에 지원한 뒤 근무 현황을 확인해 보세요.
           </p>
         )}
       </div>
@@ -205,10 +203,10 @@ export default function BentoWorkspaceKanban() {
       </div>
 
       <Link
-        href={myProjects && myProjects.length > 0 ? workspaceHref : "/projects/create"}
+        href={myProjects && myProjects.length > 0 ? `/projects/${selectedId}` : "/projects/create"}
         className="mt-4 inline-flex justify-center rounded-xl bg-white/10 py-2.5 text-center text-xs font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/[0.15]"
       >
-            공수 관리 시작하기
+        {myProjects && myProjects.length > 0 ? "공고 상세 보기" : "공고 올리기"}
       </Link>
     </article>
   );

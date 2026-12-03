@@ -5,7 +5,7 @@ export default function CreateProjectFloatingButton() {
     <Link
       href="/projects/create"
       className="fixed bottom-8 right-8 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#2563EB] text-white shadow-lg transition-all hover:bg-[#1d4ed8] hover:shadow-xl"
-      aria-label="프로젝트 만들기"
+      aria-label="시프트 공고 올리기"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

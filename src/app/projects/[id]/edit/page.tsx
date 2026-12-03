@@ -57,7 +57,7 @@ export default function EditProjectPage() {
 
       if (cancelled) return;
       if (error || !data) {
-        toast.error("프로젝트를 불러올 수 없습니다.");
+        toast.error("공고를 불러올 수 없습니다.");
         router.push("/projects");
         return;
       }
@@ -122,7 +122,7 @@ export default function EditProjectPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) {
-      toast.error("프로젝트 제목을 입력해주세요.");
+      toast.error("공고 제목을 입력해주세요.");
       return;
     }
 
@@ -159,7 +159,7 @@ export default function EditProjectPage() {
         return;
       }
 
-      toast.success("프로젝트가 저장되었습니다.");
+      toast.success("공고가 저장되었습니다.");
       void queryClient.invalidateQueries({ queryKey: ["projects", "mine"] });
       router.push(`/projects/${projectId}`);
       router.refresh();
@@ -189,16 +189,16 @@ export default function EditProjectPage() {
       <main className="page-content-scale px-6 pb-16 pt-8 md:px-12 lg:px-24">
         <div className="mx-auto max-w-2xl">
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-gray-900">프로젝트 수정</h1>
-            <p className="mt-1 text-gray-500">프로젝트 정보를 수정하고 저장합니다.</p>
+            <h1 className="text-2xl font-bold text-gray-900">공고 수정</h1>
+            <p className="mt-1 text-gray-500">시프트 공고 정보를 수정하고 저장합니다.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-              <h2 className="text-lg font-semibold text-gray-900">프로젝트 정보</h2>
+              <h2 className="text-lg font-semibold text-gray-900">공고 정보</h2>
               <div className="mt-6 space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">프로젝트 제목</label>
+                  <label className="block text-sm font-medium text-gray-700">공고 제목</label>
                   <input
                     type="text"
                     value={title}

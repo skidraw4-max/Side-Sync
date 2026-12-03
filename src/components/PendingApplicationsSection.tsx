@@ -172,7 +172,7 @@ export default function PendingApplicationsSection() {
     <>
       <section className="mt-14 px-6 md:px-12 lg:px-24">
         <div className="mb-8">
-          <h2 className="text-2xl font-bold text-gray-900">지원 대기 중인 프로젝트</h2>
+          <h2 className="text-2xl font-bold text-gray-900">지원 대기 중인 시프트</h2>
           <p className="mt-1 text-sm text-gray-500">
             리더 승인을 기다리는 지원입니다. 승인·거절된 지원은 여기에서 취소할 수 없습니다.
           </p>
@@ -204,9 +204,9 @@ export default function PendingApplicationsSection() {
                 <path d="M12 6v6l4 2" />
               </svg>
             }
-            title="지원 대기 중인 프로젝트가 없어요"
-            description="프로젝트에 지원하면 여기에 표시됩니다."
-            actions={[{ label: "프로젝트 탐색하기", href: "/projects", primary: true }]}
+            title="지원 대기 중인 시프트가 없어요"
+            description="일자리 찾기에서 시프트에 지원하면 여기에 표시됩니다."
+            actions={[{ label: "일자리 찾기", href: "/explore", primary: true }]}
           />
         )}
 

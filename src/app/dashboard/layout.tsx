@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "대시보드",
+  title: "내 근무",
   description:
-    "참여 중인 사이드 프로젝트, 지원 현황, 팀 알림을 Side-Sync 대시보드에서 한눈에 관리하세요.",
+    "지원·확정·완료된 시프트와 내가 올린 공고, 지원자 현황을 Side-Sync에서 한눈에 관리하세요.",
 };
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
