@@ -7,15 +7,15 @@ import { ADSENSE_CLIENT_ID, ADSENSE_SLOTS } from "@/lib/ads-config";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Side-Sync | 아이디어를 프로젝트로, 프로젝트를 결과물로",
+    absolute: "Side-Sync | 본업은 그대로, 새로운 프로젝트는 함께",
   },
   description:
-    "본업을 유지하면서 사이드 프로젝트를 수주하고, SideSync에서 함께할 사람을 만나 실제 결과물로 만들어 보세요. 탐색·지원·팀 빌딩·워크스페이스까지.",
+    "본업을 유지하면서 사이드 프로젝트를 시작하고, 함께할 동료를 만나 새로운 기회를 만드세요. 탐색·지원·팀 빌딩·워크스페이스까지.",
   alternates: {
     canonical: "https://sidesync.io",
   },
   openGraph: {
-    title: "Side-Sync | 좋은 아이디어를 함께 현실로",
+    title: "Side-Sync | 본업은 그대로, 새로운 프로젝트는 함께",
     description:
       "사이드 프로젝트 탐색부터 팀 빌딩, 협업 워크스페이스, 완주 기록까지. Side-Sync에서 함께 만드세요.",
     url: "https://sidesync.io",

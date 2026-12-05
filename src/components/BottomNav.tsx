@@ -16,7 +16,7 @@ const NAV_ITEMS = [
   },
   {
     label: "EXPLORE",
-    href: "/projects",
+    href: "/explore",
     icon: (active: boolean) => (
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={active ? "#2563EB" : "#6B7280"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="10" />

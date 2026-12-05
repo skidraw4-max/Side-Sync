@@ -6,8 +6,8 @@ import LandingSideShop from "@/components/landing/LandingSideShop";
 import LandingFinalCta from "@/components/landing/LandingFinalCta";
 
 /**
- * 메인 랜딩 리뉴얼 구성
- * Hero → Featured → How it works → Collaboration → Side Shop(준비중) → Final CTA
+ * 메인 랜딩 (와이어프레임)
+ * Hero → Discovery → How it works → Collaboration → Side Shop(축소) → Final CTA
  */
 export default function LandingHome() {
   return (
@@ -16,8 +16,8 @@ export default function LandingHome() {
       <LandingFeaturedProjects />
       <LandingHowItWorks />
       <LandingCollaboration />
-      <LandingSideShop />
       <LandingFinalCta />
+      <LandingSideShop />
     </>
   );
 }

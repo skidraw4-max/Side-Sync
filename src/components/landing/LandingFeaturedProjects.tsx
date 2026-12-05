@@ -13,42 +13,38 @@ function isSampleProject(project: ProjectWithId): boolean {
 }
 
 function FeaturedCard({ project }: { project: ProjectWithId }) {
-  const sample = isSampleProject(project);
-  const roles = project.techStack.slice(0, 4);
+  const roles = project.techStack.slice(0, 3);
   const statusLabel =
     project.recruitmentState === "closed"
       ? "완료"
       : project.recruitmentState === "full"
         ? "모집완료"
-        : "모집 중";
-  const href = sample || !project.id ? "/explore" : `/projects/${project.id}`;
+        : project.recruitmentState === "urgent"
+          ? "급구"
+          : "진행 중";
+  const roleLine =
+    roles.length > 0 ? `${roles.join(" · ")} 모집 · ${statusLabel}` : `역할 모집 · ${statusLabel}`;
 
   return (
     <Link
-      href={href}
+      href={`/projects/${project.id}`}
       className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-[0_4px_16px_rgba(15,23,42,0.06)] transition duration-200",
-        "hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_8px_24px_rgba(15,23,42,0.1)]"
+        "group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white transition duration-200",
+        "hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_8px_24px_rgba(15,23,42,0.08)]"
       )}
     >
       <div
         className={cn(
-          "relative flex h-44 items-center justify-center bg-gradient-to-br sm:h-52",
+          "relative flex h-40 items-center justify-center bg-gradient-to-br sm:h-44",
           project.gradient ?? "from-slate-200 via-blue-100 to-slate-300"
         )}
       >
-        <span className="text-4xl font-bold text-white/50" aria-hidden>
+        <span className="text-4xl font-bold text-white/45" aria-hidden>
           {project.title.slice(0, 1)}
         </span>
-        {sample ? (
-          <span className="absolute left-3 top-3 rounded-xl bg-[#0f2744]/85 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
-            SAMPLE
-          </span>
-        ) : (
-          <span className="absolute left-3 top-3 rounded-xl bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#2563EB] ring-1 ring-blue-100">
-            {statusLabel}
-          </span>
-        )}
+        <span className="absolute left-3 top-3 rounded-xl bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#2563EB] ring-1 ring-blue-100">
+          {statusLabel}
+        </span>
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-lg font-bold tracking-tight text-[#0f2744] group-hover:text-[#2563EB]">
@@ -57,34 +53,19 @@ function FeaturedCard({ project }: { project: ProjectWithId }) {
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">
           {project.description || "프로젝트 소개가 곧 업데이트됩니다."}
         </p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {roles.length > 0 ? (
-            roles.map((role) => (
-              <span
-                key={role}
-                className="rounded-xl bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700"
-              >
-                {role}
-              </span>
-            ))
-          ) : (
-            <span className="text-xs text-slate-400">역할 미정</span>
-          )}
-        </div>
-        <p className="mt-auto pt-4 text-xs font-medium text-slate-500">
-          {sample ? "화면 구성 예시 · 실제 모집 데이터가 아닙니다" : `협업 온도 ${project.mannerTemperature}`}
-        </p>
+        <p className="mt-auto pt-4 text-xs font-medium text-slate-500">{roleLine}</p>
       </div>
     </Link>
   );
 }
 
-/** FEATURED PROJECTS — DB 프로젝트 우선, 샘플은 SAMPLE 표기 */
+/** 02 PROJECT DISCOVERY — 실데이터만, 없으면 empty */
 export default function LandingFeaturedProjects() {
   const { data, isLoading, isError } = useProjects("");
-  const projects = useMemo(() => (data ?? []).slice(0, 6), [data]);
-  const showingOnlySamples =
-    projects.length > 0 && projects.every((p) => isSampleProject(p));
+  const projects = useMemo(() => {
+    const list = (data ?? []).filter((p) => !isSampleProject(p));
+    return list.slice(0, 6);
+  }, [data]);
 
   return (
     <section
@@ -92,23 +73,20 @@ export default function LandingFeaturedProjects() {
       aria-labelledby="featured-projects-heading"
     >
       <div className="mx-auto max-w-6xl">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2563EB]">
-          Featured Projects
-        </p>
         <h2
           id="featured-projects-heading"
-          className="mt-3 text-3xl font-bold tracking-tight text-[#0f2744] md:text-4xl"
+          className="text-3xl font-bold tracking-tight text-[#0f2744] md:text-4xl"
         >
-          함께 만들어 갈 프로젝트
+          지금 함께할 수 있는 프로젝트
         </h2>
         <p className="mt-3 max-w-2xl text-base text-slate-600">
-          다양한 아이디어와 기술이 만나 새로운 결과물을 만들어 갑니다.
+          모집 중인 사이드 프로젝트를 확인하고 바로 지원해 보세요.
         </p>
 
         {isLoading && (
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-80 animate-pulse rounded-xl bg-slate-100" />
+              <div key={i} className="h-72 animate-pulse rounded-xl bg-slate-100" />
             ))}
           </div>
         )}
@@ -120,28 +98,25 @@ export default function LandingFeaturedProjects() {
         )}
 
         {!isLoading && !isError && projects.length === 0 && (
-          <div className="mt-10 rounded-xl border border-dashed border-slate-200 bg-slate-50 px-6 py-12 text-center">
+          <div className="mt-10 rounded-xl border border-dashed border-slate-200 bg-[#F8FAFC] px-6 py-12 text-center">
             <p className="text-base font-semibold text-slate-800">아직 등록된 프로젝트가 없습니다</p>
-            <p className="mt-2 text-sm text-slate-500">첫 프로젝트를 등록하고 팀원을 모집해 보세요.</p>
+            <p className="mt-2 text-sm text-slate-500">
+              샘플 데이터 대신, 첫 프로젝트를 등록하고 함께할 사람을 모집해 보세요.
+            </p>
             <Link
               href="/projects/create"
               className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#2563EB] px-5 text-sm font-semibold text-white hover:bg-[#1d4ed8]"
             >
-              프로젝트 등록하기
+              프로젝트 등록
             </Link>
           </div>
         )}
 
         {!isLoading && !isError && projects.length > 0 && (
           <>
-            {showingOnlySamples ? (
-              <p className="mt-6 text-xs text-slate-500">
-                화면 구성 예시이며 실제 프로젝트 데이터가 아닙니다. (SAMPLE)
-              </p>
-            ) : null}
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {projects.map((project) => (
-                <FeaturedCard key={project.id ?? project.title} project={project} />
+                <FeaturedCard key={project.id} project={project} />
               ))}
             </div>
             <div className="mt-10 text-center">
