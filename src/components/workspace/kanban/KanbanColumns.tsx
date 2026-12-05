@@ -60,7 +60,7 @@ function columnTaskList(
           <div
             ref={provided.innerRef}
             {...provided.draggableProps}
-            className={snapshot.isDragging ? "rounded-xl shadow-lg ring-2 ring-[#2563EB]/30" : ""}
+            className={snapshot.isDragging ? "rounded-xl shadow-lg ring-2 ring-[#356AE6]/30" : ""}
           >
             <TaskCard
               task={task}
@@ -98,7 +98,7 @@ function columnAddButton(
     <button
       type="button"
       onClick={() => onAddTask(colId)}
-      className="mt-4 flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border-2 border-dashed border-gray-200 px-3 py-4 text-sm text-gray-500 transition-colors hover:border-gray-300 hover:text-gray-600"
+      className="mt-4 flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border-2 border-dashed border-[#2E425C] px-3 py-4 text-sm text-gray-500 transition-colors hover:border-gray-300 hover:text-slate-400"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -178,14 +178,14 @@ export default function KanbanColumns({
               >
                 {col.title}
               </span>
-              <span className="flex h-6 min-w-[24px] shrink-0 items-center justify-center rounded-full bg-gray-200 px-2 text-xs font-medium text-gray-600">
+              <span className="flex h-6 min-w-[24px] shrink-0 items-center justify-center rounded-full bg-gray-200 px-2 text-xs font-medium text-slate-400">
                 {col.tasks.length}
               </span>
             </div>
             <button
               type="button"
               onClick={() => onAddTask(col.id)}
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#2563EB] text-white hover:bg-[#1d4ed8]"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#356AE6] text-white hover:bg-[#2B5AD4]"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

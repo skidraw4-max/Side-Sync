@@ -103,7 +103,7 @@ export default function ProjectStats() {
         {[1, 2, 3].map((k) => (
           <div
             key={k}
-            className="flex flex-1 flex-col items-center gap-2 rounded-xl border border-slate-200/80 bg-white/60 px-5 py-4 shadow-sm backdrop-blur-sm"
+            className="flex flex-1 flex-col items-center gap-2 rounded-xl border border-[#2E425C]/80 bg-white/60 px-5 py-4 shadow-sm backdrop-blur-sm"
           >
             <Skeleton className="h-3 w-16" rounded="lg" />
             <Skeleton className="h-9 w-14" rounded="lg" />
@@ -126,10 +126,10 @@ export default function ProjectStats() {
           key={key}
           type="button"
           onClick={onStatClick}
-          className="group flex flex-1 flex-col items-center justify-center rounded-xl border border-slate-200/90 bg-white/70 px-5 py-4 shadow-sm backdrop-blur-sm transition hover:border-[#2563EB]/40 hover:bg-white hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+          className="group flex flex-1 flex-col items-center justify-center rounded-xl border border-[#2E425C]/90 bg-white/70 px-5 py-4 shadow-sm backdrop-blur-sm transition hover:border-[#356AE6]/40 hover:bg-[#1A2B42] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356AE6]"
         >
           <span className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</span>
-          <span className="mt-1 text-3xl font-bold tabular-nums text-[#2563EB] transition group-hover:text-[#1d4ed8]">
+          <span className="mt-1 text-3xl font-bold tabular-nums text-[#356AE6] transition group-hover:text-[#2B5AD4]">
             {value}
           </span>
           <span className="mt-1 text-[11px] text-slate-400">프로젝트 보기</span>

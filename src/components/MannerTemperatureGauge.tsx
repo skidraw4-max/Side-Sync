@@ -42,7 +42,7 @@ export default function MannerTemperatureGauge({
     <div className="relative flex flex-col items-center">
       {!showArcOnly && honorName ? (
         <div className="mb-3 w-full text-center">
-          <p className="text-lg font-bold text-[#2563EB]">{honorName}</p>
+          <p className="text-lg font-bold text-[#356AE6]">{honorName}</p>
           {honorTagline ? (
             <p className="mt-0.5 text-xs font-medium text-slate-500">{honorTagline}</p>
           ) : null}
@@ -50,7 +50,7 @@ export default function MannerTemperatureGauge({
             <p className="mt-2 text-xs font-medium text-blue-700/90">{percentileHint}</p>
           ) : null}
           {honorEncouragement ? (
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">{honorEncouragement}</p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-400">{honorEncouragement}</p>
           ) : null}
         </div>
       ) : null}
@@ -62,7 +62,7 @@ export default function MannerTemperatureGauge({
           <defs>
             <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#93c5fd" />
-              <stop offset="100%" stopColor="#2563EB" />
+              <stop offset="100%" stopColor="#356AE6" />
             </linearGradient>
           </defs>
           <path
@@ -91,15 +91,15 @@ export default function MannerTemperatureGauge({
 
         {!showArcOnly ? (
           <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-baseline gap-1">
-            <span className="text-3xl font-bold tabular-nums text-[#2563EB]">{value}</span>
-            <span className="text-lg font-semibold text-[#2563EB]">°C</span>
+            <span className="text-3xl font-bold tabular-nums text-[#356AE6]">{value}</span>
+            <span className="text-lg font-semibold text-[#356AE6]">°C</span>
           </div>
         ) : null}
       </div>
 
-      <p className="mt-4 text-center text-sm text-gray-600">
+      <p className="mt-4 text-center text-sm text-slate-400">
         팀원 피드백 기준{" "}
-        <span className="font-semibold text-[#1d4ed8]">{positiveRate}</span> 긍정 반응으로 집계됩니다.
+        <span className="font-semibold text-[#2B5AD4]">{positiveRate}</span> 긍정 반응으로 집계됩니다.
       </p>
     </div>
   );

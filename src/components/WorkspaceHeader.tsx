@@ -13,10 +13,10 @@ export default function WorkspaceHeader({ activeNav = "notices" }: WorkspaceHead
   ];
 
   return (
-    <header className="flex items-center justify-between border-b border-gray-100 bg-white px-8 py-4">
+    <header className="flex items-center justify-between border-b border-[#2E425C] bg-[#1A2B42] px-8 py-4">
       <Link href="/workspace/files" className="flex items-center gap-0.5">
         <BrandLogoMark size={77} />
-        <span className="text-xl font-semibold text-gray-800">Side-Sync Workspace</span>
+        <span className="text-xl font-semibold text-[#E2E8F0]">Side-Sync Workspace</span>
       </Link>
       <nav className="flex items-center gap-8">
         {navItems.map((item) => {
@@ -27,8 +27,8 @@ export default function WorkspaceHeader({ activeNav = "notices" }: WorkspaceHead
               href={item.href}
               className={`text-sm font-medium transition-colors ${
                 isActive
-                  ? "text-[#2563EB] border-b-2 border-[#2563EB] pb-0.5"
-                  : "text-gray-600 hover:text-gray-900"
+                  ? "text-[#356AE6] border-b-2 border-[#356AE6] pb-0.5"
+                  : "text-slate-400 hover:text-[#F3F5F8]"
               }`}
             >
               {item.label}

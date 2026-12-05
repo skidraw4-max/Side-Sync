@@ -12,7 +12,7 @@ export default function TasksAccessDeniedRedirect({ projectId }: { projectId: st
   }, [projectId, router]);
 
   return (
-    <div className="flex min-h-[40vh] items-center justify-center text-sm text-slate-600">
+    <div className="flex min-h-[40vh] items-center justify-center text-sm text-slate-400">
       권한 확인 중입니다...
     </div>
   );

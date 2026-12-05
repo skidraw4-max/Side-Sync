@@ -1,70 +1,69 @@
-/** 04 COLLABORATION — 구현된 워크스페이스 기능 + UI 목업 */
+/** Collaboration — 구현된 기능만 + 워크스페이스 UI 목업 */
 export default function LandingCollaboration() {
   return (
     <section
-      className="border-b border-slate-200/80 bg-white px-4 py-16 md:px-8 md:py-20 lg:px-12"
+      className="border-y border-[#2E425C]/80 bg-[#1A2B42] px-4 py-10 md:px-6 md:py-12 lg:px-8"
       aria-labelledby="collaboration-heading"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <div className="mx-auto grid max-w-[1200px] items-center gap-8 lg:grid-cols-2 lg:gap-12">
         <div>
           <h2
             id="collaboration-heading"
-            className="text-3xl font-bold tracking-tight text-[#0f2744] md:text-4xl"
+            className="text-xl font-bold tracking-tight text-[#F3F5F8] md:text-[1.5rem]"
           >
-            혼자보다 함께할 때
+            팀이 모이면,
             <br />
-            더 큰 가능성
+            바로 협업이 시작됩니다
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-slate-600">
-            기획, 디자인, 개발 등 서로 다른 역량을 가진 사람들이 만나 하나의 결과물을 만들어 갑니다.
-            팀이 모이면 전용 워크스페이스에서 업무·공지·채팅으로 협업을 이어갈 수 있습니다.
+          <p className="mt-3 text-sm leading-relaxed text-slate-400">
+            지원과 수락으로 사람이 모이면, 칸반·공지·채팅이 있는 워크스페이스에서 함께 일합니다.
           </p>
-          <ul className="mt-6 space-y-2 text-sm text-slate-700">
-            <li className="flex gap-2">
-              <span className="font-semibold text-[#2563EB]">·</span>
-              지원·수락으로 역할별 팀 구성
+          <ul className="mt-5 space-y-2 text-sm text-slate-300">
+            <li>
+              <span className="font-semibold text-[#356AE6]">지원·수락</span>
+              <span className="text-slate-400"> — </span>
+              역할별 모집과 팀 구성
             </li>
-            <li className="flex gap-2">
-              <span className="font-semibold text-[#2563EB]">·</span>
-              칸반·공지·채팅 워크스페이스
+            <li>
+              <span className="font-semibold text-[#356AE6]">워크스페이스</span>
+              <span className="text-slate-400"> — </span>
+              칸반·공지·채팅
             </li>
-            <li className="flex gap-2">
-              <span className="font-semibold text-[#2563EB]">·</span>
-              완주 후 활동 확인서 기록
+            <li>
+              <span className="font-semibold text-[#356AE6]">완주 기록</span>
+              <span className="text-slate-400"> — </span>
+              활동 확인서
             </li>
           </ul>
         </div>
 
-        <div
-          className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 shadow-[0_8px_28px_rgba(15,23,42,0.06)]"
-          aria-hidden
-        >
-          <div className="flex items-center justify-between border-b border-slate-200/80 pb-3">
-            <p className="text-sm font-bold text-[#0f2744]">Workspace</p>
-            <div className="flex gap-1.5">
+        <div className="rounded-xl border border-[#2E425C] bg-[#0F1A2A] p-3.5" aria-hidden>
+          <div className="flex items-center justify-between border-b border-[#2E425C]/80 pb-2.5">
+            <p className="text-sm font-bold text-[#F3F5F8]">Workspace</p>
+            <div className="flex gap-1">
               {["Tasks", "Board", "Notices"].map((tab) => (
                 <span
                   key={tab}
-                  className="rounded-lg bg-white px-2 py-1 text-[10px] font-medium text-slate-600 ring-1 ring-slate-200"
+                  className="rounded-lg bg-[#1A2B42] px-2 py-1 text-[10px] font-medium text-slate-400 ring-1 ring-[#2E425C]"
                 >
                   {tab}
                 </span>
               ))}
             </div>
           </div>
-          <div className="mt-3 grid grid-cols-3 gap-2">
+          <div className="mt-2.5 grid grid-cols-3 gap-2">
             {[
-              { name: "할 일", cards: ["요구사항 정리", "디자인 시안"] },
+              { name: "할 일", cards: ["요구사항 정리", "시안 공유"] },
               { name: "진행 중", cards: ["API 연동"] },
               { name: "완료", cards: ["킥오프"] },
             ].map((col) => (
-              <div key={col.name} className="rounded-xl bg-white p-2 ring-1 ring-slate-100">
-                <p className="px-1 text-[11px] font-semibold text-slate-500">{col.name}</p>
-                <div className="mt-2 space-y-1.5">
+              <div key={col.name} className="rounded-xl bg-[#1A2B42] p-2 ring-1 ring-[#2E425C]">
+                <p className="text-[11px] font-semibold text-slate-400">{col.name}</p>
+                <div className="mt-1.5 space-y-1.5">
                   {col.cards.map((card) => (
                     <div
                       key={card}
-                      className="rounded-lg bg-[#F8FAFC] px-2 py-2 text-[11px] font-medium text-[#0f2744] ring-1 ring-slate-100"
+                      className="rounded-lg bg-[#0F1A2A] px-2 py-1.5 text-[11px] font-medium text-[#F3F5F8]"
                     >
                       {card}
                     </div>

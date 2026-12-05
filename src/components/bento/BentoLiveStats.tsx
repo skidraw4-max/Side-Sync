@@ -100,12 +100,12 @@ export default function BentoLiveStats({ scrollTargetId = "home-project-cards" }
 
   return (
     <article
-      className="flex h-full flex-col rounded-xl border border-slate-200/90 bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.08)]"
+      className="flex h-full flex-col rounded-xl border border-[#2E425C]/90 bg-[#1A2B42] p-6 shadow-[0_4px_24px_rgba(15,23,42,0.08)]"
       aria-labelledby="bento-livestats-heading"
     >
       <h2
         id="bento-livestats-heading"
-        className="text-xs font-bold uppercase tracking-[0.16em] text-slate-900 md:text-sm"
+        className="text-xs font-bold uppercase tracking-[0.16em] text-[#F3F5F8] md:text-sm"
       >
         오늘의 시프트 현황
       </h2>
@@ -132,7 +132,7 @@ export default function BentoLiveStats({ scrollTargetId = "home-project-cards" }
                 <IconRecruiting className="h-6 w-6" />
               </span>
               <p className="flex flex-wrap items-baseline gap-x-1.5 text-base leading-none">
-                <span className="font-semibold text-slate-800">모집 중 시프트:</span>
+                <span className="font-semibold text-[#E2E8F0]">모집 중 시프트:</span>
                 <span className="text-3xl font-bold tabular-nums text-[#1e3a5f]" data-stat="recruiting">
                   {recruiting}
                 </span>
@@ -143,14 +143,14 @@ export default function BentoLiveStats({ scrollTargetId = "home-project-cards" }
             <button
               type="button"
               onClick={scrollToCards}
-              className="flex w-full items-center gap-3 rounded-xl text-left transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-300"
+              className="flex w-full items-center gap-3 rounded-xl text-left transition hover:bg-[#223550] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-300"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-200 text-slate-600">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-200 text-slate-400">
                 <IconInProgress className="h-6 w-6" />
               </span>
               <p className="flex flex-wrap items-baseline gap-x-1.5 text-base leading-none">
-                <span className="font-semibold text-slate-800">진행 중 근무:</span>
-                <span className="text-3xl font-bold tabular-nums text-[#2563eb]" data-stat="inProgress">
+                <span className="font-semibold text-[#E2E8F0]">진행 중 근무:</span>
+                <span className="text-3xl font-bold tabular-nums text-[#356AE6]" data-stat="inProgress">
                   {inProgress}
                 </span>
               </p>
@@ -166,7 +166,7 @@ export default function BentoLiveStats({ scrollTargetId = "home-project-cards" }
                 <IconCompleted className="h-9 w-9" />
               </span>
               <p className="flex flex-wrap items-baseline gap-x-1.5 text-base leading-none">
-                <span className="font-semibold text-slate-800">완료된 근무:</span>
+                <span className="font-semibold text-[#E2E8F0]">완료된 근무:</span>
                 <span className="text-3xl font-bold tabular-nums text-emerald-600" data-stat="completed">
                   {completed}
                 </span>

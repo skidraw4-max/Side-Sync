@@ -228,15 +228,15 @@ export default function ChatRoom({
         <div key={m.id}>
           {showDateDivider && (
             <div className="my-6 flex justify-center">
-              <span className="rounded-full bg-gray-200 px-4 py-1.5 text-xs font-medium text-gray-600">
+              <span className="rounded-full bg-gray-200 px-4 py-1.5 text-xs font-medium text-slate-400">
                 {dateLabel}
               </span>
             </div>
           )}
           <div className="my-5 flex justify-center">
-            <div className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+            <div className="w-full max-w-md rounded-xl border border-[#2E425C] bg-[#1A2B42] p-4 shadow-sm">
               <div className="mb-2 flex items-center justify-between">
-                <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#2563EB]">
+                <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#356AE6]">
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                     <polyline points="14 2 14 8 20 8" />
@@ -249,13 +249,13 @@ export default function ChatRoom({
                   System • {formatMessageTime(m.created_at)}
                 </span>
               </div>
-              <p className="mb-3 text-sm text-gray-700">
+              <p className="mb-3 text-sm text-slate-300">
                 {notification.message}
               </p>
               <div className="flex justify-end">
                 <Link
                   href={`/projects/${projectId}/workspace/tasks`}
-                  className="text-sm font-medium text-[#2563EB] hover:underline"
+                  className="text-sm font-medium text-[#356AE6] hover:underline"
                 >
                   업무 보기 →
                 </Link>
@@ -272,7 +272,7 @@ export default function ChatRoom({
       <div key={m.id}>
         {showDateDivider && (
           <div className="my-6 flex justify-center">
-            <span className="rounded-full bg-gray-200 px-4 py-1.5 text-xs font-medium text-gray-600">
+            <span className="rounded-full bg-gray-200 px-4 py-1.5 text-xs font-medium text-slate-400">
               {dateLabel}
             </span>
           </div>
@@ -287,7 +287,7 @@ export default function ChatRoom({
                   className="h-9 w-9 rounded-full object-cover"
                 />
               ) : (
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-300 text-sm font-medium text-gray-600">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-300 text-sm font-medium text-slate-400">
                   {(m.author.fullName?.[0] ?? "?").toUpperCase()}
                 </div>
               )}
@@ -302,8 +302,8 @@ export default function ChatRoom({
             <div
               className={`rounded-2xl px-4 py-2.5 ${
                 isMe
-                  ? "bg-[#2563EB] text-white"
-                  : "bg-gray-200 text-gray-900"
+                  ? "bg-[#356AE6] text-white"
+                  : "bg-gray-200 text-[#F3F5F8]"
               }`}
             >
               <p className="whitespace-pre-wrap break-words text-sm">{m.content}</p>
@@ -321,7 +321,7 @@ export default function ChatRoom({
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-medium text-white hover:bg-[#1d4ed8]"
+          className="rounded-lg bg-[#356AE6] px-4 py-2 text-sm font-medium text-white hover:bg-[#2B5AD4]"
         >
           새로고침
         </button>
@@ -331,10 +331,10 @@ export default function ChatRoom({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-white">
-        <header className="flex shrink-0 flex-col gap-3 border-b border-gray-100 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-[#1A2B42]">
+        <header className="flex shrink-0 flex-col gap-3 border-b border-[#2E425C] bg-[#1A2B42] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4">
           <div>
-            <h1 className="text-lg font-semibold text-gray-900">
+            <h1 className="text-lg font-semibold text-[#F3F5F8]">
               # {channelSlug}
             </h1>
             <p className="text-sm text-gray-500">
@@ -354,7 +354,7 @@ export default function ChatRoom({
                 ) : (
                   <div
                     key={m.id}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-gray-300 text-xs font-medium text-gray-600"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-gray-300 text-xs font-medium text-slate-400"
                   >
                     {(m.fullName?.[0] ?? "?").toUpperCase()}
                   </div>
@@ -367,7 +367,7 @@ export default function ChatRoom({
                 placeholder="Search in chat..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full max-w-[12rem] rounded-lg border border-gray-200 bg-gray-50 py-2 pl-9 pr-3 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 sm:w-48"
+                className="w-full max-w-[12rem] rounded-lg border border-[#2E425C] bg-[#223550] py-2 pl-9 pr-3 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 sm:w-48"
               />
               <svg
                 className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
@@ -378,7 +378,7 @@ export default function ChatRoom({
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             </div>
-            <button type="button" className="rounded-lg p-2 text-gray-500 hover:bg-gray-100" aria-label="옵션">
+            <button type="button" className="rounded-lg p-2 text-gray-500 hover:bg-[#223550]" aria-label="옵션">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="12" r="1" />
                 <circle cx="12" cy="5" r="1" />
@@ -395,7 +395,7 @@ export default function ChatRoom({
         >
           {filteredMessages.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center py-16 text-center">
-              <p className="text-lg font-medium text-gray-700">
+              <p className="text-lg font-medium text-slate-300">
                 팀원들과 첫 인사를 나눠보세요! 👋
               </p>
             </div>
@@ -407,9 +407,9 @@ export default function ChatRoom({
           )}
         </div>
 
-        <div className="shrink-0 border-t border-gray-100 bg-white p-4">
-          <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm">
-            <button type="button" className="rounded-lg p-2 text-gray-500 hover:bg-gray-50" aria-label="Add">
+        <div className="shrink-0 border-t border-[#2E425C] bg-[#1A2B42] p-4">
+          <div className="flex items-center gap-3 rounded-xl border border-[#2E425C] bg-[#1A2B42] px-4 py-3 shadow-sm">
+            <button type="button" className="rounded-lg p-2 text-gray-500 hover:bg-[#223550]" aria-label="Add">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <line x1="12" y1="5" x2="12" y2="19" />
                 <line x1="5" y1="12" x2="19" y2="12" />
@@ -421,9 +421,9 @@ export default function ChatRoom({
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="메시지를 입력하세요..."
-              className="min-h-[40px] flex-1 bg-transparent text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none"
+              className="min-h-[40px] flex-1 bg-transparent text-sm text-[#F3F5F8] placeholder:text-gray-500 focus:outline-none"
             />
-            <button type="button" className="rounded-lg p-2 text-gray-500 hover:bg-gray-50" aria-label="Emoji">
+            <button type="button" className="rounded-lg p-2 text-gray-500 hover:bg-[#223550]" aria-label="Emoji">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="12" r="10" />
                 <path d="M8 14s1.5 2 4 2 4-2 4-2" />
@@ -435,7 +435,7 @@ export default function ChatRoom({
               type="button"
               onClick={handleSend}
               disabled={!inputValue.trim() || isSending}
-              className="flex items-center justify-center rounded-lg bg-[#2563EB] p-2.5 text-white hover:bg-[#1d4ed8] disabled:opacity-50"
+              className="flex items-center justify-center rounded-lg bg-[#356AE6] p-2.5 text-white hover:bg-[#2B5AD4] disabled:opacity-50"
               aria-label="Send"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -447,11 +447,11 @@ export default function ChatRoom({
         </div>
       </div>
 
-      <aside className="hidden w-64 shrink-0 border-l border-gray-200 bg-[#FAFAFA] md:block">
+      <aside className="hidden w-64 shrink-0 border-l border-[#2E425C] bg-[#FAFAFA] md:block">
         <div className="p-4">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-gray-900">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-[#F3F5F8]">
             Active Members
-            <span className="rounded-full bg-gray-200 px-2 py-0.5 text-xs font-medium text-gray-600">
+            <span className="rounded-full bg-gray-200 px-2 py-0.5 text-xs font-medium text-slate-400">
               {teamMembers.length}
             </span>
           </h2>
@@ -466,14 +466,14 @@ export default function ChatRoom({
                   {m.avatarUrl ? (
                     <img src={m.avatarUrl} alt="" className="h-8 w-8 rounded-full object-cover" />
                   ) : (
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-300 text-xs font-medium text-gray-600">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-300 text-xs font-medium text-slate-400">
                       {(m.fullName?.[0] ?? "?").toUpperCase()}
                     </div>
                   )}
                   <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[#FAFAFA] bg-green-500" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-gray-900">{m.fullName ?? "Unknown"}</p>
+                  <p className="truncate text-sm font-medium text-[#F3F5F8]">{m.fullName ?? "Unknown"}</p>
                   <p className="text-xs uppercase text-gray-500">{m.role ?? "Member"}</p>
                 </div>
               </div>
@@ -491,13 +491,13 @@ export default function ChatRoom({
                     {m.avatarUrl ? (
                       <img src={m.avatarUrl} alt="" className="h-8 w-8 rounded-full object-cover grayscale" />
                     ) : (
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-300 text-xs font-medium text-gray-600">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-300 text-xs font-medium text-slate-400">
                         {(m.fullName?.[0] ?? "?").toUpperCase()}
                       </div>
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-gray-700">{m.fullName ?? "Unknown"}</p>
+                    <p className="truncate text-sm font-medium text-slate-300">{m.fullName ?? "Unknown"}</p>
                     <p className="text-xs text-gray-500">Offline</p>
                   </div>
                 </div>
@@ -505,11 +505,11 @@ export default function ChatRoom({
             </div>
           )}
 
-          <div className="mt-6 rounded-xl border-2 border-dashed border-[#2563EB]/30 bg-[#2563EB]/5 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+          <div className="mt-6 rounded-xl border-2 border-dashed border-[#356AE6]/30 bg-[#356AE6]/5 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#356AE6]">
               Project Tip
             </p>
-            <p className="mt-2 text-sm text-gray-700">
+            <p className="mt-2 text-sm text-slate-300">
               Use <code className="rounded bg-gray-200 px-1 py-0.5 font-mono text-xs">/tasks</code> to quickly view and manage project tasks from the chat.
             </p>
           </div>

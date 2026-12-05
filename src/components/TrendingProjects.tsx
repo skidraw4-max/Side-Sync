@@ -18,7 +18,7 @@ export default function TrendingProjects({ searchQuery, onSearchQueryChange }: T
     <section className="px-6 md:px-12 lg:px-24">
       <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0 flex-1">
-          <h2 className="text-2xl font-bold text-gray-900">모집 중인 프로젝트</h2>
+          <h2 className="text-2xl font-bold text-[#F3F5F8]">모집 중인 프로젝트</h2>
           <p className="mt-1 text-sm text-gray-500">
             지금 커뮤니티에서 함께할 사람을 찾고 있는 사이드 프로젝트입니다.
           </p>
@@ -27,7 +27,7 @@ export default function TrendingProjects({ searchQuery, onSearchQueryChange }: T
           <label className="sr-only" htmlFor="trending-project-search">
             프로젝트 검색
           </label>
-          <div className="flex overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm sm:min-w-[240px]">
+          <div className="flex overflow-hidden rounded-xl border border-[#2E425C] bg-[#1A2B42] shadow-sm sm:min-w-[240px]">
             <div className="flex flex-1 items-center gap-2 px-3 py-2">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -48,13 +48,13 @@ export default function TrendingProjects({ searchQuery, onSearchQueryChange }: T
                 value={searchQuery}
                 onChange={(e) => onSearchQueryChange(e.target.value)}
                 placeholder="검색어 입력..."
-                className="min-w-0 flex-1 bg-transparent text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent text-sm text-[#F3F5F8] placeholder:text-gray-400 focus:outline-none"
               />
             </div>
           </div>
           <a
             href="/explore"
-            className="flex shrink-0 items-center gap-1 text-[#2563EB] font-medium hover:underline"
+            className="flex shrink-0 items-center gap-1 text-[#356AE6] font-medium hover:underline"
           >
             전체 탐색
             <svg
@@ -87,14 +87,14 @@ export default function TrendingProjects({ searchQuery, onSearchQueryChange }: T
             프로젝트를 불러올 수 없습니다.{" "}
             {error instanceof Error ? error.message : "알 수 없는 오류가 발생했습니다."}
           </p>
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="mt-2 text-sm text-slate-400">
             Supabase 연결 설정(.env.local)을 확인해 주세요.
           </p>
         </div>
       )}
 
       {!isLoading && !isError && projects && projects.length > 0 && (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-6 xl:gap-7">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
             <ProjectCard
               key={project.id}
@@ -105,6 +105,8 @@ export default function TrendingProjects({ searchQuery, onSearchQueryChange }: T
               description={project.description}
               gradient={project.gradient}
               recruitmentState={project.recruitmentState}
+              recruitmentRoles={project.recruitmentRoles}
+              durationMonths={project.durationMonths}
               showWorkspaceLink={project.showWorkspaceLink}
             />
           ))}
@@ -112,15 +114,15 @@ export default function TrendingProjects({ searchQuery, onSearchQueryChange }: T
       )}
 
       {!isLoading && !isError && projects && projects.length === 0 && hasActiveSearch && (
-        <div className="rounded-2xl border border-gray-200 bg-gray-50/80 px-6 py-12 text-center">
-          <p className="text-lg font-medium text-gray-900">검색 결과가 없습니다</p>
-          <p className="mt-2 text-sm text-gray-600">
+        <div className="rounded-2xl border border-[#2E425C] bg-[#223550]/80 px-6 py-12 text-center">
+          <p className="text-lg font-medium text-[#F3F5F8]">검색 결과가 없습니다</p>
+          <p className="mt-2 text-sm text-slate-400">
             다른 검색어로 시도하거나 전체 프로젝트 목록을 다시 확인해 보세요.
           </p>
           <button
             type="button"
             onClick={() => onSearchQueryChange("")}
-            className="mt-6 inline-flex items-center justify-center rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
+            className="mt-6 inline-flex items-center justify-center rounded-xl bg-[#356AE6] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2B5AD4]"
           >
             전체 목록 보기
           </button>

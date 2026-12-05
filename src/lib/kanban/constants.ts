@@ -44,7 +44,7 @@ export const KANBAN_STATUS_HEADER_CLASS: Record<KanbanTaskStatus, string> = {
   in_progress: "bg-emerald-100 text-emerald-900",
   feedback: "bg-orange-100 text-orange-900",
   completed: "bg-indigo-100 text-indigo-950",
-  on_hold: "bg-gray-200 text-gray-800",
+  on_hold: "bg-gray-200 text-[#E2E8F0]",
 };
 
 export function formatKanbanDueDate(dateStr: string | null): string {

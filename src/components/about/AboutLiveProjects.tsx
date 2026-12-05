@@ -26,7 +26,7 @@ function EcosystemCard({
   return (
     <Link
       href={`/projects/${id}${closed ? "" : "?apply=1"}`}
-      className="group block overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
+      className="group block overflow-hidden rounded-xl border border-[#2E425C] bg-[#1A2B42] shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
     >
       <div className={cn("relative h-40 overflow-hidden bg-gradient-to-br sm:h-44", gradient)}>
         <div
@@ -42,13 +42,13 @@ function EcosystemCard({
         </div>
       </div>
       <div className="p-4">
-        <h3 className="text-lg font-bold leading-snug text-gray-900">{title}</h3>
+        <h3 className="text-lg font-bold leading-snug text-[#F3F5F8]">{title}</h3>
         <div className="mt-3 flex flex-wrap gap-1.5">
           {techStack.length > 0 ? (
             techStack.map((tag) => (
               <span
                 key={tag}
-                className="inline-flex rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#2563EB]"
+                className="inline-flex rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#356AE6]"
               >
                 {tag}
               </span>
@@ -57,7 +57,7 @@ function EcosystemCard({
             <span className="text-xs text-gray-400">스택 미등록</span>
           )}
         </div>
-        <span className="mt-4 flex w-full items-center justify-center rounded-lg bg-[#2563EB] py-2.5 text-sm font-semibold text-white shadow-md transition group-hover:bg-blue-700">
+        <span className="mt-4 flex w-full items-center justify-center rounded-lg bg-[#356AE6] py-2.5 text-sm font-semibold text-white shadow-md transition group-hover:bg-blue-700">
           Side-Sync에 지원하기
         </span>
       </div>
@@ -72,7 +72,7 @@ export default function AboutLiveProjects() {
 
   return (
     <section
-      className="bg-white px-6 py-16 md:px-10 md:py-20 lg:px-16 lg:py-24 xl:px-24"
+      className="bg-[#1A2B42] px-6 py-16 md:px-10 md:py-20 lg:px-16 lg:py-24 xl:px-24"
       aria-labelledby="about-live-projects-heading"
     >
       <div className="mx-auto max-w-7xl">
@@ -80,7 +80,7 @@ export default function AboutLiveProjects() {
           <div>
             <h2
               id="about-live-projects-heading"
-              className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl"
+              className="text-2xl font-bold tracking-tight text-[#F3F5F8] md:text-3xl"
             >
               Live Ecosystem Projects
             </h2>
@@ -90,7 +90,7 @@ export default function AboutLiveProjects() {
           </div>
           <Link
             href="/explore"
-            className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-[#2563EB] hover:underline md:text-base"
+            className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-[#356AE6] hover:underline md:text-base"
           >
             전체 프로젝트 보기
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -134,7 +134,7 @@ export default function AboutLiveProjects() {
         {!isLoading && !isError && list.length === 0 && (
           <p className="text-center text-sm text-gray-500">
             표시할 프로젝트가 없습니다.{" "}
-            <Link href="/projects/create" className="font-semibold text-[#2563EB] hover:underline">
+            <Link href="/projects/create" className="font-semibold text-[#356AE6] hover:underline">
               새 프로젝트 만들기
             </Link>
           </p>

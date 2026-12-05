@@ -61,21 +61,20 @@ export default function ExploreProjects() {
   const hasClientFilter = statusFilter !== "all" || techFilter !== null;
 
   return (
-    <section className="px-4 md:px-8 lg:px-12" aria-labelledby="explore-heading">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+    <section className="px-4 py-2 md:px-6 lg:px-8" aria-labelledby="explore-heading">
+      <div className="mx-auto max-w-[1200px]">
+        <div className="mb-6 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2563EB]">Explore</p>
-            <h1 id="explore-heading" className="mt-2 text-3xl font-bold tracking-tight text-[#0f2744]">
+            <h1 id="explore-heading" className="text-2xl font-bold tracking-tight text-[#F3F5F8] md:text-[1.75rem]">
               프로젝트 탐색
             </h1>
-            <p className="mt-2 max-w-2xl text-sm text-slate-600 md:text-base">
-              본업을 유지하면서 사이드 프로젝트를 찾고, 함께할 사람을 모집하는 공고를 둘러보세요.
+            <p className="mt-1.5 max-w-2xl text-sm text-slate-400">
+              본업을 유지하면서 사이드 프로젝트를 찾고, 함께할 사람을 모집하세요.
             </p>
           </div>
           <Link
             href="/projects/create"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-[#2563EB] px-5 text-sm font-semibold text-white hover:bg-[#1d4ed8]"
+            className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl bg-[#356AE6] px-5 text-sm font-semibold text-white hover:bg-[#2B5AD4]"
           >
             프로젝트 등록
           </Link>
@@ -85,7 +84,7 @@ export default function ExploreProjects() {
           <label className="sr-only" htmlFor="explore-project-search">
             프로젝트 검색
           </label>
-          <div className="flex overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="flex overflow-hidden rounded-xl border border-[#2E425C] bg-[#1A2B42] shadow-sm">
             <div className="flex flex-1 items-center gap-2 px-3 py-2.5">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -107,7 +106,7 @@ export default function ExploreProjects() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="제목, 소개, 기술 스택으로 검색"
-                className="min-w-0 flex-1 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent text-sm text-[#F3F5F8] placeholder:text-slate-400 focus:outline-none"
               />
             </div>
           </div>
@@ -121,8 +120,8 @@ export default function ExploreProjects() {
                 className={cn(
                   "rounded-xl px-3 py-1.5 text-xs font-semibold transition",
                   statusFilter === opt.value
-                    ? "bg-[#2563EB] text-white"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                    ? "bg-[#356AE6] text-white"
+                    : "bg-[#223550] text-slate-300 hover:bg-slate-200"
                 )}
               >
                 {opt.label}
@@ -138,8 +137,8 @@ export default function ExploreProjects() {
                 className={cn(
                   "rounded-xl px-3 py-1.5 text-xs font-medium transition",
                   techFilter === null
-                    ? "bg-[#0f2744] text-white"
-                    : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+                    ? "bg-[#14263D] text-white"
+                    : "border border-[#2E425C] bg-[#1A2B42] text-slate-400 hover:border-slate-300"
                 )}
               >
                 전체 스택
@@ -152,8 +151,8 @@ export default function ExploreProjects() {
                   className={cn(
                     "rounded-xl px-3 py-1.5 text-xs font-medium transition",
                     techFilter === tech
-                      ? "bg-[#0f2744] text-white"
-                      : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+                      ? "bg-[#14263D] text-white"
+                      : "border border-[#2E425C] bg-[#1A2B42] text-slate-400 hover:border-slate-300"
                   )}
                 >
                   {tech}
@@ -164,7 +163,7 @@ export default function ExploreProjects() {
         </div>
 
         {isLoading && (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <ProjectCardSkeleton key={i} />
             ))}
@@ -181,7 +180,7 @@ export default function ExploreProjects() {
         )}
 
         {!isLoading && !isError && filtered.length > 0 && (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((project) => (
               <ProjectCard
                 key={project.id}
@@ -192,6 +191,8 @@ export default function ExploreProjects() {
                 description={project.description}
                 gradient={project.gradient}
                 recruitmentState={project.recruitmentState}
+                recruitmentRoles={project.recruitmentRoles}
+                durationMonths={project.durationMonths}
                 showWorkspaceLink={project.showWorkspaceLink}
               />
             ))}
@@ -199,9 +200,9 @@ export default function ExploreProjects() {
         )}
 
         {!isLoading && !isError && filtered.length === 0 && (hasActiveSearch || hasClientFilter) && (
-          <div className="rounded-xl border border-slate-200 bg-slate-50 px-6 py-12 text-center">
-            <p className="text-lg font-medium text-slate-900">조건에 맞는 프로젝트가 없습니다</p>
-            <p className="mt-2 text-sm text-slate-600">검색어나 필터를 바꿔 다시 확인해 보세요.</p>
+          <div className="rounded-xl border border-[#2E425C] bg-[#223550] px-6 py-12 text-center">
+            <p className="text-lg font-medium text-[#F3F5F8]">조건에 맞는 프로젝트가 없습니다</p>
+            <p className="mt-2 text-sm text-slate-400">검색어나 필터를 바꿔 다시 확인해 보세요.</p>
             <button
               type="button"
               onClick={() => {
@@ -209,7 +210,7 @@ export default function ExploreProjects() {
                 setStatusFilter("all");
                 setTechFilter(null);
               }}
-              className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#2563EB] px-6 text-sm font-semibold text-white hover:bg-[#1d4ed8]"
+              className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#356AE6] px-6 text-sm font-semibold text-white hover:bg-[#2B5AD4]"
             >
               필터 초기화
             </button>

@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 
 export default function SignupPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#223550]">
       <Header />
       <main className="page-content-scale flex flex-col items-center px-6 pt-[calc(6rem/var(--page-content-scale))] pb-16">
-        <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
-          <h1 className="text-2xl font-bold text-gray-900">회원 가입</h1>
+        <div className="w-full max-w-md rounded-2xl bg-[#1A2B42] p-8 shadow-lg">
+          <h1 className="text-2xl font-bold text-[#F3F5F8]">회원 가입</h1>
           <p className="mt-2 text-sm text-gray-500">
             Side-Sync에 가입하고 사이드 프로젝트 팀 빌딩과 협업을 시작해 보세요.
           </p>
@@ -34,9 +34,9 @@ export default function SignupPage() {
 
           <SocialLoginButtons />
 
-          <p className="mt-8 text-center text-sm text-gray-600">
+          <p className="mt-8 text-center text-sm text-slate-400">
             이미 계정이 있으신가요?{" "}
-            <Link href="/login" className="font-medium text-[#2563EB] hover:underline">
+            <Link href="/login" className="font-medium text-[#356AE6] hover:underline">
               로그인
             </Link>
           </p>

@@ -8,6 +8,7 @@ import { APPLICATION_STATUS } from "@/lib/application-status";
 import { fetchProjectsByIds } from "@/lib/supabase-project-queries";
 import type { Database, RecruitmentStatusRow } from "@/types/database";
 import { inferProjectRecruitmentState } from "@/lib/project-recruitment-state";
+import { extractRecruitmentRoles } from "@/lib/project-card-meta";
 import EmptyState from "@/components/EmptyState";
 import { ProjectCardSkeleton } from "@/components/Skeleton";
 import ProjectCard, { type ProjectCardProps } from "@/components/ProjectCard";
@@ -75,6 +76,13 @@ async function fetchPendingApplicationsWithProjects(userId: string): Promise<Pen
           project.status,
           project.recruitment_status as RecruitmentStatusRow[] | null
         ),
+        recruitmentRoles: extractRecruitmentRoles(
+          project.recruitment_status as RecruitmentStatusRow[] | null
+        ),
+        durationMonths:
+          typeof (project as { duration_months?: number | null }).duration_months === "number"
+            ? (project as { duration_months: number }).duration_months
+            : null,
       },
     });
   }
@@ -172,7 +180,7 @@ export default function PendingApplicationsSection() {
     <>
       <section className="mt-14 px-6 md:px-12 lg:px-24">
         <div className="mb-8">
-          <h2 className="text-2xl font-bold text-gray-900">지원 대기 중인 프로젝트</h2>
+          <h2 className="text-2xl font-bold text-[#F3F5F8]">지원 대기 중인 프로젝트</h2>
           <p className="mt-1 text-sm text-gray-500">
             리더 승인을 기다리는 지원입니다. 승인·거절된 지원은 여기에서 취소할 수 없습니다.
           </p>
@@ -221,7 +229,7 @@ export default function PendingApplicationsSection() {
                     type="button"
                     disabled={cancelingId === row.applicationId}
                     onClick={() => setConfirmRow(row)}
-                    className="rounded-md border border-red-200 bg-white px-3 py-1.5 text-xs font-medium text-red-700 transition-colors hover:bg-red-50 disabled:opacity-50"
+                    className="rounded-md border border-red-200 bg-[#1A2B42] px-3 py-1.5 text-xs font-medium text-red-700 transition-colors hover:bg-red-50 disabled:opacity-50"
                   >
                     {cancelingId === row.applicationId ? "처리 중…" : "지원 취소"}
                   </button>
@@ -243,17 +251,17 @@ export default function PendingApplicationsSection() {
           }}
         >
           <div
-            className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl"
+            className="w-full max-w-md rounded-xl bg-[#1A2B42] p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 id="cancel-confirm-title" className="text-lg font-semibold text-gray-900">
+            <h2 id="cancel-confirm-title" className="text-lg font-semibold text-[#F3F5F8]">
               지원 취소
             </h2>
-            <p className="mt-2 text-sm text-gray-600">정말 지원을 취소하시겠습니까?</p>
+            <p className="mt-2 text-sm text-slate-400">정말 지원을 취소하시겠습니까?</p>
             <div className="mt-6 flex justify-end gap-2">
               <button
                 type="button"
-                className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                className="rounded-lg border border-[#2E425C] px-4 py-2 text-sm font-medium text-slate-300 hover:bg-[#223550]"
                 onClick={() => setConfirmRow(null)}
               >
                 닫기

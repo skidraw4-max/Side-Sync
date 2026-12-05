@@ -340,25 +340,25 @@ export default function ProjectDetailStitch({
 
         <main className="px-6 pb-16 pt-8 md:px-12 lg:px-24">
           <nav className="mb-6 flex flex-wrap items-center gap-x-1 text-sm text-gray-500">
-            <Link href="/" className="whitespace-nowrap hover:text-gray-700">
+            <Link href="/" className="whitespace-nowrap hover:text-slate-300">
               {PROJECT.navHome}
             </Link>
             <span className="mx-1">›</span>
-            <Link href="/projects" className="whitespace-nowrap hover:text-gray-700">
+            <Link href="/projects" className="whitespace-nowrap hover:text-slate-300">
               {PROJECT.navProjects}
             </Link>
             <span className="mx-1">›</span>
-            <span className="min-w-0 break-words text-gray-900">{projectTitle}</span>
+            <span className="min-w-0 break-words text-[#F3F5F8]">{projectTitle}</span>
           </nav>
 
           <div className="flex flex-col gap-6 sm:gap-8 lg:flex-row lg:gap-10">
             {/* Left: main content */}
             <div className="flex-1 space-y-6">
-              <div className="rounded-xl bg-white p-6 shadow-md md:p-8">
-                <span className="inline-block whitespace-nowrap rounded-full bg-[#2563EB] px-3 py-1 text-xs font-semibold tracking-wide text-white">
+              <div className="rounded-xl bg-[#1A2B42] p-6 shadow-md md:p-8">
+                <span className="inline-block whitespace-nowrap rounded-full bg-[#356AE6] px-3 py-1 text-xs font-semibold tracking-wide text-white">
                   {PROJECT.activeRecruitmentBadge}
                 </span>
-                <h1 className="mt-4 text-2xl font-bold text-gray-900 md:text-3xl">
+                <h1 className="mt-4 text-2xl font-bold text-[#F3F5F8] md:text-3xl">
                   {PROJECT.projectTitlePrefix}: {projectTitle}
                 </h1>
 
@@ -372,17 +372,17 @@ export default function ProjectDetailStitch({
                           className="h-12 w-12 rounded-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gray-200 text-base font-semibold text-gray-600">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gray-200 text-base font-semibold text-slate-400">
                           {teamLeader.name[0]?.toUpperCase() ?? "?"}
                         </div>
                       )}
                       <div>
-                        <p className="font-medium text-gray-900">{teamLeader.name}</p>
+                        <p className="font-medium text-[#F3F5F8]">{teamLeader.name}</p>
                         <p className="text-sm text-gray-500">{teamLeader.role}</p>
                       </div>
                     </div>
                   )}
-                  <div className="flex items-center gap-2 text-gray-600">
+                  <div className="flex items-center gap-2 text-slate-400">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                       <circle cx="9" cy="7" r="4" />
@@ -399,7 +399,7 @@ export default function ProjectDetailStitch({
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                     {PROJECT.overview}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-700">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
                     {projectDescription ?? PROJECT.defaultDescriptionFallback}
                   </p>
                 </section>
@@ -414,7 +414,7 @@ export default function ProjectDetailStitch({
                         <span
                           key={`${tech}-${i}`}
                           className={`rounded-full px-3 py-1.5 text-sm font-medium ${
-                            i < 3 ? "bg-[#2563EB] text-white" : "bg-gray-100 text-gray-700"
+                            i < 3 ? "bg-[#356AE6] text-white" : "bg-[#223550] text-slate-300"
                           }`}
                         >
                           {tech}
@@ -434,15 +434,15 @@ export default function ProjectDetailStitch({
                     {milestones.map((m, i) => (
                       <div key={m.label} className="flex items-center gap-4">
                         {m.icon === "check" && (
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2563EB]">
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#356AE6]">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
                               <path d="M20 6 9 17l-5-5" />
                             </svg>
                           </div>
                         )}
                         {m.icon === "sync" && (
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[#2563EB] bg-blue-50">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2">
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[#356AE6] bg-blue-50">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#356AE6" strokeWidth="2">
                               <path d="M21 12a9 9 0 1 1-2-2.69" />
                               <path d="M21 3v6h-6" />
                             </svg>
@@ -457,7 +457,7 @@ export default function ProjectDetailStitch({
                           </div>
                         )}
                         <div>
-                          <p className="font-medium text-gray-900">
+                          <p className="font-medium text-[#F3F5F8]">
                             {PROJECT.milestonePhasePrefix} {i + 1}: {m.label}
                           </p>
                           {m.percent < 100 && m.percent > 0 && (
@@ -474,29 +474,29 @@ export default function ProjectDetailStitch({
 
               {/* Team members & Manner temp */}
               {teamMembers.length > 0 && (
-                <div className="rounded-xl bg-white p-6 shadow-md md:p-8">
+                <div className="rounded-xl bg-[#1A2B42] p-6 shadow-md md:p-8">
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                     {PROJECT.teamMembersHeading}
                   </h3>
                   <div className="mt-4 space-y-3">
                     {teamMembers.map((m) => (
-                      <div key={m.id} className="flex items-center justify-between gap-4 rounded-lg border border-gray-100 p-3">
+                      <div key={m.id} className="flex items-center justify-between gap-4 rounded-lg border border-[#2E425C] p-3">
                         <div className="flex items-center gap-3">
                           {m.avatarUrl ? (
                             <img src={m.avatarUrl} alt="" className="h-10 w-10 rounded-full object-cover" />
                           ) : (
-                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 text-sm font-medium text-gray-600">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 text-sm font-medium text-slate-400">
                               {m.name[0]?.toUpperCase() ?? "?"}
                             </div>
                           )}
                           <div>
-                            <p className="font-medium text-gray-900">{m.name}</p>
+                            <p className="font-medium text-[#F3F5F8]">{m.name}</p>
                             <p className="text-xs text-gray-500">{m.role}</p>
                           </div>
                         </div>
                         <div className="text-right">
                           <p className="text-xs text-gray-500">{PROJECT.mannerShort}</p>
-                          <p className="font-semibold text-[#2563EB]">{m.mannerTemp}</p>
+                          <p className="font-semibold text-[#356AE6]">{m.mannerTemp}</p>
                         </div>
                       </div>
                     ))}
@@ -509,7 +509,7 @@ export default function ProjectDetailStitch({
             <aside className="w-full shrink-0 lg:w-80">
               <div className="sticky top-24 space-y-4">
                 {/* Recruitment Status Card */}
-                <div className="rounded-xl bg-white p-6 shadow-md">
+                <div className="rounded-xl bg-[#1A2B42] p-6 shadow-md">
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                     {PROJECT.recruitmentStatusCard}
                   </h3>
@@ -526,12 +526,12 @@ export default function ProjectDetailStitch({
                       const isJoined = activeN >= r.total;
                       return (
                         <li key={r.role} className="flex items-center justify-between">
-                          <span className="text-sm font-medium text-gray-900">{r.role}</span>
+                          <span className="text-sm font-medium text-[#F3F5F8]">{r.role}</span>
                           <span
                             className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                               isJoined
-                                ? "bg-[#2563EB] text-white"
-                                : "border border-gray-300 bg-white text-gray-700"
+                                ? "bg-[#356AE6] text-white"
+                                : "border border-gray-300 bg-[#1A2B42] text-slate-300"
                             }`}
                           >
                             {status}
@@ -544,7 +544,7 @@ export default function ProjectDetailStitch({
                 </div>
 
                 {/* Project Info Card */}
-                <div className="rounded-xl bg-white p-6 shadow-md">
+                <div className="rounded-xl bg-[#1A2B42] p-6 shadow-md">
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                     {PROJECT.projectInfoCard}
                   </h3>
@@ -553,7 +553,7 @@ export default function ProjectDetailStitch({
                       <dt className="shrink-0 text-sm text-gray-500">
                         {PROJECT.visibilityLabel}
                       </dt>
-                      <dd className="min-w-0 text-right font-semibold text-gray-900">
+                      <dd className="min-w-0 text-right font-semibold text-[#F3F5F8]">
                         {visibility === "Public"
                           ? PROJECT.visibilityPublic
                           : visibility === "Private"
@@ -565,7 +565,7 @@ export default function ProjectDetailStitch({
                       <dt className="shrink-0 text-sm text-gray-500">
                         {PROJECT.durationLabel}
                       </dt>
-                      <dd className="font-semibold text-gray-900">
+                      <dd className="font-semibold text-[#F3F5F8]">
                         {durationMonths} {PROJECT.monthsUnit}
                       </dd>
                     </div>
@@ -573,7 +573,7 @@ export default function ProjectDetailStitch({
                       <dt className="shrink-0 text-sm text-gray-500">
                         {PROJECT.estLaunchLabel}
                       </dt>
-                      <dd className="min-w-0 break-words text-right font-semibold text-gray-900">
+                      <dd className="min-w-0 break-words text-right font-semibold text-[#F3F5F8]">
                         {estLaunch}
                       </dd>
                     </div>
@@ -582,7 +582,7 @@ export default function ProjectDetailStitch({
 
                 {/* 참여 CTA: 모집 현황·프로젝트 정보 카드 아래 (비리더) */}
                 {!isLeader && (
-                  <div className="rounded-xl border border-[#2563EB]/15 bg-gradient-to-b from-white to-blue-50/40 p-6 shadow-md">
+                  <div className="rounded-xl border border-[#356AE6]/15 bg-gradient-to-b from-white to-blue-50/40 p-6 shadow-md">
                     <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                       참여
                     </h3>
@@ -590,7 +590,7 @@ export default function ProjectDetailStitch({
                       {showMemberWorkspace ? (
                         <Link
                           href={`/projects/${projectId}/workspace`}
-                          className="flex w-full items-center justify-center whitespace-nowrap rounded-xl bg-[#2563EB] px-3 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
+                          className="flex w-full items-center justify-center whitespace-nowrap rounded-xl bg-[#356AE6] px-3 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#2B5AD4]"
                         >
                           {PROJECT.goToWorkspaceBoard}
                         </Link>
@@ -601,7 +601,7 @@ export default function ProjectDetailStitch({
                       ) : showLoginToApply ? (
                         <Link
                           href={`/login?next=${loginNextWithApply}`}
-                          className="flex w-full items-center justify-center whitespace-nowrap rounded-xl bg-[#2563EB] px-3 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
+                          className="flex w-full items-center justify-center whitespace-nowrap rounded-xl bg-[#356AE6] px-3 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#2B5AD4]"
                         >
                           로그인 후 참여 신청
                         </Link>
@@ -609,7 +609,7 @@ export default function ProjectDetailStitch({
                         <button
                           type="button"
                           onClick={() => setShowApplyModal(true)}
-                          className="w-full whitespace-nowrap rounded-xl bg-[#2563EB] px-3 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
+                          className="w-full whitespace-nowrap rounded-xl bg-[#356AE6] px-3 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#2B5AD4]"
                         >
                           {PROJECT.applyParticipate}
                         </button>
@@ -617,7 +617,7 @@ export default function ProjectDetailStitch({
                         (effectiveViewerStatus === "guest" ||
                           effectiveViewerStatus === "none" ||
                           effectiveViewerStatus === "rejected") ? (
-                        <div className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3.5 text-center text-sm font-medium text-gray-600">
+                        <div className="w-full rounded-xl border border-[#2E425C] bg-[#223550] py-3.5 text-center text-sm font-medium text-slate-400">
                           {PROJECT.applyClosed}
                         </div>
                       ) : null}
@@ -634,13 +634,13 @@ export default function ProjectDetailStitch({
           {/* 포지션별 현황: 합류 + 지원 중 / 정원 */}
           {rolesWithFilled.length > 0 && (
             <section
-              className="mt-10 rounded-xl border border-gray-200 bg-white p-6 shadow-md md:mt-12 md:p-8"
+              className="mt-10 rounded-xl border border-[#2E425C] bg-[#1A2B42] p-6 shadow-md md:mt-12 md:p-8"
               aria-labelledby="position-status-heading"
             >
               <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
                 <h2
                   id="position-status-heading"
-                  className="text-lg font-bold text-gray-900 md:text-xl"
+                  className="text-lg font-bold text-[#F3F5F8] md:text-xl"
                 >
                   {PROJECT.positionStatusSection}
                 </h2>
@@ -657,25 +657,25 @@ export default function ProjectDetailStitch({
                     <li
                       key={slot.role}
                       className={`rounded-xl border px-4 py-4 ${
-                        isFull ? "border-emerald-200 bg-emerald-50/60" : "border-gray-100 bg-gray-50/80"
+                        isFull ? "border-emerald-200 bg-emerald-50/60" : "border-[#2E425C] bg-[#223550]/80"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <p className="font-semibold text-gray-900">{slot.role}</p>
+                        <p className="font-semibold text-[#F3F5F8]">{slot.role}</p>
                         {isFull && (
                           <span className="shrink-0 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white sm:text-xs">
                             {PROJECT.positionStatusFullBadge}
                           </span>
                         )}
                       </div>
-                      <p className="mt-3 text-2xl font-bold tabular-nums text-[#2563EB]">
+                      <p className="mt-3 text-2xl font-bold tabular-nums text-[#356AE6]">
                         {active}
                         <span className="text-lg font-semibold text-gray-400">/{total}</span>
                       </p>
-                      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-gray-600">
+                      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-400">
                         <span>
                           {PROJECT.positionStatusJoined}{" "}
-                          <strong className="text-gray-900">{joined}</strong>
+                          <strong className="text-[#F3F5F8]">{joined}</strong>
                         </span>
                         <span>
                           {PROJECT.positionStatusPendingApply}{" "}
@@ -683,7 +683,7 @@ export default function ProjectDetailStitch({
                         </span>
                         <span>
                           {PROJECT.positionStatusCapacity}{" "}
-                          <strong className="text-gray-900">{total}</strong>
+                          <strong className="text-[#F3F5F8]">{total}</strong>
                         </span>
                       </div>
                     </li>
@@ -697,9 +697,9 @@ export default function ProjectDetailStitch({
 
       {/* 비리더 하단 고정 CTA */}
       {!isLeader && (
-        <div className="sticky bottom-0 z-20 border-t border-gray-200 bg-white/95 px-6 py-4 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] backdrop-blur-sm md:px-12 lg:px-24">
+        <div className="sticky bottom-0 z-20 border-t border-[#2E425C] bg-white/95 px-6 py-4 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] backdrop-blur-sm md:px-12 lg:px-24">
           <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-slate-400">
               {showMemberWorkspace
                 ? "팀 워크스페이스에서 태스크와 채팅을 이용할 수 있습니다."
                 : showPendingState
@@ -716,7 +716,7 @@ export default function ProjectDetailStitch({
               {showMemberWorkspace && (
                 <Link
                   href={`/projects/${projectId}/workspace`}
-                  className="inline-flex w-full items-center justify-center rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8] sm:w-auto"
+                  className="inline-flex w-full items-center justify-center rounded-xl bg-[#356AE6] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2B5AD4] sm:w-auto"
                 >
                   {PROJECT.goToWorkspaceBoard}
                 </Link>
@@ -730,7 +730,7 @@ export default function ProjectDetailStitch({
                 <button
                   type="button"
                   onClick={() => setShowApplyModal(true)}
-                  className="inline-flex w-full items-center justify-center rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8] sm:w-auto"
+                  className="inline-flex w-full items-center justify-center rounded-xl bg-[#356AE6] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2B5AD4] sm:w-auto"
                 >
                   {PROJECT.applyParticipate}
                 </button>
@@ -738,7 +738,7 @@ export default function ProjectDetailStitch({
               {showLoginToApply && (
                 <Link
                   href={`/login?next=${loginNextWithApply}`}
-                  className="inline-flex w-full items-center justify-center rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8] sm:w-auto"
+                  className="inline-flex w-full items-center justify-center rounded-xl bg-[#356AE6] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2B5AD4] sm:w-auto"
                 >
                   로그인 후 참여 신청
                 </Link>

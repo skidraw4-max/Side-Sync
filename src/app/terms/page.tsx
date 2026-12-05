@@ -73,9 +73,9 @@ export default function TermsPage() {
           회원이 서비스 내에 게시한 콘텐츠(프로젝트 설명, 채팅 등)의 저작권은 해당 회원에게 귀속됩니다. 다만, 회사는
           서비스 홍보 목적으로 이를 활용할 수 있습니다.
         </p>
-        <blockquote className="not-prose border-l-4 border-[#2563EB] bg-blue-50/60 py-3 pl-4 text-slate-700">
+        <blockquote className="not-prose border-l-4 border-[#356AE6] bg-blue-50/60 py-3 pl-4 text-slate-300">
           <p className="text-sm leading-relaxed">
-            <strong className="text-[#2563EB]">Side-Sync</strong>는 회원이 서비스에 제공한 콘텐츠에 대한 소유권을
+            <strong className="text-[#356AE6]">Side-Sync</strong>는 회원이 서비스에 제공한 콘텐츠에 대한 소유권을
             주장하지 않습니다.
           </p>
         </blockquote>
@@ -89,7 +89,7 @@ export default function TermsPage() {
       </LegalSectionCard>
 
       <section className="scroll-mt-28">
-        <div className="rounded-2xl bg-[#2563EB] px-8 py-10 text-center shadow-sm">
+        <div className="rounded-2xl bg-[#356AE6] px-8 py-10 text-center shadow-sm">
           <Scale className="mx-auto mb-3 h-10 w-10 text-white/90" aria-hidden />
           <p className="text-lg font-semibold text-white">약관에 대해 더 궁금한 점이 있으신가요?</p>
           <p className="mt-2 text-sm text-blue-100">문의는 이메일 또는 홈을 통해 남겨 주세요.</p>

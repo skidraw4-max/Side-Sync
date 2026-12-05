@@ -24,10 +24,10 @@ export default function WorkspaceSidebar({
   ];
 
   return (
-    <aside className="page-content-scale flex min-h-screen w-64 shrink-0 flex-col border-r border-gray-200 bg-white p-6">
+    <aside className="page-content-scale flex min-h-screen w-64 shrink-0 flex-col border-r border-[#2E425C] bg-[#1A2B42] p-6">
       <Link href="/workspace/files" className="flex items-center gap-0.5">
         <BrandLogoMark size={77} />
-        <span className="font-semibold text-gray-800">Side-Sync Workspace</span>
+        <span className="font-semibold text-[#E2E8F0]">Side-Sync Workspace</span>
       </Link>
 
       <nav className="mt-10 space-y-1">
@@ -39,8 +39,8 @@ export default function WorkspaceSidebar({
               href={item.href}
               className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                 isActive
-                  ? "bg-[#2563EB]/10 text-[#2563EB]"
-                  : "text-gray-600 hover:bg-gray-50"
+                  ? "bg-[#356AE6]/10 text-[#356AE6]"
+                  : "text-slate-400 hover:bg-[#223550]"
               }`}
             >
               {item.icon === "bell" && (
@@ -72,7 +72,7 @@ export default function WorkspaceSidebar({
       <div className="mt-auto pt-8">
         <button
           type="button"
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#2563EB] py-3 text-sm font-medium text-white transition-colors hover:bg-[#1d4ed8]"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#356AE6] py-3 text-sm font-medium text-white transition-colors hover:bg-[#2B5AD4]"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <line x1="12" y1="5" x2="12" y2="19" />
@@ -83,7 +83,7 @@ export default function WorkspaceSidebar({
         <div className="mt-6 flex items-center gap-3">
           <div className="h-10 w-10 shrink-0 rounded-full bg-gray-200" />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-gray-900">Alex Kim</p>
+            <p className="truncate text-sm font-medium text-[#F3F5F8]">Alex Kim</p>
             <p className="text-xs text-gray-500">PROJECT LEAD</p>
           </div>
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-gray-400">
@@ -93,7 +93,7 @@ export default function WorkspaceSidebar({
         </div>
       </div>
 
-      <div className="border-t border-gray-200 pt-4">
+      <div className="border-t border-[#2E425C] pt-4">
         <AdBanner
           adSlotId={ADSENSE_SLOTS.workspaceSidebar}
           adClientId={ADSENSE_CLIENT_ID || undefined}

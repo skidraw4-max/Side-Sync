@@ -91,16 +91,16 @@ export default function TermsModal({
       />
 
       {/* 모달 카드 */}
-      <div className="relative w-full max-w-lg rounded-xl bg-white p-6 shadow-xl">
+      <div className="relative w-full max-w-lg rounded-xl bg-[#1A2B42] p-6 shadow-xl">
         {/* 탭 */}
-        <div className="mb-6 flex gap-2 rounded-xl bg-gray-100 p-1">
+        <div className="mb-6 flex gap-2 rounded-xl bg-[#223550] p-1">
           <button
             type="button"
             onClick={() => setActiveTab("terms")}
             className={`flex-1 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${
               activeTab === "terms"
-                ? "bg-white text-[#2563EB] shadow-sm"
-                : "text-gray-600 hover:text-gray-900"
+                ? "bg-[#1A2B42] text-[#356AE6] shadow-sm"
+                : "text-slate-400 hover:text-[#F3F5F8]"
             }`}
           >
             이용약관
@@ -110,8 +110,8 @@ export default function TermsModal({
             onClick={() => setActiveTab("privacy")}
             className={`flex-1 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${
               activeTab === "privacy"
-                ? "bg-white text-[#2563EB] shadow-sm"
-                : "text-gray-600 hover:text-gray-900"
+                ? "bg-[#1A2B42] text-[#356AE6] shadow-sm"
+                : "text-slate-400 hover:text-[#F3F5F8]"
             }`}
           >
             개인정보
@@ -125,7 +125,7 @@ export default function TermsModal({
         <button
           type="button"
           onClick={onClose}
-          className="mt-6 w-full rounded-xl bg-[#2563EB] py-3 text-sm font-medium text-white transition-colors hover:bg-[#1d4ed8]"
+          className="mt-6 w-full rounded-xl bg-[#356AE6] py-3 text-sm font-medium text-white transition-colors hover:bg-[#2B5AD4]"
         >
           확인
         </button>
@@ -146,17 +146,17 @@ function TermsModalContent({ content }: TermsModalContentProps) {
     <div className="max-h-[50vh] overflow-y-auto">
       <h2
         id="terms-modal-title"
-        className="mb-4 text-lg font-bold text-gray-900"
+        className="mb-4 text-lg font-bold text-[#F3F5F8]"
       >
         {content.title}
       </h2>
       <ul className="space-y-4">
         {content.sections.map((section) => (
           <li key={section.label}>
-            <h3 className="mb-1 text-sm font-semibold text-[#2563EB]">
+            <h3 className="mb-1 text-sm font-semibold text-[#356AE6]">
               {section.label}
             </h3>
-            <p className="text-sm leading-relaxed text-gray-600">
+            <p className="text-sm leading-relaxed text-slate-400">
               {section.text}
             </p>
           </li>

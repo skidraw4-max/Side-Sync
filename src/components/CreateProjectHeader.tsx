@@ -2,16 +2,16 @@ import { BrandLogoWordmark } from "@/components/BrandLogo";
 
 export default function CreateProjectHeader() {
   return (
-    <header className="flex items-center justify-between border-b border-gray-100 bg-white px-6 py-4 md:px-12 lg:px-24">
+    <header className="flex items-center justify-between border-b border-[#2E425C] bg-[#1A2B42] px-6 py-4 md:px-12 lg:px-24">
       <BrandLogoWordmark
         size={77}
-        textClassName="text-xl font-semibold text-gray-800"
+        textClassName="text-xl font-semibold text-[#E2E8F0]"
       />
 
       <nav className="flex shrink-0 items-center gap-4">
         <button
           type="button"
-          className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors"
+          className="rounded-lg p-2 text-gray-500 hover:bg-[#223550] hover:text-slate-300 transition-colors"
           aria-label="알림"
         >
           <svg
@@ -34,7 +34,7 @@ export default function CreateProjectHeader() {
         />
         <button
           type="button"
-          className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors"
+          className="rounded-lg p-2 text-gray-500 hover:bg-[#223550] hover:text-slate-300 transition-colors"
           aria-label="도움말"
         >
           <svg

@@ -21,7 +21,7 @@ const items = [
 export default function AboutFeatureStrip() {
   return (
     <section
-      className="border-b border-gray-100 bg-white px-6 py-16 md:px-10 md:py-20 lg:px-16 lg:py-24 xl:px-24"
+      className="border-b border-[#2E425C] bg-[#1A2B42] px-6 py-16 md:px-10 md:py-20 lg:px-16 lg:py-24 xl:px-24"
       aria-labelledby="about-features-heading"
     >
       <div className="mx-auto max-w-7xl">
@@ -34,7 +34,7 @@ export default function AboutFeatureStrip() {
               <div className="flex h-11 w-11 items-center justify-center rounded-md bg-gray-900 text-white shadow-sm">
                 <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
               </div>
-              <h3 className="mt-5 text-xs font-bold tracking-[0.2em] text-gray-900">{title}</h3>
+              <h3 className="mt-5 text-xs font-bold tracking-[0.2em] text-[#F3F5F8]">{title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-gray-500 md:text-[0.9375rem]">{body}</p>
             </div>
           ))}

@@ -96,7 +96,7 @@ export default function SocialLoginButtons({ className = "mt-8" }: SocialLoginBu
           type="button"
           onClick={handleGoogleSignIn}
           disabled={isLoading !== null}
-          className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white py-3 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-70"
+          className="flex items-center justify-center gap-2 rounded-xl border border-[#2E425C] bg-[#1A2B42] py-3 text-sm font-medium text-slate-300 transition-colors hover:bg-[#223550] disabled:opacity-70"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden>
             <path
@@ -123,7 +123,7 @@ export default function SocialLoginButtons({ className = "mt-8" }: SocialLoginBu
           disabled
           className="flex cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-[#03C75A] py-3 text-sm font-medium text-white opacity-60"
         >
-          <span className="flex h-5 w-5 items-center justify-center rounded bg-white font-bold text-[#03C75A] text-xs">
+          <span className="flex h-5 w-5 items-center justify-center rounded bg-[#1A2B42] font-bold text-[#03C75A] text-xs">
             N
           </span>
           Naver (준비 중)
@@ -137,16 +137,16 @@ export default function SocialLoginButtons({ className = "mt-8" }: SocialLoginBu
           aria-modal="true"
           aria-labelledby="in-app-oauth-title"
         >
-          <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl bg-white p-6 shadow-xl">
-            <h2 id="in-app-oauth-title" className="text-lg font-semibold text-gray-900">
+          <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl bg-[#1A2B42] p-6 shadow-xl">
+            <h2 id="in-app-oauth-title" className="text-lg font-semibold text-[#F3F5F8]">
               {AUTH.googleInAppModalTitle}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-gray-600">{AUTH.googleInAppModalBody}</p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-400">{AUTH.googleInAppModalBody}</p>
             <div className="mt-5 flex flex-col gap-2">
               <button
                 type="button"
                 onClick={copyPageUrl}
-                className="rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#1d4ed8]"
+                className="rounded-lg bg-[#356AE6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2B5AD4]"
               >
                 {copyDone ? AUTH.copiedLoginUrl : AUTH.copyLoginUrl}
               </button>
@@ -154,7 +154,7 @@ export default function SocialLoginButtons({ className = "mt-8" }: SocialLoginBu
                 <button
                   type="button"
                   onClick={sharePageUrl}
-                  className="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50"
+                  className="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-[#E2E8F0] hover:bg-[#223550]"
                 >
                   {AUTH.shareOpenInBrowser}
                 </button>
@@ -162,14 +162,14 @@ export default function SocialLoginButtons({ className = "mt-8" }: SocialLoginBu
               <button
                 type="button"
                 onClick={proceedFromModal}
-                className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-600 hover:bg-gray-50"
+                className="rounded-lg border border-[#2E425C] px-4 py-2.5 text-sm text-slate-400 hover:bg-[#223550]"
               >
                 {AUTH.tryGoogleAnyway}
               </button>
               <button
                 type="button"
                 onClick={() => setShowInAppModal(false)}
-                className="rounded-lg px-4 py-2 text-sm text-gray-500 hover:text-gray-800"
+                className="rounded-lg px-4 py-2 text-sm text-gray-500 hover:text-[#E2E8F0]"
               >
                 {COMMON.close}
               </button>

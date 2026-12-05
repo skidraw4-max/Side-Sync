@@ -25,7 +25,7 @@ export default async function Image({ params }: { params: Promise<{ code: string
           justifyContent: "space-between",
           padding: 56,
           background: "linear-gradient(145deg, #0f172a 0%, #1e3a5f 45%, #0c4a6e 100%)",
-          color: "#f8fafc",
+          color: "#F3F5F8",
           fontFamily:
             'ui-sans-serif, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif',
         }}
@@ -36,7 +36,7 @@ export default async function Image({ params }: { params: Promise<{ code: string
               width: 72,
               height: 72,
               borderRadius: 18,
-              background: "linear-gradient(135deg, #38bdf8 0%, #2563eb 100%)",
+              background: "linear-gradient(135deg, #38bdf8 0%, #356AE6 100%)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",

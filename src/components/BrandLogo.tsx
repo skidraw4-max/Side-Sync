@@ -42,7 +42,7 @@ interface BrandLogoWordmarkProps {
 /** 로고 마크 + 우측 Side-Sync 텍스트 (홈 링크) */
 export function BrandLogoWordmark({
   size = 86,
-  textClassName = "text-lg font-semibold tracking-tight text-slate-900 md:text-xl",
+  textClassName = "text-lg font-semibold tracking-tight text-[#F3F5F8] md:text-xl",
   className = "",
 }: BrandLogoWordmarkProps) {
   return (
@@ -64,7 +64,7 @@ interface HeaderBrandWordmarkProps {
  */
 export function HeaderBrandWordmark({ className = "", logoClassName = "" }: HeaderBrandWordmarkProps) {
   const logoCn =
-    `h-10 w-auto shrink-0 rounded-2xl object-contain shadow-sm ring-1 ring-slate-200/80 md:h-11 ${logoClassName}`.trim();
+    `h-10 w-auto shrink-0 rounded-2xl object-contain shadow-sm ring-1 ring-[#2E425C] md:h-11 ${logoClassName}`.trim();
   return (
     <Link href="/" className={`flex shrink-0 items-center gap-2.5 ${className}`.trim()}>
       <Image
@@ -75,7 +75,7 @@ export function HeaderBrandWordmark({ className = "", logoClassName = "" }: Head
         className={logoCn}
         priority
       />
-      <span className="text-lg font-semibold tracking-tight text-slate-900 md:text-[1.05rem]">
+      <span className="text-lg font-semibold tracking-tight text-[#F3F5F8] md:text-[1.05rem]">
         Side-Sync.io
       </span>
     </Link>

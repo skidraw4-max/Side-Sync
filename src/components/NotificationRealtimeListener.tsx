@@ -50,12 +50,12 @@ export default function NotificationRealtimeListener() {
                 <button
                   type="button"
                   onClick={handleClick}
-                  className="w-full rounded-lg border border-gray-200 bg-white p-4 text-left shadow-lg transition-colors hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  className="w-full rounded-lg border border-[#2E425C] bg-[#1A2B42] p-4 text-left shadow-lg transition-colors hover:bg-[#223550] focus:outline-none focus:ring-2 focus:ring-[#356AE6]"
                 >
-                  <p className="font-semibold text-gray-900">{record.title}</p>
-                  <p className="mt-1 text-sm text-gray-600">{record.message}</p>
+                  <p className="font-semibold text-[#F3F5F8]">{record.title}</p>
+                  <p className="mt-1 text-sm text-slate-400">{record.message}</p>
                   {record.link && (
-                    <p className="mt-2 text-sm text-[#2563EB]">클릭하여 이동 →</p>
+                    <p className="mt-2 text-sm text-[#356AE6]">클릭하여 이동 →</p>
                   )}
                 </button>
               ),

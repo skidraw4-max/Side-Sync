@@ -115,17 +115,17 @@ export default function NotificationItem({
       tabIndex={0}
       onClick={onClick}
       onKeyDown={(e) => e.key === "Enter" && onClick()}
-      className={`relative flex gap-3 px-4 py-3 transition-colors hover:bg-gray-50 ${
-        isUnread ? "bg-blue-50/50" : "bg-white"
+      className={`relative flex gap-3 px-4 py-3 transition-colors hover:bg-[#223550] ${
+        isUnread ? "bg-blue-50/50" : "bg-[#1A2B42]"
       } ${n.link ? "cursor-pointer" : ""}`}
     >
       {isUnread && (
-        <div className="absolute left-0 top-0 h-full w-0.5 bg-[#2563EB]" aria-hidden />
+        <div className="absolute left-0 top-0 h-full w-0.5 bg-[#356AE6]" aria-hidden />
       )}
       <div className="relative shrink-0">
         <div
           className={`flex h-9 w-9 items-center justify-center rounded-full ${
-            isUnread ? "bg-blue-100 text-[#2563EB]" : "bg-gray-100 text-gray-500"
+            isUnread ? "bg-blue-100 text-[#356AE6]" : "bg-[#223550] text-gray-500"
           }`}
         >
           {icon}
@@ -140,16 +140,16 @@ export default function NotificationItem({
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="font-medium text-gray-900">{n.title}</p>
-        <p className="mt-0.5 text-sm text-gray-600 line-clamp-3">{n.message}</p>
+        <p className="font-medium text-[#F3F5F8]">{n.title}</p>
+        <p className="mt-0.5 text-sm text-slate-400 line-clamp-3">{n.message}</p>
         {aiExtra && (
-          <p className="mt-2 border-l-2 border-gray-200 pl-3 text-sm leading-snug text-gray-500">{aiExtra}</p>
+          <p className="mt-2 border-l-2 border-[#2E425C] pl-3 text-sm leading-snug text-gray-500">{aiExtra}</p>
         )}
         <p className="mt-1 text-xs text-gray-400">{formatRelativeTime(n.created_at)}</p>
       </div>
       {isUnread && showDismissDot && (
         <div className="absolute right-3 top-1/2 -translate-y-1/2">
-          <span className="h-2 w-2 rounded-full bg-[#2563EB]" aria-hidden />
+          <span className="h-2 w-2 rounded-full bg-[#356AE6]" aria-hidden />
         </div>
       )}
     </div>

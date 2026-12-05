@@ -144,7 +144,7 @@ export default function ResetPasswordForm() {
         <p className="text-sm text-red-600">{fatal}</p>
         <Link
           href="/forgot-password"
-          className="inline-block text-sm font-medium text-[#2563EB] hover:underline"
+          className="inline-block text-sm font-medium text-[#356AE6] hover:underline"
         >
           비밀번호 찾기로 이동
         </Link>
@@ -159,10 +159,10 @@ export default function ResetPasswordForm() {
   return (
     <form onSubmit={(e) => void handleSubmit(e)} className="mt-8 space-y-5">
       <div>
-        <label htmlFor="reset-password" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="reset-password" className="block text-sm font-medium text-slate-300">
           새 비밀번호
         </label>
-        <div className="mt-1.5 flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2.5">
+        <div className="mt-1.5 flex items-center gap-3 rounded-lg border border-[#2E425C] bg-[#1A2B42] px-3 py-2.5">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
@@ -185,15 +185,15 @@ export default function ResetPasswordForm() {
             required
             minLength={8}
             autoComplete="new-password"
-            className="flex-1 bg-transparent text-gray-900 placeholder:text-gray-400 focus:outline-none"
+            className="flex-1 bg-transparent text-[#F3F5F8] placeholder:text-gray-400 focus:outline-none"
           />
         </div>
       </div>
       <div>
-        <label htmlFor="reset-confirm" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="reset-confirm" className="block text-sm font-medium text-slate-300">
           비밀번호 확인
         </label>
-        <div className="mt-1.5 flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2.5">
+        <div className="mt-1.5 flex items-center gap-3 rounded-lg border border-[#2E425C] bg-[#1A2B42] px-3 py-2.5">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
@@ -215,7 +215,7 @@ export default function ResetPasswordForm() {
             onChange={(e) => setConfirm(e.target.value)}
             required
             autoComplete="new-password"
-            className="flex-1 bg-transparent text-gray-900 placeholder:text-gray-400 focus:outline-none"
+            className="flex-1 bg-transparent text-[#F3F5F8] placeholder:text-gray-400 focus:outline-none"
           />
         </div>
       </div>
@@ -223,7 +223,7 @@ export default function ResetPasswordForm() {
       <button
         type="submit"
         disabled={isLoading}
-        className="mt-6 w-full rounded-xl bg-[#2563EB] py-3.5 text-base font-medium text-white transition-colors hover:bg-[#1d4ed8] disabled:opacity-70"
+        className="mt-6 w-full rounded-xl bg-[#356AE6] py-3.5 text-base font-medium text-white transition-colors hover:bg-[#2B5AD4] disabled:opacity-70"
       >
         {isLoading ? "변경 중..." : "비밀번호 변경"}
       </button>

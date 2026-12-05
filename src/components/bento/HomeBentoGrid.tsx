@@ -18,7 +18,7 @@ export default function HomeBentoGrid() {
   return (
     <section
       id="home-project-cards"
-      className="scroll-mt-24 border-t border-slate-200/80 bg-[#e8ecf1] px-4 py-4 md:px-8 md:py-5 lg:px-12"
+      className="scroll-mt-24 border-t border-[#2E425C]/80 bg-[#e8ecf1] px-4 py-4 md:px-8 md:py-5 lg:px-12"
       aria-label="Side-Sync 단기 일자리와 공수 관리"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-4 md:gap-5 lg:gap-5">

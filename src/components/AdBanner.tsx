@@ -116,7 +116,7 @@ export default function AdBanner({
   if (showPlaceholder) {
     return (
       <div
-        className={`flex min-h-[90px] w-full items-center justify-center rounded-lg border border-dashed border-slate-300 bg-slate-100 text-sm font-medium text-slate-500 ${className}`.trim()}
+        className={`flex min-h-[90px] w-full items-center justify-center rounded-lg border border-dashed border-slate-300 bg-[#223550] text-sm font-medium text-slate-500 ${className}`.trim()}
         data-ad-placeholder
       >
         광고 영역

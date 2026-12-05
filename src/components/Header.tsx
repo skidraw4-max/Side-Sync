@@ -187,17 +187,17 @@ export default function Header({ variant = "default" }: HeaderProps) {
   const isLoggedIn = !!user;
 
   const navLinkClass =
-    "whitespace-nowrap text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 md:text-[15px]";
+    "whitespace-nowrap text-sm font-medium text-slate-400 transition-colors hover:text-[#F3F5F8] md:text-[15px]";
 
-  /** 시안: 캡슐형, 진한 네이비 블루 */
+  /** 다크 헤더 위 Primary CTA */
   const signInButtonClass =
-    "inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-[#0f2744] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0a1c32] focus:outline-none focus:ring-2 focus:ring-[#0f2744] focus:ring-offset-2";
+    "inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-[#356AE6] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#2B5AD4] focus:outline-none focus:ring-2 focus:ring-[#356AE6] focus:ring-offset-2 focus:ring-offset-[#1A2B42]";
 
   const hamburgerButtonClass =
-    "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:ring-offset-2";
+    "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#2E425C] text-slate-300 transition hover:bg-[#223550] focus:outline-none focus:ring-2 focus:ring-[#356AE6] focus:ring-offset-2 focus:ring-offset-[#1A2B42]";
 
   const mobileNavLinkClass =
-    "flex min-h-[52px] items-center rounded-xl px-4 text-lg font-semibold text-slate-800 transition hover:bg-slate-50 active:bg-slate-100";
+    "flex min-h-[52px] items-center rounded-xl px-4 text-lg font-semibold text-[#E2E8F0] transition hover:bg-[#223550] active:bg-[#223550]";
 
   const mobileDrawerLinks = variant === "onboarding" ? NAV_LINKS.onboarding : NAV_LINKS.default;
   const showMobileNavLayer = variant === "onboarding" || (variant === "default" && authReady);
@@ -219,7 +219,7 @@ export default function Header({ variant = "default" }: HeaderProps) {
       );
     }
     if (!authReady) {
-      return <div className="h-11 w-11 shrink-0 animate-pulse rounded-xl bg-slate-200" aria-hidden aria-busy />;
+      return <div className="h-11 w-11 shrink-0 animate-pulse rounded-xl bg-[#223550]" aria-hidden aria-busy />;
     }
     return (
       <button type="button" className={hamburgerButtonClass} {...hamburgerButtonProps}>
@@ -234,7 +234,7 @@ export default function Header({ variant = "default" }: HeaderProps) {
       <button
         type="button"
         onClick={() => setDropdownOpen((o) => !o)}
-        className="flex h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-slate-200 transition-opacity hover:opacity-90"
+        className="flex h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-[#2E425C] transition-opacity hover:opacity-90"
         aria-label="프로필 메뉴"
       >
         {profile?.avatar_url ? (
@@ -252,17 +252,17 @@ export default function Header({ variant = "default" }: HeaderProps) {
         )}
       </button>
       {dropdownOpen && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-48 rounded-xl border border-slate-100 bg-white py-2 shadow-xl">
-          <Link href="/profile" onClick={() => setDropdownOpen(false)} className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50">
+        <div className="absolute right-0 top-full z-50 mt-2 w-48 rounded-xl border border-[#2E425C]/80 bg-[#1A2B42] py-2 shadow-xl">
+          <Link href="/profile" onClick={() => setDropdownOpen(false)} className="block px-4 py-2.5 text-sm text-slate-300 hover:bg-[#223550]">
             마이페이지
           </Link>
-          <Link href="/profile/edit" onClick={() => setDropdownOpen(false)} className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50">
+          <Link href="/profile/edit" onClick={() => setDropdownOpen(false)} className="block px-4 py-2.5 text-sm text-slate-300 hover:bg-[#223550]">
             프로필 수정
           </Link>
-          <Link href="/projects" onClick={() => setDropdownOpen(false)} className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50">
+          <Link href="/projects" onClick={() => setDropdownOpen(false)} className="block px-4 py-2.5 text-sm text-slate-300 hover:bg-[#223550]">
             내 프로젝트
           </Link>
-          <button type="button" onClick={handleLogout} className="w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-slate-50">
+          <button type="button" onClick={handleLogout} className="w-full px-4 py-2.5 text-left text-sm text-slate-300 hover:bg-[#223550]">
             로그아웃
           </button>
         </div>
@@ -306,7 +306,7 @@ export default function Header({ variant = "default" }: HeaderProps) {
           </Link>
         ))
       ) : !authReady ? (
-        <div className="hidden h-5 w-40 animate-pulse rounded-xl bg-slate-100 md:block" aria-hidden />
+        <div className="hidden h-5 w-40 animate-pulse rounded-xl bg-[#223550] md:block" aria-hidden />
       ) : isLoggedIn ? (
         <>
           {NAV_LINKS.default.map(({ label, href }) => (
@@ -326,18 +326,18 @@ export default function Header({ variant = "default" }: HeaderProps) {
   );
 
   return (
-    <header className="sticky top-0 z-50 min-h-14 border-b border-slate-200 bg-white">
+    <header className="sticky top-0 z-50 min-h-14 border-b border-[#2E425C] bg-[#1A2B42]">
       {variant === "default" && latestAnnouncement ? (
         <Link
           href="/announcements"
-          className="block border-b border-blue-100 bg-blue-50/80 px-4 py-2 text-center text-[15px] leading-snug text-blue-800 hover:bg-blue-100/70 md:px-8"
+          className="block border-b border-[#356AE6]/25 bg-[#356AE6]/15 px-4 py-2 text-center text-[15px] leading-snug text-[#BFD0FF] hover:bg-[#356AE6]/25 md:px-8"
         >
           <span className="font-semibold">공지</span>
           <span className="mx-2">•</span>
           <span className="truncate align-middle">{latestAnnouncement.title}</span>
         </Link>
       ) : null}
-      <div className="relative mx-auto flex min-h-14 w-full max-w-7xl items-center justify-between gap-3 px-4 py-3 md:min-h-24 md:gap-8 md:px-8 md:py-3 lg:px-12">
+      <div className="relative mx-auto flex min-h-14 w-full max-w-[1200px] items-center justify-between gap-3 px-4 py-3 md:min-h-20 md:gap-6 md:px-6 md:py-3 lg:px-8">
         {/* 좌: 모바일 햄버거 | 데스크톱 로고+이미지+텍스트 */}
         <div className="z-10 min-w-0 shrink-0">
           <div className="md:hidden">{renderMobileLeadingMenu()}</div>
@@ -355,7 +355,7 @@ export default function Header({ variant = "default" }: HeaderProps) {
         <div className="pointer-events-none absolute inset-x-0 top-1/2 z-0 flex -translate-y-1/2 justify-center md:hidden">
           <Link
             href="/"
-            className="pointer-events-auto text-lg font-semibold tracking-tight text-slate-900"
+            className="pointer-events-auto text-lg font-semibold tracking-tight text-[#F3F5F8]"
           >
             Side-Sync.io
           </Link>
@@ -379,16 +379,16 @@ export default function Header({ variant = "default" }: HeaderProps) {
             role="dialog"
             aria-modal="true"
             aria-label="사이드 메뉴"
-            className={`fixed inset-y-0 right-0 z-[61] flex w-[min(100%,20rem)] flex-col bg-white shadow-2xl transition-transform duration-200 ease-out md:hidden ${
+            className={`fixed inset-y-0 right-0 z-[61] flex w-[min(100%,20rem)] flex-col bg-[#1A2B42] shadow-2xl transition-transform duration-200 ease-out md:hidden ${
               mobileMenuOpen ? "translate-x-0" : "pointer-events-none translate-x-full"
             }`}
           >
-            <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-              <span className="text-sm font-semibold text-slate-900">메뉴</span>
+            <div className="flex items-center justify-between border-b border-[#2E425C]/80 px-4 py-3">
+              <span className="text-sm font-semibold text-[#F3F5F8]">메뉴</span>
               <button
                 type="button"
                 onClick={closeMobileMenu}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:ring-offset-2"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 transition hover:bg-[#223550] hover:text-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-[#356AE6] focus:ring-offset-2"
                 aria-label="메뉴 닫기"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -412,7 +412,7 @@ export default function Header({ variant = "default" }: HeaderProps) {
             </nav>
 
             {variant === "default" && isLoggedIn ? (
-              <div className="border-t border-slate-100 px-2 py-3">
+              <div className="border-t border-[#2E425C]/80 px-2 py-3">
                 <Link href="/profile" onClick={closeMobileMenu} className={mobileNavLinkClass}>
                   마이페이지
                 </Link>
@@ -429,11 +429,11 @@ export default function Header({ variant = "default" }: HeaderProps) {
             ) : null}
 
             {!isLoggedIn ? (
-              <div className="border-t border-slate-100 px-4 py-4">
+              <div className="border-t border-[#2E425C]/80 px-4 py-4">
                 <Link
                   href="/login"
                   onClick={closeMobileMenu}
-                  className="text-sm font-medium text-slate-500 transition hover:text-[#2563EB]"
+                  className="text-sm font-medium text-slate-500 transition hover:text-[#356AE6]"
                 >
                   로그인
                 </Link>

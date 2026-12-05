@@ -17,14 +17,14 @@ export default function KanbanWikiList({ projectId, items }: KanbanWikiListProps
   if (items.length === 0) return null;
 
   return (
-    <div className="mt-3 rounded-xl border border-gray-100 bg-gray-50/90 px-3 py-3">
-      <p className="mb-2 text-xs font-semibold text-gray-600">{WORKSPACE.kanbanWikiListHeading}</p>
-      <ul className="list-disc space-y-1.5 pl-5 text-sm text-gray-800 marker:text-[#2563EB]">
+    <div className="mt-3 rounded-xl border border-[#2E425C] bg-[#223550]/90 px-3 py-3">
+      <p className="mb-2 text-xs font-semibold text-slate-400">{WORKSPACE.kanbanWikiListHeading}</p>
+      <ul className="list-disc space-y-1.5 pl-5 text-sm text-[#E2E8F0] marker:text-[#356AE6]">
         {items.map((w) => (
           <li key={w.id} className="leading-snug">
             <Link
               href={`/projects/${projectId}/workspace/wiki/${w.id}`}
-              className="rounded-sm text-gray-800 outline-none transition-colors hover:text-[#2563EB] hover:underline focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+              className="rounded-sm text-[#E2E8F0] outline-none transition-colors hover:text-[#356AE6] hover:underline focus-visible:ring-2 focus-visible:ring-[#356AE6] focus-visible:ring-offset-2"
             >
               {w.title}
             </Link>

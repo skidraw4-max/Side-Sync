@@ -141,7 +141,7 @@ export default function NotificationDropdown() {
   if (!userId) {
     return (
       <div
-        className="h-9 w-9 shrink-0 rounded-full bg-gray-100 animate-pulse"
+        className="h-9 w-9 shrink-0 rounded-full bg-[#223550] animate-pulse"
         aria-hidden
         aria-busy="true"
       />
@@ -153,7 +153,7 @@ export default function NotificationDropdown() {
       <button
         type="button"
         onClick={() => setIsOpen((o) => !o)}
-        className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200"
+        className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#223550] text-slate-400 transition-colors hover:bg-gray-200"
         aria-label="알림"
       >
         <svg
@@ -179,14 +179,14 @@ export default function NotificationDropdown() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-[400px] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl">
-          <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
-            <h3 className="font-semibold text-gray-900">알림</h3>
+        <div className="absolute right-0 top-full z-50 mt-2 w-[400px] overflow-hidden rounded-xl border border-[#2E425C] bg-[#1A2B42] shadow-xl">
+          <div className="flex items-center justify-between border-b border-[#2E425C] px-4 py-3">
+            <h3 className="font-semibold text-[#F3F5F8]">알림</h3>
             {hasUnread && (
               <button
                 type="button"
                 onClick={markAllAsRead}
-                className="text-sm font-medium text-[#2563EB] hover:underline"
+                className="text-sm font-medium text-[#356AE6] hover:underline"
               >
                 모두 읽음
               </button>
@@ -228,7 +228,7 @@ export default function NotificationDropdown() {
                 ))}
 
                 {earlierToday.length > 0 && (
-                  <div className="border-t border-gray-100 px-4 pt-3 pb-1">
+                  <div className="border-t border-[#2E425C] px-4 pt-3 pb-1">
                     <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
                       오늘 이전
                     </p>
@@ -246,11 +246,11 @@ export default function NotificationDropdown() {
             )}
           </div>
 
-          <div className="border-t border-gray-100 py-2">
+          <div className="border-t border-[#2E425C] py-2">
             <Link
               href="/notifications"
               onClick={() => setIsOpen(false)}
-              className="block py-2 text-center text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+              className="block py-2 text-center text-sm font-medium text-slate-400 hover:bg-[#223550] hover:text-[#F3F5F8]"
             >
               모든 알림 보기
             </Link>

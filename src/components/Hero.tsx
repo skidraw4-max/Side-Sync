@@ -22,7 +22,7 @@ export default function Hero() {
       />
 
       <div className="relative mx-auto flex max-w-5xl flex-col items-center text-center">
-        <h1 className="text-5xl font-extrabold leading-[1.1] tracking-tight text-slate-900 md:text-6xl lg:text-7xl">
+        <h1 className="text-5xl font-extrabold leading-[1.1] tracking-tight text-[#F3F5F8] md:text-6xl lg:text-7xl">
           사이드 프로젝트가{" "}
           <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
             경력
@@ -30,10 +30,10 @@ export default function Hero() {
           이 되는{" "}
           <span className="text-emerald-600">순간</span>
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 md:mt-5 md:text-lg md:leading-relaxed">
-          나만의 <span className="font-semibold text-slate-800">아이디어</span>를 구체화할{" "}
-          <span className="font-semibold text-slate-800">최적의 파트너</span>를 만나고,{" "}
-          <span className="font-semibold text-slate-800">전용 협업 툴</span>로 실현해 보세요.
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-400 md:mt-5 md:text-lg md:leading-relaxed">
+          나만의 <span className="font-semibold text-[#E2E8F0]">아이디어</span>를 구체화할{" "}
+          <span className="font-semibold text-[#E2E8F0]">최적의 파트너</span>를 만나고,{" "}
+          <span className="font-semibold text-[#E2E8F0]">전용 협업 툴</span>로 실현해 보세요.
         </p>
         <Link
           href="/signup"

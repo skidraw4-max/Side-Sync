@@ -24,10 +24,10 @@ export default function ManageApplicantsSidebar({
   const baseHref = `/projects/${projectId}/manage`;
 
   return (
-    <aside className="page-content-scale flex w-64 shrink-0 flex-col border-r border-slate-200 bg-white">
-      <div className="border-b border-slate-100 p-4">
+    <aside className="page-content-scale flex w-64 shrink-0 flex-col border-r border-[#2E425C] bg-[#1A2B42]">
+      <div className="border-b border-[#2E425C]/80 p-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#2563EB]">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#356AE6]">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="20"
@@ -41,7 +41,7 @@ export default function ManageApplicantsSidebar({
             </svg>
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate font-semibold text-slate-900">{projectTitle}</p>
+            <p className="truncate font-semibold text-[#F3F5F8]">{projectTitle}</p>
             <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
               Lead: {teamLeaderName}
             </p>
@@ -59,8 +59,8 @@ export default function ManageApplicantsSidebar({
               href={href}
               className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                 isActive
-                  ? "border-l-2 border-[#2563EB] bg-blue-50/80 text-[#2563EB]"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? "border-l-2 border-[#356AE6] bg-blue-50/80 text-[#356AE6]"
+                  : "text-slate-400 hover:bg-[#223550] hover:text-[#F3F5F8]"
               }`}
             >
               {item.icon === "layout" && (
@@ -103,10 +103,10 @@ export default function ManageApplicantsSidebar({
         })}
       </nav>
 
-      <div className="border-t border-slate-100 p-3">
+      <div className="border-t border-[#2E425C]/80 p-3">
         <Link
           href={`/projects/${projectId}/manage`}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#356AE6] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2B5AD4]"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M12 5v14M5 12h14" />
@@ -115,7 +115,7 @@ export default function ManageApplicantsSidebar({
         </Link>
         <a
           href="#"
-          className="mt-4 flex items-center gap-2 px-3 py-2 text-sm text-slate-500 hover:text-slate-700"
+          className="mt-4 flex items-center gap-2 px-3 py-2 text-sm text-slate-500 hover:text-slate-300"
         >
           <span>?</span>
           Help Center

@@ -29,7 +29,7 @@ export default function MyProjectsSection() {
   return (
     <section className="px-6 md:px-12 lg:px-24">
       <div className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900">내 프로젝트</h2>
+        <h2 className="text-2xl font-bold text-[#F3F5F8]">내 프로젝트</h2>
         <p className="mt-1 text-sm text-gray-500">
           내가 올린 모집과 참여 중인 사이드 프로젝트입니다.
         </p>
@@ -63,7 +63,7 @@ export default function MyProjectsSection() {
       )}
 
       {!isLoading && projects && projects.length > 0 && (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-6 xl:gap-7">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.slice(0, 6).map((project) => (
             <ProjectCard
               key={project.id}
@@ -74,6 +74,8 @@ export default function MyProjectsSection() {
               description={project.description}
               gradient={project.gradient}
               recruitmentState={project.recruitmentState}
+              recruitmentRoles={project.recruitmentRoles}
+              durationMonths={project.durationMonths}
               completedPostAction={project.completedPostAction ?? null}
               showWorkspaceLink
             />
@@ -83,7 +85,7 @@ export default function MyProjectsSection() {
       {!isLoading && projects && projects.length > 0 && (
         <Link
           href="/projects"
-          className="mt-6 inline-flex items-center gap-1 text-[#2563EB] font-medium hover:underline"
+          className="mt-6 inline-flex items-center gap-1 text-[#356AE6] font-medium hover:underline"
         >
           전체 보기
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

@@ -189,54 +189,54 @@ export default function EditProjectPage() {
       <main className="page-content-scale px-6 pb-16 pt-8 md:px-12 lg:px-24">
         <div className="mx-auto max-w-2xl">
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-gray-900">프로젝트 수정</h1>
+            <h1 className="text-2xl font-bold text-[#F3F5F8]">프로젝트 수정</h1>
             <p className="mt-1 text-gray-500">사이드 프로젝트 정보와 모집 역할을 수정하고 저장합니다.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-              <h2 className="text-lg font-semibold text-gray-900">프로젝트 정보</h2>
+            <div className="rounded-2xl border border-[#2E425C] bg-[#1A2B42] p-6 shadow-sm">
+              <h2 className="text-lg font-semibold text-[#F3F5F8]">프로젝트 정보</h2>
               <div className="mt-6 space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">프로젝트 제목</label>
+                  <label className="block text-sm font-medium text-slate-300">프로젝트 제목</label>
                   <input
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-gray-200 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+                    className="mt-1.5 w-full rounded-lg border border-[#2E425C] px-4 py-2.5 text-[#F3F5F8] placeholder:text-gray-400 focus:border-[#356AE6] focus:outline-none focus:ring-1 focus:ring-[#356AE6]"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">한 줄 소개</label>
+                  <label className="block text-sm font-medium text-slate-300">한 줄 소개</label>
                   <textarea
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     rows={2}
-                    className="mt-1.5 w-full resize-none rounded-lg border border-gray-200 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+                    className="mt-1.5 w-full resize-none rounded-lg border border-[#2E425C] px-4 py-2.5 text-[#F3F5F8] placeholder:text-gray-400 focus:border-[#356AE6] focus:outline-none focus:ring-1 focus:ring-[#356AE6]"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">상세 목표 및 내용</label>
+                  <label className="block text-sm font-medium text-slate-300">상세 목표 및 내용</label>
                   <textarea
                     value={goal}
                     onChange={(e) => setGoal(e.target.value)}
                     rows={5}
-                    className="mt-1.5 w-full resize-y rounded-lg border border-gray-200 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+                    className="mt-1.5 w-full resize-y rounded-lg border border-[#2E425C] px-4 py-2.5 text-[#F3F5F8] placeholder:text-gray-400 focus:border-[#356AE6] focus:outline-none focus:ring-1 focus:ring-[#356AE6]"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">기술 스택</label>
+                  <label className="block text-sm font-medium text-slate-300">기술 스택</label>
                   <div className="mt-1.5 flex flex-wrap gap-2">
                     {techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="inline-flex items-center gap-1 rounded-full bg-[#2563EB]/10 px-3 py-1 text-sm font-medium text-[#2563EB]"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#356AE6]/10 px-3 py-1 text-sm font-medium text-[#356AE6]"
                       >
                         {tech}
                         <button
                           type="button"
                           onClick={() => removeTech(tech)}
-                          className="rounded p-0.5 hover:bg-[#2563EB]/20"
+                          className="rounded p-0.5 hover:bg-[#356AE6]/20"
                           aria-label={`${tech} 제거`}
                         >
                           <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -254,12 +254,12 @@ export default function EditProjectPage() {
                       onChange={(e) => setTechInput(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addTech())}
                       placeholder="Figma, Node.js 등 추가"
-                      className="flex-1 rounded-lg border border-gray-200 px-4 py-2.5 text-sm focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+                      className="flex-1 rounded-lg border border-[#2E425C] px-4 py-2.5 text-sm focus:border-[#356AE6] focus:outline-none focus:ring-1 focus:ring-[#356AE6]"
                     />
                     <button
                       type="button"
                       onClick={addTech}
-                      className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                      className="rounded-lg border border-[#2E425C] px-4 py-2.5 text-sm font-medium text-slate-300 hover:bg-[#223550]"
                     >
                       추가
                     </button>
@@ -268,7 +268,7 @@ export default function EditProjectPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+            <div className="rounded-2xl border border-[#2E425C] bg-[#1A2B42] p-6 shadow-sm">
               <div className="mb-6 flex items-center gap-2">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -276,7 +276,7 @@ export default function EditProjectPage() {
                   height="24"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#2563EB"
+                  stroke="#356AE6"
                   strokeWidth="2"
                   className="shrink-0"
                 >
@@ -285,7 +285,7 @@ export default function EditProjectPage() {
                   <line x1="19" y1="8" x2="19" y2="14" />
                   <line x1="22" y1="11" x2="16" y2="11" />
                 </svg>
-                <h2 className="text-lg font-semibold text-gray-900">직군별 모집 설정</h2>
+                <h2 className="text-lg font-semibold text-[#F3F5F8]">직군별 모집 설정</h2>
               </div>
 
               <div className="space-y-4">
@@ -313,7 +313,7 @@ export default function EditProjectPage() {
                       onChange={(e) => updateRecruitment(r.id, "role", e.target.value)}
                       placeholder="직군명 입력 (예: 마케터, PM)"
                       autoComplete="off"
-                      className="min-w-0 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+                      className="min-w-0 rounded-lg border border-[#2E425C] bg-[#1A2B42] px-3 py-2 text-sm text-[#F3F5F8] placeholder:text-gray-400 focus:border-[#356AE6] focus:outline-none focus:ring-1 focus:ring-[#356AE6]"
                     />
                     <div className="flex items-center gap-1">
                       <input
@@ -323,7 +323,7 @@ export default function EditProjectPage() {
                         onChange={(e) =>
                           updateRecruitment(r.id, "count", Math.max(1, parseInt(e.target.value, 10) || 1))
                         }
-                        className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+                        className="w-full rounded-lg border border-[#2E425C] bg-[#1A2B42] px-3 py-2 text-sm text-[#F3F5F8] focus:border-[#356AE6] focus:outline-none focus:ring-1 focus:ring-[#356AE6]"
                       />
                       <span className="text-sm text-gray-500">명</span>
                     </div>
@@ -333,7 +333,7 @@ export default function EditProjectPage() {
                         const v = e.target.value;
                         updateRecruitment(r.id, "status", v === "urgent" ? "urgent" : "recruiting");
                       }}
-                      className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+                      className="rounded-lg border border-[#2E425C] bg-[#1A2B42] px-3 py-2 text-sm text-[#F3F5F8] focus:border-[#356AE6] focus:outline-none focus:ring-1 focus:ring-[#356AE6]"
                     >
                       {STATUS_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -370,7 +370,7 @@ export default function EditProjectPage() {
                   <button
                     type="button"
                     onClick={addRecruitment}
-                    className="flex items-center gap-2 rounded-lg border-2 border-dashed border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:border-[#2563EB] hover:bg-blue-50 hover:text-[#2563EB]"
+                    className="flex items-center gap-2 rounded-lg border-2 border-dashed border-gray-300 bg-[#1A2B42] px-4 py-2.5 text-sm font-medium text-slate-400 transition-colors hover:border-[#356AE6] hover:bg-blue-50 hover:text-[#356AE6]"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -393,14 +393,14 @@ export default function EditProjectPage() {
             <div className="flex justify-end gap-3">
               <Link
                 href={`/projects/${projectId}`}
-                className="rounded-lg border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                className="rounded-lg border border-[#2E425C] px-5 py-2.5 text-sm font-medium text-slate-300 hover:bg-[#223550]"
               >
                 취소
               </Link>
               <button
                 type="submit"
                 disabled={isLoading}
-                className="rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#1d4ed8] disabled:opacity-70"
+                className="rounded-lg bg-[#356AE6] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#2B5AD4] disabled:opacity-70"
               >
                 {isLoading ? "저장 중..." : "저장"}
               </button>

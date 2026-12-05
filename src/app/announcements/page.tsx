@@ -32,10 +32,10 @@ function AnnouncementArticle({
   const cat = (item.category || "general").trim();
   return (
     <article
-      className={`rounded-2xl bg-white p-6 shadow-sm ${
+      className={`rounded-2xl bg-[#1A2B42] p-6 shadow-sm ${
         isGuide
           ? "border border-emerald-200 ring-1 ring-emerald-100/70"
-          : "border border-slate-200"
+          : "border border-[#2E425C]"
       }`}
     >
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -48,27 +48,27 @@ function AnnouncementArticle({
           className={`rounded-full px-2 py-0.5 text-xs font-medium uppercase tracking-wide ${
             isGuide
               ? "border border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border border-slate-200 bg-slate-50 text-slate-600"
+              : "border border-[#2E425C] bg-[#223550] text-slate-400"
           }`}
         >
           {cat || "general"}
         </span>
         <span className="ml-auto text-xs text-slate-500">{formatRelativeTime(item.created_at)}</span>
       </div>
-      <h3 className="text-xl font-bold tracking-tight text-slate-900">{item.title}</h3>
+      <h3 className="text-xl font-bold tracking-tight text-[#F3F5F8]">{item.title}</h3>
       <div
-        className={`prose prose-slate mt-4 max-w-none text-slate-700 prose-p:leading-relaxed prose-p:text-[15px] prose-headings:font-semibold prose-a:text-blue-600 ${
-          isGuide ? "prose-headings:text-slate-900" : ""
+        className={`prose prose-slate mt-4 max-w-none text-slate-300 prose-p:leading-relaxed prose-p:text-[15px] prose-headings:font-semibold prose-a:text-blue-600 ${
+          isGuide ? "prose-headings:text-[#F3F5F8]" : ""
         }`}
       >
         <p className="whitespace-pre-wrap">{item.content}</p>
       </div>
       {canManage ? (
-        <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+        <div className="mt-4 flex flex-wrap gap-2 border-t border-[#2E425C]/80 pt-4">
           <button
             type="button"
             onClick={onEdit}
-            className="rounded-md border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="rounded-md border border-[#2E425C] px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-[#223550]"
           >
             수정
           </button>
@@ -194,14 +194,14 @@ export default function AnnouncementsPage() {
 
   return (
     <main className="page-content-scale mx-auto min-h-[calc(100vh-160px)] w-full max-w-3xl px-4 py-10 md:max-w-4xl md:px-10">
-      <header className="mb-10 border-b border-slate-200 pb-8">
+      <header className="mb-10 border-b border-[#2E425C] pb-8">
         <p className="text-sm font-medium text-blue-600">Side-Sync 공지</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#F3F5F8] md:text-4xl">
           공지사항 · 가이드
         </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
-          서비스 업데이트와 정책 안내, 처음 오신 분을 위한 <strong className="font-semibold text-slate-800">이용 가이드</strong>를
-          모았습니다. 관리자는 카테고리에 <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm">guide</code>를
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-400">
+          서비스 업데이트와 정책 안내, 처음 오신 분을 위한 <strong className="font-semibold text-[#E2E8F0]">이용 가이드</strong>를
+          모았습니다. 관리자는 카테고리에 <code className="rounded bg-[#223550] px-1.5 py-0.5 text-sm">guide</code>를
           넣으면 아래 &quot;가이드&quot; 묶음에 먼저 노출됩니다.
         </p>
         {canManage ? (
@@ -218,8 +218,8 @@ export default function AnnouncementsPage() {
       </header>
 
       {canManage ? (
-        <section className="mb-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="mb-3 text-sm font-semibold text-slate-800">
+        <section className="mb-8 rounded-2xl border border-[#2E425C] bg-[#1A2B42] p-5 shadow-sm">
+          <h2 className="mb-3 text-sm font-semibold text-[#E2E8F0]">
             {editing ? "공지 수정" : "공지 작성"}
           </h2>
           <div className="space-y-2">
@@ -227,22 +227,22 @@ export default function AnnouncementsPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="제목"
-              className="w-full rounded-md border border-slate-200 px-3 py-2 text-sm"
+              className="w-full rounded-md border border-[#2E425C] px-3 py-2 text-sm"
             />
             <input
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               placeholder="카테고리"
-              className="w-full rounded-md border border-slate-200 px-3 py-2 text-sm"
+              className="w-full rounded-md border border-[#2E425C] px-3 py-2 text-sm"
             />
             <textarea
               value={content}
               onChange={(e) => setContent(e.target.value)}
               rows={4}
               placeholder="내용"
-              className="w-full rounded-md border border-slate-200 px-3 py-2 text-sm"
+              className="w-full rounded-md border border-[#2E425C] px-3 py-2 text-sm"
             />
-            <label className="inline-flex items-center gap-2 text-sm text-slate-700">
+            <label className="inline-flex items-center gap-2 text-sm text-slate-300">
               <input type="checkbox" checked={pinned} onChange={(e) => setPinned(e.target.checked)} />
               상단 고정
             </label>
@@ -258,7 +258,7 @@ export default function AnnouncementsPage() {
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="rounded-md border border-slate-200 px-3 py-1.5 text-sm text-slate-700"
+                  className="rounded-md border border-[#2E425C] px-3 py-1.5 text-sm text-slate-300"
                 >
                   취소
                 </button>
@@ -270,19 +270,19 @@ export default function AnnouncementsPage() {
 
       {isLoading ? (
         <div className="space-y-3">
-          <div className="h-24 animate-pulse rounded-2xl bg-slate-100" />
-          <div className="h-24 animate-pulse rounded-2xl bg-slate-100" />
+          <div className="h-24 animate-pulse rounded-2xl bg-[#223550]" />
+          <div className="h-24 animate-pulse rounded-2xl bg-[#223550]" />
         </div>
       ) : error ? (
         <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
           공지사항을 불러오지 못했습니다: {error}
         </div>
       ) : rows.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/80 p-10 text-center">
-          <p className="text-sm font-medium text-slate-700">등록된 공지사항이 없습니다.</p>
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-[#223550]/80 p-10 text-center">
+          <p className="text-sm font-medium text-slate-300">등록된 공지사항이 없습니다.</p>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-500">
             샘플 가이드를 올릴 때는 제목에 &quot;시작하기&quot; 등을 쓰고, 카테고리를{" "}
-            <code className="rounded bg-white px-1 py-0.5 text-xs ring-1 ring-slate-200">guide</code>로
+            <code className="rounded bg-[#1A2B42] px-1 py-0.5 text-xs ring-1 ring-slate-200">guide</code>로
             지정하면 방문자에게 먼저 보이기 좋습니다.
           </p>
         </div>
@@ -292,7 +292,7 @@ export default function AnnouncementsPage() {
             <section aria-labelledby="announcements-guide-heading">
               <h2
                 id="announcements-guide-heading"
-                className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900"
+                className="mb-4 flex items-center gap-2 text-lg font-bold text-[#F3F5F8]"
               >
                 <span
                   className="rounded-md bg-emerald-50 px-2 py-1 text-xs font-semibold uppercase tracking-wide text-emerald-800 ring-1 ring-emerald-200/80"
@@ -328,7 +328,7 @@ export default function AnnouncementsPage() {
             <section aria-labelledby="announcements-rest-heading">
               <h2
                 id="announcements-rest-heading"
-                className="mb-4 text-lg font-bold text-slate-900"
+                className="mb-4 text-lg font-bold text-[#F3F5F8]"
               >
                 전체 공지
               </h2>
@@ -359,7 +359,7 @@ export default function AnnouncementsPage() {
       <div className="mt-10">
         <Link
           href="/"
-          className="inline-flex rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          className="inline-flex rounded-lg border border-[#2E425C] px-4 py-2 text-sm font-medium text-slate-300 hover:bg-[#223550]"
         >
           홈으로
         </Link>

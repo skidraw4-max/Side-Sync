@@ -32,14 +32,14 @@ export function Skeleton({ className = "", rounded = "md" }: SkeletonProps) {
 /** 프로젝트 카드 형태 스켈레톤 (메인/프로필) */
 export function ProjectCardSkeleton() {
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#2E425C] bg-[#1A2B42] shadow-sm">
       <Skeleton className="h-28 w-full sm:h-32 md:h-36" rounded="none" />
       <div className="space-y-2 px-4 pb-2 pt-3.5 sm:px-5 sm:pt-4">
         <Skeleton className="h-6 w-4/5" rounded="md" />
         <Skeleton className="h-3.5 w-full" rounded="md" />
         <Skeleton className="h-3.5 w-2/3" rounded="md" />
       </div>
-      <div className="mt-auto border-t border-gray-100 bg-white px-4 py-3 sm:px-5">
+      <div className="mt-auto border-t border-[#2E425C] bg-[#1A2B42] px-4 py-3 sm:px-5">
         <Skeleton className="mb-2 h-2 w-10" rounded="md" />
         <div className="flex flex-wrap gap-1.5">
           <Skeleton className="h-6 w-14" rounded="md" />
@@ -47,7 +47,7 @@ export function ProjectCardSkeleton() {
           <Skeleton className="h-6 w-16" rounded="md" />
         </div>
       </div>
-      <div className="border-t border-gray-100 px-4 py-3 sm:px-5">
+      <div className="border-t border-[#2E425C] px-4 py-3 sm:px-5">
         <Skeleton className="h-10 w-full" rounded="lg" />
       </div>
     </div>
@@ -62,7 +62,7 @@ export function ProfilePageSkeleton() {
         <div className="mx-auto max-w-5xl">
           <div className="grid gap-6 md:grid-cols-2">
             {/* 프로필 카드 스켈레톤 */}
-            <div className="rounded-2xl bg-white p-8 shadow-sm">
+            <div className="rounded-2xl bg-[#1A2B42] p-8 shadow-sm">
               <div className="flex flex-col items-center md:flex-row md:items-start">
                 <Skeleton className="h-[120px] w-[120px] shrink-0" rounded="full" />
                 <div className="mt-6 flex-1 space-y-3 md:ml-8 md:mt-0">
@@ -73,7 +73,7 @@ export function ProfilePageSkeleton() {
               </div>
             </div>
             {/* 매너 온도 스켈레톤 */}
-            <div className="rounded-2xl bg-white p-8 shadow-sm">
+            <div className="rounded-2xl bg-[#1A2B42] p-8 shadow-sm">
               <div className="flex flex-col items-center">
                 <Skeleton className="h-32 w-32" rounded="full" />
                 <Skeleton className="mt-4 h-5 w-24" />
@@ -103,9 +103,9 @@ export function ProfilePageSkeleton() {
 /** 지원자 관리 페이지 스켈레톤 */
 export function ManageApplicantsSkeleton() {
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-screen bg-[#223550]">
       {/* 사이드바 placeholder */}
-      <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white md:block">
+      <aside className="hidden w-64 shrink-0 border-r border-[#2E425C] bg-[#1A2B42] md:block">
         <div className="p-6">
           <Skeleton className="h-6 w-32" />
           <Skeleton className="mt-4 h-4 w-24" />
@@ -114,7 +114,7 @@ export function ManageApplicantsSkeleton() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* 헤더 placeholder */}
-        <header className="border-b border-slate-200 bg-white px-6 py-4">
+        <header className="border-b border-[#2E425C] bg-[#1A2B42] px-6 py-4">
           <Skeleton className="h-10 w-64" rounded="lg" />
         </header>
 
@@ -132,7 +132,7 @@ export function ManageApplicantsSkeleton() {
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-start sm:gap-6"
+                className="flex flex-col gap-4 rounded-xl border border-[#2E425C] bg-[#1A2B42] p-6 shadow-sm sm:flex-row sm:items-start sm:gap-6"
               >
                 <Skeleton className="h-14 w-14 shrink-0" rounded="full" />
                 <div className="min-w-0 flex-1 space-y-3">
@@ -172,7 +172,7 @@ export function EvaluatePageSkeleton() {
         <Skeleton className="h-7 w-24" rounded="full" />
       </div>
       {[1, 2, 3].map((i) => (
-        <div key={i} className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div key={i} className="rounded-xl border border-[#2E425C] bg-[#1A2B42] p-6 shadow-sm">
           <div className="flex gap-4">
             <Skeleton className="h-14 w-14 shrink-0" rounded="full" />
             <div className="flex-1 space-y-3">

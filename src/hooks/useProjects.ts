@@ -21,10 +21,11 @@ import {
   normalizeProjectTitle,
   normalizeTechStackForCard,
 } from "@/lib/project-row-normalize";
+import { extractRecruitmentRoles } from "@/lib/project-card-meta";
 
 const PROJECTS_QUERY_KEY = ["projects"] as const;
 
-const DEFAULT_GRADIENT = "from-blue-200 via-indigo-200 to-purple-200";
+const DEFAULT_GRADIENT = "from-slate-200 via-slate-100 to-[#356AE6]/25";
 
 export interface ProjectWithId extends ProjectCardProps {
   id: string;
@@ -40,7 +41,14 @@ const FALLBACK_PROJECTS: ProjectWithId[] = DEMO_PROJECTS.map((p, i) => ({
 
 type RowMinimal = Pick<
   Database["public"]["Tables"]["projects"]["Row"],
-  "id" | "title" | "description" | "goal" | "tech_stack" | "status" | "recruitment_status"
+  | "id"
+  | "title"
+  | "description"
+  | "goal"
+  | "tech_stack"
+  | "status"
+  | "recruitment_status"
+  | "duration_months"
 > & {
   manner_temp_target?: string | number | null;
   team_leader_id?: string | null;
@@ -69,6 +77,11 @@ function mapRowToCard(
       row.status,
       row.recruitment_status as RecruitmentStatusRow[] | null
     ),
+    recruitmentRoles: extractRecruitmentRoles(
+      row.recruitment_status as RecruitmentStatusRow[] | null
+    ),
+    durationMonths:
+      typeof row.duration_months === "number" ? row.duration_months : null,
     showWorkspaceLink: opts?.showWorkspaceLink ?? false,
   };
 }

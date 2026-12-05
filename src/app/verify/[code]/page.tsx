@@ -55,8 +55,8 @@ export default async function CertificateVerifyPage({ params }: PageProps) {
   const admin = createAdminClient();
   if (!admin) {
     return (
-      <div className="page-content-scale mx-auto max-w-lg px-4 py-20 text-center text-sm text-slate-600">
-        <p className="font-medium text-slate-900">확인 페이지를 불러올 수 없습니다</p>
+      <div className="page-content-scale mx-auto max-w-lg px-4 py-20 text-center text-sm text-slate-400">
+        <p className="font-medium text-[#F3F5F8]">확인 페이지를 불러올 수 없습니다</p>
         <p className="mt-2">서버 설정(SUPABASE_SERVICE_ROLE_KEY)이 필요합니다.</p>
       </div>
     );
@@ -70,31 +70,31 @@ export default async function CertificateVerifyPage({ params }: PageProps) {
   const { projectTitle, participantName, issuanceNumber } = payload;
 
   return (
-    <div className="page-content-scale min-h-screen bg-slate-100 px-4 py-12">
-      <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <div className="page-content-scale min-h-screen bg-[#223550] px-4 py-12">
+      <div className="mx-auto max-w-lg rounded-2xl border border-[#2E425C] bg-[#1A2B42] p-8 shadow-sm">
         <p className="text-center text-xs font-semibold uppercase tracking-wider text-[#0A66C2]">
           Side-Sync
         </p>
-        <h1 className="mt-2 text-center text-xl font-bold text-slate-900">참여 확인서 검증</h1>
+        <h1 className="mt-2 text-center text-xl font-bold text-[#F3F5F8]">참여 확인서 검증</h1>
         <p className="mt-1 text-center text-sm text-slate-500">
           아래 정보는 발급 시점의 Side-Sync 기록을 기준으로 합니다.
         </p>
         <dl className="mt-8 space-y-4 text-sm">
-          <div className="flex flex-col gap-1 border-b border-slate-100 pb-4">
+          <div className="flex flex-col gap-1 border-b border-[#2E425C]/80 pb-4">
             <dt className="text-slate-500">프로젝트</dt>
-            <dd className="font-semibold text-slate-900">{projectTitle}</dd>
+            <dd className="font-semibold text-[#F3F5F8]">{projectTitle}</dd>
           </div>
-          <div className="flex flex-col gap-1 border-b border-slate-100 pb-4">
+          <div className="flex flex-col gap-1 border-b border-[#2E425C]/80 pb-4">
             <dt className="text-slate-500">성명</dt>
-            <dd className="font-semibold text-slate-900">{participantName}</dd>
+            <dd className="font-semibold text-[#F3F5F8]">{participantName}</dd>
           </div>
-          <div className="flex flex-col gap-1 border-b border-slate-100 pb-4">
+          <div className="flex flex-col gap-1 border-b border-[#2E425C]/80 pb-4">
             <dt className="text-slate-500">발급 번호</dt>
-            <dd className="font-mono text-sm font-semibold text-slate-900">{issuanceNumber}</dd>
+            <dd className="font-mono text-sm font-semibold text-[#F3F5F8]">{issuanceNumber}</dd>
           </div>
           <div className="flex flex-col gap-1">
             <dt className="text-slate-500">검증 시각</dt>
-            <dd className="text-slate-800">
+            <dd className="text-[#E2E8F0]">
               {format(new Date(), "yyyy년 M월 d일 HH:mm", { locale: ko })}
             </dd>
           </div>

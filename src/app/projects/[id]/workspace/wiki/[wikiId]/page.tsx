@@ -61,24 +61,24 @@ export default async function TaskWikiDetailPage({ params }: WikiDetailPageProps
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
       <Link
         href={`/projects/${projectId}/workspace/tasks`}
-        className="inline-flex items-center gap-1 text-sm font-medium text-[#2563EB] hover:underline"
+        className="inline-flex items-center gap-1 text-sm font-medium text-[#356AE6] hover:underline"
       >
         ← 업무 보드
       </Link>
-      <header className="mt-6 rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-        <h1 className="text-xl font-semibold text-gray-900">{row.title}</h1>
+      <header className="mt-6 rounded-xl border border-[#2E425C] bg-[#1A2B42] p-6 shadow-sm">
+        <h1 className="text-xl font-semibold text-[#F3F5F8]">{row.title}</h1>
         <p className="mt-2 text-xs text-gray-500">
           {row.associated_status ? `단계: ${row.associated_status}` : null}
           {row.updated_at ? ` · 갱신 ${new Date(row.updated_at).toLocaleString("ko-KR")}` : null}
         </p>
       </header>
-      <article className="prose prose-sm prose-gray mt-6 max-w-none rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-        <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-gray-800">
+      <article className="prose prose-sm prose-gray mt-6 max-w-none rounded-xl border border-[#2E425C] bg-[#1A2B42] p-6 shadow-sm">
+        <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#E2E8F0]">
           {row.body}
         </pre>
       </article>
       <p className="mt-4 text-center text-xs text-gray-400">
-        <Link href={`/projects/${projectId}/workspace/tasks`} className="text-[#2563EB] hover:underline">
+        <Link href={`/projects/${projectId}/workspace/tasks`} className="text-[#356AE6] hover:underline">
           업무 보드로 돌아가기
         </Link>
       </p>

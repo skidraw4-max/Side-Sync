@@ -32,20 +32,20 @@ export default function EmptyState({
 }: EmptyStateProps) {
   return (
     <div
-      className={`flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white text-center shadow-sm ${
+      className={`flex flex-col items-center justify-center rounded-2xl border border-[#2E425C] bg-[#1A2B42] text-center shadow-sm ${
         compact ? "px-4 py-6" : "px-8 py-16"
       }`}
     >
       {icon && (
         <div
-          className={`flex items-center justify-center rounded-full bg-gray-100 text-[#2563EB] ${
+          className={`flex items-center justify-center rounded-full bg-[#223550] text-[#356AE6] ${
             compact ? "mb-3 h-12 w-12" : "mb-6 h-24 w-24"
           }`}
         >
           {icon}
         </div>
       )}
-      <h3 className={compact ? "text-base font-bold text-gray-900" : "text-xl font-bold text-gray-900"}>{title}</h3>
+      <h3 className={compact ? "text-base font-bold text-[#F3F5F8]" : "text-xl font-bold text-[#F3F5F8]"}>{title}</h3>
       {description && (
         <p className={`max-w-md text-gray-500 ${compact ? "mt-1 text-xs" : "mt-2 text-sm leading-relaxed"}`}>
           {description}
@@ -55,8 +55,8 @@ export default function EmptyState({
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           {actions.map((a) => {
             const baseClass = a.primary
-              ? "inline-flex items-center justify-center rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
-              : "inline-flex items-center justify-center rounded-xl border-2 border-gray-200 bg-white px-6 py-3.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50";
+              ? "inline-flex items-center justify-center rounded-xl bg-[#356AE6] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#2B5AD4]"
+              : "inline-flex items-center justify-center rounded-xl border-2 border-[#2E425C] bg-[#1A2B42] px-6 py-3.5 text-sm font-semibold text-slate-300 transition-colors hover:bg-[#223550]";
             if (a.onClick) {
               return (
                 <button

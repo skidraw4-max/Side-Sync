@@ -60,13 +60,13 @@ export default function PrivacyPage() {
           <li>서비스 개선 및 사용자 맞춤형 콘텐츠 제공</li>
         </ul>
         <div className="not-prose mt-6 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+          <div className="rounded-xl border border-[#2E425C]/80 bg-[#223550] p-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">서비스 제공</p>
-            <p className="mt-2 text-sm text-slate-700">매칭·협업 기능 운영 및 계정 관리</p>
+            <p className="mt-2 text-sm text-slate-300">매칭·협업 기능 운영 및 계정 관리</p>
           </div>
-          <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+          <div className="rounded-xl border border-[#2E425C]/80 bg-[#223550] p-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">맞춤 경험</p>
-            <p className="mt-2 text-sm text-slate-700">프로필·기술 스택 기반 추천 및 개선</p>
+            <p className="mt-2 text-sm text-slate-300">프로필·기술 스택 기반 추천 및 개선</p>
           </div>
         </div>
       </LegalSectionCard>
@@ -108,7 +108,7 @@ export default function PrivacyPage() {
           바랍니다. 이용자는{" "}
           <a
             href="https://www.google.com/settings/ads"
-            className="font-medium text-[#2563EB] hover:underline"
+            className="font-medium text-[#356AE6] hover:underline"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -117,7 +117,7 @@ export default function PrivacyPage() {
           에서 맞춤형 광고를 끄거나,{" "}
           <a
             href="https://www.aboutads.info/choices/"
-            className="font-medium text-[#2563EB] hover:underline"
+            className="font-medium text-[#356AE6] hover:underline"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -129,7 +129,7 @@ export default function PrivacyPage() {
           Google이 개인정보를 처리하는 방식에 대해서는{" "}
           <a
             href="https://policies.google.com/privacy"
-            className="font-medium text-[#2563EB] hover:underline"
+            className="font-medium text-[#356AE6] hover:underline"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -145,8 +145,8 @@ export default function PrivacyPage() {
           <a href="mailto:skidraw4@gmail.com">skidraw4@gmail.com</a>
         </p>
         <div className="not-prose mt-4 flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/50 p-4">
-          <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#2563EB]" aria-hidden />
-          <p className="text-sm text-slate-700">
+          <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#356AE6]" aria-hidden />
+          <p className="text-sm text-slate-300">
             개인정보 관련 문의는 위 이메일로 연락 주시면 신속히 답변드리겠습니다.
           </p>
         </div>
@@ -154,8 +154,8 @@ export default function PrivacyPage() {
 
       <LegalSectionCard id="privacy-appendix" title="부록: 개인정보 수집 및 이용 동의 (가입 시)" icon={ClipboardList}>
         <p>아래 내용은 회원가입 시 체크박스로 동의받는 내용의 예시입니다.</p>
-        <div className="not-prose rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-800">
-          <p className="font-semibold text-slate-900">[필수] 개인정보 수집 및 이용 동의</p>
+        <div className="not-prose rounded-xl border border-[#2E425C] bg-[#223550] p-5 text-sm text-[#E2E8F0]">
+          <p className="font-semibold text-[#F3F5F8]">[필수] 개인정보 수집 및 이용 동의</p>
           <ul className="mt-3 list-inside list-disc space-y-1">
             <li>수집항목: 이메일, 이름, 프로필 이미지</li>
             <li>수집목적: 회원 식별 및 서비스 제공</li>
@@ -168,10 +168,10 @@ export default function PrivacyPage() {
       </LegalSectionCard>
 
       <section className="scroll-mt-28">
-        <div className="rounded-2xl border border-slate-100 bg-white p-8 text-center shadow-sm">
-          <p className="text-slate-600">
+        <div className="rounded-2xl border border-[#2E425C]/80 bg-[#1A2B42] p-8 text-center shadow-sm">
+          <p className="text-slate-400">
             개인정보 처리방침에 관한 문의:{" "}
-            <a href="mailto:skidraw4@gmail.com" className="font-medium text-[#2563EB] hover:underline">
+            <a href="mailto:skidraw4@gmail.com" className="font-medium text-[#356AE6] hover:underline">
               skidraw4@gmail.com
             </a>
           </p>

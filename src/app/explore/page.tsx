@@ -6,7 +6,7 @@ import { ADSENSE_CLIENT_ID, ADSENSE_SLOTS } from "@/lib/ads-config";
 
 export default function ExplorePage() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="min-h-screen bg-[#0F1A2A]">
       <Header />
       <main className="page-content-scale pb-16 pt-[calc(5.5rem/var(--page-content-scale))] md:pt-[calc(7rem/var(--page-content-scale))]">
         <ExploreProjects />

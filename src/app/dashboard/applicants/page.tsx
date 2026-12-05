@@ -227,13 +227,13 @@ export default function ApplicantsDashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="min-h-screen bg-[#0F1A2A]">
       <Header />
       <main className="page-content-scale px-6 py-12 md:px-12 lg:px-24">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">
+              <h1 className="text-2xl font-bold text-[#F3F5F8]">
                 지원자 관리 대시보드
               </h1>
               <p className="mt-1 text-gray-500">
@@ -242,7 +242,7 @@ export default function ApplicantsDashboardPage() {
             </div>
             <Link
               href="/projects"
-              className="rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+              className="rounded-lg border border-[#2E425C] bg-[#1A2B42] px-4 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-[#223550]"
             >
               프로젝트 목록
             </Link>
@@ -259,7 +259,7 @@ export default function ApplicantsDashboardPage() {
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:gap-6"
+                  className="flex flex-col gap-4 rounded-xl border border-[#2E425C] bg-[#1A2B42] p-6 shadow-sm sm:flex-row sm:items-center sm:gap-6"
                 >
                   <Skeleton className="h-12 w-12 shrink-0" rounded="full" />
                   <div className="min-w-0 flex-1 space-y-3">
@@ -296,10 +296,10 @@ export default function ApplicantsDashboardPage() {
               {applications.map((app) => (
                 <div
                   key={app.id}
-                  className="flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-4 rounded-xl border border-[#2E425C] bg-[#1A2B42] p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex flex-1 items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gray-100">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#223550]">
                       {app.applicant?.avatar_url ? (
                         <img
                           src={app.applicant.avatar_url}
@@ -307,13 +307,13 @@ export default function ApplicantsDashboardPage() {
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <span className="text-lg font-semibold text-gray-600">
+                        <span className="text-lg font-semibold text-slate-400">
                           {(app.applicant?.full_name ?? "?")[0].toUpperCase()}
                         </span>
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="font-semibold text-gray-900">
+                      <p className="font-semibold text-[#F3F5F8]">
                         {app.applicant?.full_name ?? "Unknown"}
                       </p>
                       {app.applicant?.email ? (
@@ -322,7 +322,7 @@ export default function ApplicantsDashboardPage() {
                       <p className="text-sm text-gray-500">
                         {app.role ?? "General"} · {app.project_title}
                       </p>
-                      <p className="mt-1 line-clamp-2 text-sm text-gray-600">
+                      <p className="mt-1 line-clamp-2 text-sm text-slate-400">
                         {app.message?.slice(0, 120)}
                         {app.message && app.message.length > 120 ? "…" : ""}
                       </p>
@@ -335,7 +335,7 @@ export default function ApplicantsDashboardPage() {
                         handleStatusUpdate(app.id, app.project_id, "accepted")
                       }
                       disabled={updatingId === app.id}
-                      className="rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8] disabled:opacity-60"
+                      className="rounded-lg bg-[#356AE6] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2B5AD4] disabled:opacity-60"
                     >
                       {updatingId === app.id ? "처리 중" : "수락"}
                     </button>
@@ -345,13 +345,13 @@ export default function ApplicantsDashboardPage() {
                         handleStatusUpdate(app.id, app.project_id, "rejected")
                       }
                       disabled={updatingId === app.id}
-                      className="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-60"
+                      className="rounded-lg border border-gray-300 bg-[#1A2B42] px-4 py-2.5 text-sm font-semibold text-slate-300 transition-colors hover:bg-[#223550] disabled:opacity-60"
                     >
                       거절
                     </button>
                     <Link
                       href={`/projects/${app.project_id}/manage`}
-                      className="text-center text-sm font-medium text-[#2563EB] hover:underline"
+                      className="text-center text-sm font-medium text-[#356AE6] hover:underline"
                     >
                       상세 관리
                     </Link>

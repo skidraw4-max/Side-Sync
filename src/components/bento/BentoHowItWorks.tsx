@@ -13,13 +13,13 @@ const STEPS: WorkStep[] = [
 /** 단기 일자리 서비스의 핵심 이용 흐름 */
 export default function BentoHowItWorks() {
   return (
-    <article className="rounded-xl bg-white p-6 shadow-[0_4px_16px_rgba(0,0,0,0.12)] ring-1 ring-slate-200/90 md:p-7" aria-labelledby="how-it-works-heading">
-      <h2 id="how-it-works-heading" className="text-lg font-bold text-slate-900 md:text-xl">이용 방법</h2>
+    <article className="rounded-xl bg-[#1A2B42] p-6 shadow-[0_4px_16px_rgba(0,0,0,0.12)] ring-1 ring-slate-200/90 md:p-7" aria-labelledby="how-it-works-heading">
+      <h2 id="how-it-works-heading" className="text-lg font-bold text-[#F3F5F8] md:text-xl">이용 방법</h2>
       <div className="mt-5 grid gap-4 md:grid-cols-3">
         {STEPS.map((step) => (
-          <div key={step.number} className="rounded-xl bg-slate-50 p-4 ring-1 ring-slate-100">
-            <span className="text-sm font-black text-[#2563EB]">{step.number}</span>
-            <h3 className="mt-2 text-sm font-bold text-slate-900">{step.title}</h3>
+          <div key={step.number} className="rounded-xl bg-[#223550] p-4 ring-1 ring-slate-100">
+            <span className="text-sm font-black text-[#356AE6]">{step.number}</span>
+            <h3 className="mt-2 text-sm font-bold text-[#F3F5F8]">{step.title}</h3>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{step.description}</p>
           </div>
         ))}

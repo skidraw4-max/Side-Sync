@@ -5,10 +5,7 @@ import LandingCollaboration from "@/components/landing/LandingCollaboration";
 import LandingSideShop from "@/components/landing/LandingSideShop";
 import LandingFinalCta from "@/components/landing/LandingFinalCta";
 
-/**
- * 메인 랜딩 (와이어프레임)
- * Hero → Discovery → How it works → Collaboration → Side Shop(축소) → Final CTA
- */
+/** 와이어프레임 3섹션 우선 + 하단 Collaboration/CTA/Side Shop */
 export default function LandingHome() {
   return (
     <>

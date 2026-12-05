@@ -143,7 +143,7 @@ export default async function CertificatePage({ params, searchParams }: PageProp
         <p className="mt-4">
           <a
             href={`/login?next=${encodeURIComponent(`/certificates/${projectId}?t=${encodeURIComponent(rawToken)}`)}`}
-            className="inline-flex rounded-md border border-black bg-white px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-black hover:text-white"
+            className="inline-flex rounded-md border border-black bg-[#1A2B42] px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-black hover:text-white"
           >
             로그인하기
           </a>
@@ -218,7 +218,7 @@ export default async function CertificatePage({ params, searchParams }: PageProp
   });
 
   return (
-    <div className="page-content-scale min-h-screen bg-[#f9f9f9] font-sans text-[#111] print:bg-white">
+    <div className="page-content-scale min-h-screen bg-[#f9f9f9] font-sans text-[#111] print:bg-[#1A2B42]">
       <CertificateClient
         projectTitle={project.title}
         participantName={participantName}

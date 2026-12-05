@@ -553,17 +553,17 @@ export default function KanbanTasksBoard({
           aria-labelledby="status-comment-title"
         >
           <div
-            className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl"
+            className="w-full max-w-md rounded-xl bg-[#1A2B42] p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 id="status-comment-title" className="text-lg font-semibold text-gray-900">
+            <h2 id="status-comment-title" className="text-lg font-semibold text-[#F3F5F8]">
               {WORKSPACE.taskStatusCommentModalTitle}
             </h2>
-            <p className="mt-2 text-sm text-gray-600">
+            <p className="mt-2 text-sm text-slate-400">
               {KANBAN_STATUS_OPTIONS.find((o) => o.value === statusCommentFlow.newStatus)?.label ??
                 statusCommentFlow.newStatus}
             </p>
-            <label className="mt-4 block text-sm font-medium text-gray-700">
+            <label className="mt-4 block text-sm font-medium text-slate-300">
               {WORKSPACE.taskStatusCommentLabel}
             </label>
             <textarea
@@ -581,14 +581,14 @@ export default function KanbanTasksBoard({
                   setStatusCommentFlow(null);
                   setStatusCommentDraft("");
                 }}
-                className="rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                className="rounded-lg border border-gray-300 px-4 py-2 text-sm text-slate-300 hover:bg-[#223550]"
               >
                 {COMMON.cancel}
               </button>
               <button
                 type="button"
                 onClick={submitStatusCommentFlow}
-                className="rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-medium text-white hover:bg-[#1d4ed8]"
+                className="rounded-lg bg-[#356AE6] px-4 py-2 text-sm font-medium text-white hover:bg-[#2B5AD4]"
               >
                 {COMMON.confirm}
               </button>

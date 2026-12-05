@@ -32,17 +32,17 @@ export default async function ProjectsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#1A2B42]">
       <Header />
       <CreateProjectFloatingButton />
       <main className="page-content-scale pt-[calc(100px/var(--page-content-scale))]">
         <div className="px-6 md:px-12 lg:px-24">
           <nav className="mb-8 text-sm text-gray-500">
-            <Link href="/" className="hover:text-gray-700">
+            <Link href="/" className="hover:text-slate-300">
               홈
             </Link>
             <span className="mx-2">›</span>
-            <span className="text-gray-900">내 프로젝트</span>
+            <span className="text-[#F3F5F8]">내 프로젝트</span>
           </nav>
         </div>
         <div className="mt-24">

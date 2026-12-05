@@ -22,8 +22,9 @@ import {
   normalizeTechStackForCard,
 } from "@/lib/project-row-normalize";
 import { normalizeRawProjectStatus } from "@/lib/project-recruitment-state";
+import { extractRecruitmentRoles } from "@/lib/project-card-meta";
 
-const DEFAULT_GRADIENT = "from-blue-200 via-indigo-200 to-purple-200";
+const DEFAULT_GRADIENT = "from-slate-200 via-slate-100 to-[#356AE6]/25";
 
 export interface ProjectWithId extends ProjectCardProps {
   id: string;
@@ -195,6 +196,11 @@ async function fetchMyProjects(userId: string): Promise<ProjectWithId[]> {
             row.status,
             row.recruitment_status as RecruitmentStatusRow[] | null
           ),
+          recruitmentRoles: extractRecruitmentRoles(
+            row.recruitment_status as RecruitmentStatusRow[] | null
+          ),
+          durationMonths:
+            typeof row.duration_months === "number" ? row.duration_months : null,
           completedPostAction,
         });
       } catch (rowErr) {

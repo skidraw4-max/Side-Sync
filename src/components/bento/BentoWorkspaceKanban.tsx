@@ -16,10 +16,10 @@ function barClassForPriority(p: string): string {
 
 function MicroTaskCard({ task }: { task: KanbanPreviewTask }) {
   return (
-    <div className="overflow-hidden rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] ring-1 ring-slate-200/90">
+    <div className="overflow-hidden rounded-xl bg-[#1A2B42] shadow-[0_2px_8px_rgba(0,0,0,0.08)] ring-1 ring-slate-200/90">
       <div className={`h-1 w-full ${barClassForPriority(task.priority)}`} />
       <div className="p-2">
-        <p className="line-clamp-2 text-[9px] font-semibold leading-tight text-slate-800">{task.title}</p>
+        <p className="line-clamp-2 text-[9px] font-semibold leading-tight text-[#E2E8F0]">{task.title}</p>
       </div>
     </div>
   );
@@ -31,7 +31,7 @@ function MicroPlaceholderCard({ barClass }: { barClass: string }) {
       <div className={`h-1 w-full ${barClass}`} />
       <div className="space-y-1.5 p-2">
         <div className="h-1.5 w-[78%] rounded-sm bg-slate-200" />
-        <div className="h-1 w-[55%] rounded-sm bg-slate-100" />
+        <div className="h-1 w-[55%] rounded-sm bg-[#223550]" />
       </div>
     </div>
   );

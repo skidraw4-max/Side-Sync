@@ -22,27 +22,27 @@ export default function CreateNoticePage() {
       <WorkspaceHeader activeNav="notices" />
       {/* 헤더와 카드 섹션 간격 동일 */}
       <main className="page-content-scale flex flex-col items-center px-6 py-16">
-        <div className="w-full max-w-2xl rounded-2xl bg-white p-10 shadow-lg">
-          <h1 className="text-2xl font-bold text-gray-900">Create New Notice</h1>
+        <div className="w-full max-w-2xl rounded-2xl bg-[#1A2B42] p-10 shadow-lg">
+          <h1 className="text-2xl font-bold text-[#F3F5F8]">Create New Notice</h1>
           <p className="mt-2 text-sm text-gray-500">
             Share important updates and announcements with your workspace team.
           </p>
 
           {/* Notice Title */}
           <div className="mt-8">
-            <label className="block text-sm font-medium text-gray-900">
+            <label className="block text-sm font-medium text-[#F3F5F8]">
               Notice Title
             </label>
             <input
               type="text"
               placeholder="e.g. Q4 Strategy Meeting Rescheduled"
-              className="mt-2 w-full rounded-lg border border-gray-200 px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+              className="mt-2 w-full rounded-lg border border-[#2E425C] px-4 py-3 text-[#F3F5F8] placeholder:text-gray-400 focus:border-[#356AE6] focus:outline-none focus:ring-1 focus:ring-[#356AE6]"
             />
           </div>
 
           {/* Category */}
           <div className="mt-6">
-            <label className="block text-sm font-medium text-gray-900">
+            <label className="block text-sm font-medium text-[#F3F5F8]">
               Category
             </label>
             <div className="mt-3 flex flex-wrap gap-3">
@@ -53,10 +53,10 @@ export default function CreateNoticePage() {
                   className={`flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${
                     cat.active
                       ? "bg-red-500 text-white border border-red-500"
-                      : "border border-gray-200 bg-gray-50 text-gray-700 hover:border-gray-300"
+                      : "border border-[#2E425C] bg-[#223550] text-slate-300 hover:border-gray-300"
                   }`}
                 >
-                  <span className={`h-2 w-2 rounded-full ${cat.active ? "bg-white" : "bg-gray-500"}`} />
+                  <span className={`h-2 w-2 rounded-full ${cat.active ? "bg-[#1A2B42]" : "bg-[#223550]0"}`} />
                   {cat.label}
                 </button>
               ))}
@@ -65,16 +65,16 @@ export default function CreateNoticePage() {
 
           {/* Content - Rich text editor */}
           <div className="mt-6">
-            <label className="block text-sm font-medium text-gray-900">
+            <label className="block text-sm font-medium text-[#F3F5F8]">
               Content
             </label>
             {/* Toolbar */}
-            <div className="mt-2 flex flex-wrap gap-1 rounded-t-lg border border-b-0 border-gray-200 bg-gray-50 p-2">
+            <div className="mt-2 flex flex-wrap gap-1 rounded-t-lg border border-b-0 border-[#2E425C] bg-[#223550] p-2">
               {["bold", "italic", "list", "numbered", "indent", "outdent", "link", "file", "image"].map((tool) => (
                 <button
                   key={tool}
                   type="button"
-                  className="rounded p-2 text-gray-600 hover:bg-gray-200"
+                  className="rounded p-2 text-slate-400 hover:bg-gray-200"
                 >
                   {tool === "bold" && <span className="text-sm font-bold">B</span>}
                   {tool === "italic" && <span className="text-sm italic">I</span>}
@@ -116,7 +116,7 @@ export default function CreateNoticePage() {
             <textarea
               placeholder="Write your notice details here... Use the toolbar above for formatting."
               rows={8}
-              className="w-full resize-none rounded-b-lg border border-gray-200 px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+              className="w-full resize-none rounded-b-lg border border-[#2E425C] px-4 py-3 text-[#F3F5F8] placeholder:text-gray-400 focus:border-[#356AE6] focus:outline-none focus:ring-1 focus:ring-[#356AE6]"
             />
           </div>
 
@@ -124,9 +124,9 @@ export default function CreateNoticePage() {
           <label className="mt-6 flex items-center gap-3 cursor-pointer">
             <input
               type="checkbox"
-              className="rounded border-gray-300 text-[#2563EB] focus:ring-[#2563EB]"
+              className="rounded border-gray-300 text-[#356AE6] focus:ring-[#356AE6]"
             />
-            <span className="text-sm text-gray-700">
+            <span className="text-sm text-slate-300">
               Send email notification to all workspace members
             </span>
           </label>
@@ -135,13 +135,13 @@ export default function CreateNoticePage() {
           <div className="mt-12 flex justify-end gap-4">
             <Link
               href="/workspace/files"
-              className="rounded-lg px-6 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              className="rounded-lg px-6 py-2.5 text-sm font-medium text-slate-300 hover:bg-[#223550]"
             >
               Cancel
             </Link>
             <button
               type="button"
-              className="flex items-center gap-2 rounded-lg bg-[#2563EB] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1d4ed8]"
+              className="flex items-center gap-2 rounded-lg bg-[#356AE6] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2B5AD4]"
             >
               Post Notice
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -153,12 +153,12 @@ export default function CreateNoticePage() {
         </div>
       </main>
       {/* Footer - 헤더와 동일한 간격 */}
-      <footer className="flex items-center justify-between border-t border-gray-100 bg-white px-8 py-6">
+      <footer className="flex items-center justify-between border-t border-[#2E425C] bg-[#1A2B42] px-8 py-6">
         <p className="text-sm text-gray-500">Side-Sync © 2024 Workspace Management System</p>
         <nav className="flex gap-6">
-          <a href="#" className="text-sm text-gray-500 hover:text-gray-700">Documentation</a>
-          <a href="#" className="text-sm text-gray-500 hover:text-gray-700">Support</a>
-          <a href="#" className="text-sm text-gray-500 hover:text-gray-700">Privacy Policy</a>
+          <a href="#" className="text-sm text-gray-500 hover:text-slate-300">Documentation</a>
+          <a href="#" className="text-sm text-gray-500 hover:text-slate-300">Support</a>
+          <a href="#" className="text-sm text-gray-500 hover:text-slate-300">Privacy Policy</a>
         </nav>
       </footer>
     </div>

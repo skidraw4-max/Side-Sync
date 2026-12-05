@@ -110,16 +110,16 @@ export default function ApplyModal({
         aria-label="모달 닫기"
       />
       <div
-        className="fixed left-1/2 top-1/2 z-50 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl bg-white p-6 shadow-xl"
+        className="fixed left-1/2 top-1/2 z-50 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl bg-[#1A2B42] p-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={(e) => e.key === "Escape" && handleClose()}
       >
         <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-gray-900">참여 신청 · {projectTitle}</h2>
+          <h2 className="text-lg font-semibold text-[#F3F5F8]">참여 신청 · {projectTitle}</h2>
           <button
             type="button"
             onClick={handleClose}
-            className="rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+            className="rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-[#223550] hover:text-slate-400"
             aria-label="닫기"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -141,7 +141,7 @@ export default function ApplyModal({
               required
               value={selectedPosition || defaultPosition}
               onChange={(e) => setSelectedPosition(e.target.value)}
-              className="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+              className="w-full rounded-lg border border-[#2E425C] bg-[#1A2B42] px-4 py-3 text-sm text-[#F3F5F8] focus:border-[#356AE6] focus:outline-none focus:ring-2 focus:ring-[#356AE6]/20"
             >
               {openRoles.length === 0 ? (
                 <option value="">지원 가능한 모집 직군이 없습니다</option>
@@ -165,7 +165,7 @@ export default function ApplyModal({
               value={motivation}
               onChange={(e) => setMotivation(e.target.value)}
               placeholder="프로젝트에 기여할 수 있는 경험과 각오를 적어주세요."
-              className="w-full resize-none rounded-lg border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+              className="w-full resize-none rounded-lg border border-[#2E425C] px-4 py-3 text-sm text-[#F3F5F8] placeholder:text-gray-400 focus:border-[#356AE6] focus:outline-none focus:ring-2 focus:ring-[#356AE6]/20"
             />
           </div>
 
@@ -174,9 +174,9 @@ export default function ApplyModal({
               type="checkbox"
               checked={agreeShare}
               onChange={(e) => setAgreeShare(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-gray-300 text-[#2563EB] focus:ring-[#2563EB]"
+              className="mt-0.5 h-4 w-4 rounded border-gray-300 text-[#356AE6] focus:ring-[#356AE6]"
             />
-            <span className="text-sm text-gray-600">
+            <span className="text-sm text-slate-400">
               공개 프로필 및 포트폴리오를 프로젝트 리더에게 공유하는 데 동의합니다.
             </span>
           </label>
@@ -186,7 +186,7 @@ export default function ApplyModal({
           <button
             type="submit"
             disabled={isSubmitting || openRoles.length === 0}
-            className="w-full rounded-xl bg-[#2563EB] py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8] disabled:opacity-60"
+            className="w-full rounded-xl bg-[#356AE6] py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#2B5AD4] disabled:opacity-60"
           >
             {isSubmitting ? "제출 중..." : PROJECT.applyParticipate}
           </button>

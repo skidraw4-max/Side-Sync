@@ -46,7 +46,7 @@ export default function ProjectSubNav({ projectId }: ProjectSubNavProps) {
   return (
     <nav
       aria-label="프로젝트 메뉴"
-      className="flex flex-wrap items-center gap-1 border-b border-slate-200 bg-white px-4 py-2 md:px-8 lg:px-12"
+      className="flex flex-wrap items-center gap-1 border-b border-[#2E425C] bg-[#1A2B42] px-4 py-2 md:px-8 lg:px-12"
     >
       {items.map((item) => {
         const active = item.match(pathname);
@@ -56,7 +56,7 @@ export default function ProjectSubNav({ projectId }: ProjectSubNavProps) {
             href={item.href}
             className={clsx(
               linkBase,
-              active ? "bg-blue-50 text-[#2563EB]" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+              active ? "bg-blue-50 text-[#356AE6]" : "text-slate-400 hover:bg-[#223550] hover:text-[#F3F5F8]"
             )}
           >
             {item.label}

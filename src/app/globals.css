@@ -2,22 +2,48 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* SideSync Navy Dark (브랜드 퍼스트) */
+  --ss-primary: #356ae6;
+  --ss-primary-hover: #2b5ad4;
+  --ss-navy: #14263d;
+  --ss-bg: #0f1a2a;
+  --ss-surface: #1a2b42;
+  --ss-surface-2: #223550;
+  --ss-text: #f3f5f8;
+  --ss-text-secondary: #94a3b8;
+  --ss-success: #16a085;
+  --ss-border: #2e425c;
+  --ss-max-width: 1200px;
+  --ss-section-y: 3.5rem; /* 56px */
+  --ss-radius: 0.75rem; /* 12px */
+
+  --background: var(--ss-bg);
+  --foreground: var(--ss-text);
   /** 본문 `zoom` 보정 (헤더/푸터 제외). 1.3 적용 후 약 10% 축소 ≈ 1.17 */
   --page-content-scale: 1.17;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: #2563eb;
+  --color-background: var(--ss-bg);
+  --color-foreground: var(--ss-text);
+  --color-primary: var(--ss-primary);
+  --color-ss-primary: #356ae6;
+  --color-ss-primary-hover: #2b5ad4;
+  --color-ss-navy: #14263d;
+  --color-ss-bg: #0f1a2a;
+  --color-ss-surface: #1a2b42;
+  --color-ss-surface-2: #223550;
+  --color-ss-text: #f3f5f8;
+  --color-ss-text-secondary: #94a3b8;
+  --color-ss-success: #16a085;
+  --color-ss-border: #2e425c;
   --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--ss-bg);
+  color: var(--ss-text);
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
 

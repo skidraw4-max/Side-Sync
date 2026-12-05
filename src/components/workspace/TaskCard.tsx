@@ -65,7 +65,7 @@ export default function TaskCard({
 
   return (
     <div
-      className={`group cursor-pointer rounded-xl border border-gray-100 bg-white p-4 shadow-sm transition-opacity hover:shadow-md ${
+      className={`group cursor-pointer rounded-xl border border-[#2E425C] bg-[#1A2B42] p-4 shadow-sm transition-opacity hover:shadow-md ${
         isDone ? "opacity-75" : ""
       }`}
       onClick={() => onEdit(task)}
@@ -75,7 +75,7 @@ export default function TaskCard({
           {dragHandleProps ? (
             <button
               type="button"
-              className="-ml-1 shrink-0 cursor-grab touch-none rounded p-1 text-gray-400 hover:bg-gray-100 active:cursor-grabbing"
+              className="-ml-1 shrink-0 cursor-grab touch-none rounded p-1 text-gray-400 hover:bg-[#223550] active:cursor-grabbing"
               aria-label={WORKSPACE.dragHandleLabel}
               onClick={(e) => e.stopPropagation()}
               {...dragHandleProps}
@@ -112,7 +112,7 @@ export default function TaskCard({
               setIsAssigneeOpen(false);
               setIsStatusOpen((o) => !o);
             }}
-            className="whitespace-nowrap rounded px-1.5 py-1 text-xs text-gray-500 hover:bg-gray-100"
+            className="whitespace-nowrap rounded px-1.5 py-1 text-xs text-gray-500 hover:bg-[#223550]"
           >
             {WORKSPACE.statusChange} ▾
           </button>
@@ -123,7 +123,7 @@ export default function TaskCard({
                 aria-hidden
                 onClick={() => setIsStatusOpen(false)}
               />
-              <div className="absolute right-0 top-full z-20 mt-1 min-w-[160px] rounded-lg border border-gray-200 bg-white py-1 shadow-lg">
+              <div className="absolute right-0 top-full z-20 mt-1 min-w-[160px] rounded-lg border border-[#2E425C] bg-[#1A2B42] py-1 shadow-lg">
                 {statusOptions.map((opt) => (
                   <button
                     key={opt.value}
@@ -134,8 +134,8 @@ export default function TaskCard({
                       }
                       setIsStatusOpen(false);
                     }}
-                    className={`block w-full whitespace-nowrap px-3 py-2 text-left text-sm hover:bg-gray-50 ${
-                      task.status === opt.value ? "bg-blue-50 text-blue-700" : "text-gray-700"
+                    className={`block w-full whitespace-nowrap px-3 py-2 text-left text-sm hover:bg-[#223550] ${
+                      task.status === opt.value ? "bg-blue-50 text-blue-700" : "text-slate-300"
                     }`}
                   >
                     {opt.label}
@@ -146,9 +146,9 @@ export default function TaskCard({
           )}
         </div>
       </div>
-      <p className="mt-2 font-medium text-gray-900">{task.title}</p>
+      <p className="mt-2 font-medium text-[#F3F5F8]">{task.title}</p>
       {task.description?.trim() ? (
-        <p className="mt-1 line-clamp-2 text-xs text-gray-600">{task.description.trim()}</p>
+        <p className="mt-1 line-clamp-2 text-xs text-slate-400">{task.description.trim()}</p>
       ) : null}
       {task.due_date && (
         <p className="mt-1 text-xs text-gray-500">{formatKanbanDueDate(task.due_date)}</p>
@@ -201,14 +201,14 @@ export default function TaskCard({
                 aria-hidden
                 onClick={() => setIsAssigneeOpen(false)}
               />
-              <div className="absolute right-0 top-full z-20 mt-1 min-w-[160px] rounded-lg border border-gray-200 bg-white py-1 shadow-lg">
+              <div className="absolute right-0 top-full z-20 mt-1 min-w-[160px] rounded-lg border border-[#2E425C] bg-[#1A2B42] py-1 shadow-lg">
                 <button
                   type="button"
                   onClick={() => {
                     onAssigneeChange(task.id, null);
                     setIsAssigneeOpen(false);
                   }}
-                  className="block w-full whitespace-nowrap px-3 py-2 text-left text-sm text-gray-500 hover:bg-gray-50"
+                  className="block w-full whitespace-nowrap px-3 py-2 text-left text-sm text-gray-500 hover:bg-[#223550]"
                 >
                   {WORKSPACE.assigneeNone}
                 </button>
@@ -220,8 +220,8 @@ export default function TaskCard({
                       onAssigneeChange(task.id, m.id);
                       setIsAssigneeOpen(false);
                     }}
-                    className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-gray-50 ${
-                      task.assignee_id === m.id ? "bg-blue-50 text-blue-700" : "text-gray-700"
+                    className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-[#223550] ${
+                      task.assignee_id === m.id ? "bg-blue-50 text-blue-700" : "text-slate-300"
                     }`}
                   >
                     {m.avatarUrl ? (

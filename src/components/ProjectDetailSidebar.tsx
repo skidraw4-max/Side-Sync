@@ -31,19 +31,19 @@ export default function ProjectDetailSidebar({
   return (
     <aside className="w-full space-y-6 lg:w-96">
       {/* 팀장 정보 섹션 - sticky */}
-      <div className="sticky top-6 rounded-xl bg-white p-6 shadow-sm">
+      <div className="sticky top-6 rounded-xl bg-[#1A2B42] p-6 shadow-sm">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
           {PROJECT.teamLeaderHeading}
         </h3>
         <div className="mt-4 flex items-center gap-4">
           <div className="h-14 w-14 shrink-0 rounded-full bg-gray-200" />
           <div className="min-w-0">
-            <p className="font-semibold text-gray-900">{teamLeader.name}</p>
+            <p className="font-semibold text-[#F3F5F8]">{teamLeader.name}</p>
             <p className="truncate text-sm text-gray-500">{teamLeader.role}</p>
           </div>
         </div>
         <div className="mt-4 flex flex-wrap gap-4 text-sm">
-          <span className="flex min-w-0 items-center gap-1.5 text-gray-600">
+          <span className="flex min-w-0 items-center gap-1.5 text-slate-400">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="16"
@@ -58,7 +58,7 @@ export default function ProjectDetailSidebar({
             <span className="whitespace-nowrap">{PROJECT.successRateLabel}</span>{" "}
             <span>{teamLeader.successRate}</span>
           </span>
-          <span className="flex min-w-0 items-center gap-1.5 text-gray-600">
+          <span className="flex min-w-0 items-center gap-1.5 text-slate-400">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="16"
@@ -77,14 +77,14 @@ export default function ProjectDetailSidebar({
         <button
           type="button"
           onClick={onApplyClick}
-          className="mt-6 w-full whitespace-nowrap rounded-xl bg-[#2563EB] px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1d4ed8]"
+          className="mt-6 w-full whitespace-nowrap rounded-xl bg-[#356AE6] px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-[#2B5AD4]"
         >
           {PROJECT.apply}
         </button>
       </div>
 
       {/* Recent Projects */}
-      <div className="rounded-xl bg-white p-6 shadow-sm">
+      <div className="rounded-xl bg-[#1A2B42] p-6 shadow-sm">
         <div className="flex items-center justify-between gap-2">
           <h3 className="min-w-0 text-xs font-semibold uppercase tracking-wider text-gray-500">
             {PROJECT.recentProjectsHeading}
@@ -97,7 +97,7 @@ export default function ProjectDetailSidebar({
           {recentProjects.map((project) => (
             <li
               key={project.name}
-              className="flex items-center gap-2 text-sm text-gray-700"
+              className="flex items-center gap-2 text-sm text-slate-300"
             >
               <span className="h-2 w-2 shrink-0 rounded-full bg-green-500" />
               <span className="min-w-0 truncate">{project.name}</span>
@@ -107,7 +107,7 @@ export default function ProjectDetailSidebar({
       </div>
 
       {/* Recruitment Info */}
-      <div className="rounded-xl bg-white p-6 shadow-sm">
+      <div className="rounded-xl bg-[#1A2B42] p-6 shadow-sm">
         <div className="flex items-center gap-2">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -123,11 +123,11 @@ export default function ProjectDetailSidebar({
             <path d="M12 16v-4" />
             <path d="M12 8h.01" />
           </svg>
-          <h3 className="text-sm font-semibold text-gray-900">
+          <h3 className="text-sm font-semibold text-[#F3F5F8]">
             {PROJECT.recruitmentInfoHeading}
           </h3>
         </div>
-        <p className="mt-3 text-sm leading-relaxed text-gray-600">
+        <p className="mt-3 text-sm leading-relaxed text-slate-400">
           {PROJECT.recruitmentInfoBody}
         </p>
       </div>

@@ -79,7 +79,7 @@ export default function NotificationsCenter() {
 
   if (!userId) {
     return (
-      <p className="mt-6 text-center text-sm text-gray-600">
+      <p className="mt-6 text-center text-sm text-slate-400">
         로그인 후 알림을 확인할 수 있습니다.
       </p>
     );
@@ -88,12 +88,12 @@ export default function NotificationsCenter() {
   return (
     <div className="mt-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex rounded-lg border border-gray-200 bg-white p-1 shadow-sm">
+        <div className="flex rounded-lg border border-[#2E425C] bg-[#1A2B42] p-1 shadow-sm">
           <button
             type="button"
             onClick={() => setTab("all")}
             className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
-              tab === "all" ? "bg-[#2563EB] text-white" : "text-gray-600 hover:bg-gray-50"
+              tab === "all" ? "bg-[#356AE6] text-white" : "text-slate-400 hover:bg-[#223550]"
             }`}
           >
             전체
@@ -102,7 +102,7 @@ export default function NotificationsCenter() {
             type="button"
             onClick={() => setTab("ai")}
             className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
-              tab === "ai" ? "bg-violet-600 text-white" : "text-gray-600 hover:bg-gray-50"
+              tab === "ai" ? "bg-violet-600 text-white" : "text-slate-400 hover:bg-[#223550]"
             }`}
           >
             AI 추천
@@ -120,12 +120,12 @@ export default function NotificationsCenter() {
       </div>
 
       {actionMessage && (
-        <p className="mt-3 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700">
+        <p className="mt-3 rounded-lg border border-[#2E425C] bg-[#223550] px-3 py-2 text-sm text-slate-300">
           {actionMessage}
         </p>
       )}
 
-      <div className="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+      <div className="mt-6 overflow-hidden rounded-xl border border-[#2E425C] bg-[#1A2B42] shadow-sm">
         {loading ? (
           <div className="px-4 py-12 text-center text-sm text-gray-500">불러오는 중…</div>
         ) : filtered.length === 0 ? (

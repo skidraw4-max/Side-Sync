@@ -89,13 +89,13 @@ export default function KanbanTaskEditModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50" onClick={onClose}>
       <div
-        className={`max-h-[90vh] w-full overflow-y-auto rounded-xl bg-white p-6 shadow-xl ${supportsDescription || needsTransitionComment ? "max-w-xl" : "max-w-md"}`}
+        className={`max-h-[90vh] w-full overflow-y-auto rounded-xl bg-[#1A2B42] p-6 shadow-xl ${supportsDescription || needsTransitionComment ? "max-w-xl" : "max-w-md"}`}
         onClick={(e) => e.stopPropagation()}
       >
-        <h3 className="text-lg font-semibold text-gray-900">{WORKSPACE.taskEdit}</h3>
+        <h3 className="text-lg font-semibold text-[#F3F5F8]">{WORKSPACE.taskEdit}</h3>
         <div className="mt-4 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700">
+            <label className="block text-sm font-medium text-slate-300">
               {WORKSPACE.taskTitleLabel}
             </label>
             <input
@@ -107,7 +107,7 @@ export default function KanbanTaskEditModal({
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700">
+            <label className="block text-sm font-medium text-slate-300">
               {WORKSPACE.taskPriorityLabel}
             </label>
             <select
@@ -121,7 +121,7 @@ export default function KanbanTaskEditModal({
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700">
+            <label className="block text-sm font-medium text-slate-300">
               {WORKSPACE.taskStatusLabel}
             </label>
             <select
@@ -137,7 +137,7 @@ export default function KanbanTaskEditModal({
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700">
+            <label className="block text-sm font-medium text-slate-300">
               {WORKSPACE.taskAssigneeLabel}
             </label>
             <select
@@ -154,7 +154,7 @@ export default function KanbanTaskEditModal({
           </div>
           {supportsDueDate ? (
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-slate-300">
                 {WORKSPACE.taskDueDateLabel}
               </label>
               <input
@@ -167,7 +167,7 @@ export default function KanbanTaskEditModal({
           ) : null}
           {supportsDescription ? (
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-slate-300">
                 {WORKSPACE.taskDescriptionLabel}
               </label>
               <textarea
@@ -190,7 +190,7 @@ export default function KanbanTaskEditModal({
           />
           {needsTransitionComment ? (
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-slate-300">
                 {WORKSPACE.taskStatusCommentLabel}{" "}
                 <span className="text-red-600">*</span>
               </label>
@@ -209,7 +209,7 @@ export default function KanbanTaskEditModal({
           <button
             type="button"
             onClick={onClose}
-            className="whitespace-nowrap rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            className="whitespace-nowrap rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-slate-300 hover:bg-[#223550]"
           >
             {COMMON.cancel}
           </button>
@@ -217,7 +217,7 @@ export default function KanbanTaskEditModal({
             type="button"
             onClick={onSave}
             disabled={!editTitle.trim() || isSubmitting}
-            className="whitespace-nowrap rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#1d4ed8] disabled:opacity-50"
+            className="whitespace-nowrap rounded-lg bg-[#356AE6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2B5AD4] disabled:opacity-50"
           >
             {isSubmitting ? WORKSPACE.taskSaving : COMMON.save}
           </button>

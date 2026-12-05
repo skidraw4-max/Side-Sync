@@ -51,13 +51,13 @@ export default function KanbanTaskCreateModal({
       onClick={onClose}
     >
       <div
-        className={`w-full rounded-xl bg-white p-6 shadow-xl ${supportsDescription ? "max-w-lg" : "max-w-md"}`}
+        className={`w-full rounded-xl bg-[#1A2B42] p-6 shadow-xl ${supportsDescription ? "max-w-lg" : "max-w-md"}`}
         onClick={(e) => e.stopPropagation()}
       >
-        <h3 className="text-lg font-semibold text-gray-900">{WORKSPACE.taskCreateNew}</h3>
+        <h3 className="text-lg font-semibold text-[#F3F5F8]">{WORKSPACE.taskCreateNew}</h3>
         <div className="mt-4 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700">
+            <label className="block text-sm font-medium text-slate-300">
               {WORKSPACE.taskTitleLabel}
             </label>
             <input
@@ -69,7 +69,7 @@ export default function KanbanTaskCreateModal({
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700">
+            <label className="block text-sm font-medium text-slate-300">
               {WORKSPACE.taskPriorityLabel}
             </label>
             <select
@@ -83,7 +83,7 @@ export default function KanbanTaskCreateModal({
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700">
+            <label className="block text-sm font-medium text-slate-300">
               {WORKSPACE.taskAssigneeLabel}
             </label>
             <select
@@ -100,7 +100,7 @@ export default function KanbanTaskCreateModal({
           </div>
           {supportsDueDate ? (
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-slate-300">
                 {WORKSPACE.taskDueDateLabel}
               </label>
               <input
@@ -113,7 +113,7 @@ export default function KanbanTaskCreateModal({
           ) : null}
           {supportsDescription ? (
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-slate-300">
                 {WORKSPACE.taskDescriptionLabel}
               </label>
               <textarea
@@ -137,7 +137,7 @@ export default function KanbanTaskCreateModal({
           <button
             type="button"
             onClick={onClose}
-            className="whitespace-nowrap rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            className="whitespace-nowrap rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-slate-300 hover:bg-[#223550]"
           >
             {COMMON.cancel}
           </button>
@@ -145,7 +145,7 @@ export default function KanbanTaskCreateModal({
             type="button"
             onClick={onSubmit}
             disabled={!newTitle.trim() || isSubmitting}
-            className="whitespace-nowrap rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#1d4ed8] disabled:opacity-50"
+            className="whitespace-nowrap rounded-lg bg-[#356AE6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2B5AD4] disabled:opacity-50"
           >
             {isSubmitting ? WORKSPACE.taskRegistering : COMMON.register}
           </button>

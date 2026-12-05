@@ -165,32 +165,32 @@ export default function ProfileEditPage() {
 
   if (isAuthChecking) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+      <div className="flex min-h-screen items-center justify-center bg-[#223550]">
         <p className="text-gray-500">로딩 중...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#223550]">
       <Header />
 
       <main className="page-content-scale px-6 py-10 md:px-12 lg:px-24">
         <div className="mx-auto max-w-2xl">
-          <h1 className="text-2xl font-bold text-gray-900">프로필 편집</h1>
+          <h1 className="text-2xl font-bold text-[#F3F5F8]">프로필 편집</h1>
           <p className="mt-2 text-gray-500">
             프로필 정보를 수정하세요.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-8">
-            <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+            <div className="rounded-2xl border border-[#2E425C] bg-[#1A2B42] p-8 shadow-sm">
               {/* Profile Photo */}
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
                 <div className="relative shrink-0">
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="group flex h-32 w-32 items-center justify-center rounded-full border-2 border-dashed border-gray-300 bg-gray-50 transition-colors hover:border-[#2563EB] hover:bg-blue-50/50"
+                    className="group flex h-32 w-32 items-center justify-center rounded-full border-2 border-dashed border-gray-300 bg-[#223550] transition-colors hover:border-[#356AE6] hover:bg-blue-50/50"
                   >
                     {avatarPreview ? (
                       <img
@@ -199,7 +199,7 @@ export default function ProfileEditPage() {
                         className="h-full w-full rounded-full object-cover"
                       />
                     ) : (
-                      <svg className="h-12 w-12 text-gray-400 group-hover:text-[#2563EB]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="h-12 w-12 text-gray-400 group-hover:text-[#356AE6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 13v2a2 2 0 01-2 2h-2" />
@@ -209,7 +209,7 @@ export default function ProfileEditPage() {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#2563EB] text-white shadow-md hover:bg-[#1d4ed8]"
+                    className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#356AE6] text-white shadow-md hover:bg-[#2B5AD4]"
                   >
                     <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -233,7 +233,7 @@ export default function ProfileEditPage() {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="mt-2 text-sm font-medium text-[#2563EB] hover:underline"
+                    className="mt-2 text-sm font-medium text-[#356AE6] hover:underline"
                   >
                     새 이미지 업로드
                   </button>
@@ -251,7 +251,7 @@ export default function ProfileEditPage() {
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="e.g. alex_dev"
-                    className="w-full rounded-lg border border-gray-200 bg-gray-50 py-3 pr-10 pl-4 text-gray-900 placeholder:text-gray-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+                    className="w-full rounded-lg border border-[#2E425C] bg-[#223550] py-3 pr-10 pl-4 text-[#F3F5F8] placeholder:text-gray-400 focus:border-[#356AE6] focus:outline-none focus:ring-1 focus:ring-[#356AE6]"
                   />
                   <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gray-400">@</span>
                 </div>
@@ -267,7 +267,7 @@ export default function ProfileEditPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Alex Johnson"
-                  className="mt-2 w-full rounded-lg border border-gray-200 bg-gray-50 py-3 px-4 text-gray-900 placeholder:text-gray-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+                  className="mt-2 w-full rounded-lg border border-[#2E425C] bg-[#223550] py-3 px-4 text-[#F3F5F8] placeholder:text-gray-400 focus:border-[#356AE6] focus:outline-none focus:ring-1 focus:ring-[#356AE6]"
                 />
               </div>
 
@@ -281,7 +281,7 @@ export default function ProfileEditPage() {
                   value={occupation}
                   onChange={(e) => setOccupation(e.target.value)}
                   placeholder="예: 프론트엔드 개발자"
-                  className="mt-2 w-full rounded-lg border border-gray-200 bg-gray-50 py-3 px-4 text-gray-900 placeholder:text-gray-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+                  className="mt-2 w-full rounded-lg border border-[#2E425C] bg-[#223550] py-3 px-4 text-[#F3F5F8] placeholder:text-gray-400 focus:border-[#356AE6] focus:outline-none focus:ring-1 focus:ring-[#356AE6]"
                 />
               </div>
 
@@ -295,7 +295,7 @@ export default function ProfileEditPage() {
                   onChange={(e) => setBio(e.target.value)}
                   placeholder="경험과 원하는 것을 간단히 소개해주세요..."
                   rows={4}
-                  className="mt-2 w-full resize-none rounded-lg border border-gray-200 bg-gray-50 py-3 px-4 text-gray-900 placeholder:text-gray-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+                  className="mt-2 w-full resize-none rounded-lg border border-[#2E425C] bg-[#223550] py-3 px-4 text-[#F3F5F8] placeholder:text-gray-400 focus:border-[#356AE6] focus:outline-none focus:ring-1 focus:ring-[#356AE6]"
                 />
               </div>
 
@@ -310,7 +310,7 @@ export default function ProfileEditPage() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="스킬 검색 (e.g. React, Docker...)"
-                    className="w-full rounded-lg border border-gray-200 bg-gray-50 py-3 pl-10 pr-4 text-gray-900 placeholder:text-gray-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
+                    className="w-full rounded-lg border border-[#2E425C] bg-[#223550] py-3 pl-10 pr-4 text-[#F3F5F8] placeholder:text-gray-400 focus:border-[#356AE6] focus:outline-none focus:ring-1 focus:ring-[#356AE6]"
                   />
                   <svg className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -321,7 +321,7 @@ export default function ProfileEditPage() {
                     {selectedStacks.map((s) => (
                       <span
                         key={s}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#2563EB] px-3 py-1.5 text-sm font-medium text-white"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#356AE6] px-3 py-1.5 text-sm font-medium text-white"
                       >
                         {s}
                         <button
@@ -347,7 +347,7 @@ export default function ProfileEditPage() {
                       key={s}
                       type="button"
                       onClick={() => toggleStack(s)}
-                      className="rounded-lg bg-gray-100 px-3 py-1.5 text-sm text-gray-600 transition-colors hover:bg-gray-200"
+                      className="rounded-lg bg-[#223550] px-3 py-1.5 text-sm text-slate-400 transition-colors hover:bg-gray-200"
                     >
                       {s}
                     </button>
@@ -359,7 +359,7 @@ export default function ProfileEditPage() {
                       key={s}
                       type="button"
                       onClick={() => toggleStack(s)}
-                      className="rounded-lg bg-gray-100 px-3 py-1.5 text-sm text-gray-600 transition-colors hover:bg-gray-200"
+                      className="rounded-lg bg-[#223550] px-3 py-1.5 text-sm text-slate-400 transition-colors hover:bg-gray-200"
                     >
                       {s}
                     </button>
@@ -375,14 +375,14 @@ export default function ProfileEditPage() {
               <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
                 <Link
                   href="/profile"
-                  className="text-sm text-gray-500 hover:text-gray-700"
+                  className="text-sm text-gray-500 hover:text-slate-300"
                 >
                   ← 프로필로 돌아가기
                 </Link>
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="rounded-lg bg-[#2563EB] px-8 py-3 font-medium text-white shadow-lg transition-colors hover:bg-[#1d4ed8] disabled:opacity-70"
+                  className="rounded-lg bg-[#356AE6] px-8 py-3 font-medium text-white shadow-lg transition-colors hover:bg-[#2B5AD4] disabled:opacity-70"
                 >
                   {isLoading ? "저장 중..." : "저장하기"}
                 </button>

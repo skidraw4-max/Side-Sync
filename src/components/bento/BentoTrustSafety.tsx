@@ -3,7 +3,7 @@ const TRUST_ITEMS = ["근무 시간·급여·장소 사전 확인", "근무 완�
 /** 근무자와 고용주가 확인할 신뢰·안전 안내 */
 export default function BentoTrustSafety() {
   return (
-    <article className="rounded-xl bg-[#0f2744] p-6 text-white shadow-[0_4px_16px_rgba(15,39,68,0.2)] md:p-7" aria-labelledby="trust-safety-heading">
+    <article className="rounded-xl bg-[#14263D] p-6 text-white shadow-[0_4px_16px_rgba(15,39,68,0.2)] md:p-7" aria-labelledby="trust-safety-heading">
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-200">Trust & Safety</p>
       <h2 id="trust-safety-heading" className="mt-2 text-xl font-bold tracking-tight">조건은 명확하게, 근무는 더 안전하게.</h2>
       <ul className="mt-5 space-y-3">

@@ -26,13 +26,13 @@ const features = [
 export default function FeatureCards() {
   return (
     <section
-      className="border-t border-slate-100 bg-white px-6 py-16 md:px-12 md:py-20 lg:px-24"
+      className="border-t border-[#2E425C]/80 bg-[#1A2B42] px-6 py-16 md:px-12 md:py-20 lg:px-24"
       aria-labelledby="home-features-heading"
     >
       <div className="mx-auto max-w-7xl">
         <h2
           id="home-features-heading"
-          className="mb-10 text-center text-2xl font-bold tracking-tight text-slate-900 md:mb-12 md:text-3xl"
+          className="mb-10 text-center text-2xl font-bold tracking-tight text-[#F3F5F8] md:mb-12 md:text-3xl"
         >
           핵심 기능
         </h2>
@@ -40,13 +40,13 @@ export default function FeatureCards() {
         {features.map(({ icon: Icon, title, description }) => (
           <div
             key={title}
-            className="rounded-3xl border border-slate-100 bg-white p-10 shadow-sm transition-shadow hover:shadow-md"
+            className="rounded-3xl border border-[#2E425C]/80 bg-[#1A2B42] p-10 shadow-sm transition-shadow hover:shadow-md"
           >
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
               <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden />
             </div>
-            <h3 className="mt-6 text-xl font-bold tracking-tight text-slate-900">{title}</h3>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">{description}</p>
+            <h3 className="mt-6 text-xl font-bold tracking-tight text-[#F3F5F8]">{title}</h3>
+            <p className="mt-3 text-base leading-relaxed text-slate-400">{description}</p>
           </div>
         ))}
         </div>

@@ -9,15 +9,15 @@ const PAGE_SIZE = 4;
 function CompactTrendingCard({ project }: { project: ProjectWithId }) {
   const tags = project.techStack.slice(0, 4);
   return (
-    <div className="flex flex-col rounded-xl bg-white p-3.5 shadow-[0_4px_16px_rgba(0,0,0,0.12)] ring-1 ring-slate-200/90">
-      <h3 className="text-sm font-bold leading-snug text-slate-900">{project.title}</h3>
+    <div className="flex flex-col rounded-xl bg-[#1A2B42] p-3.5 shadow-[0_4px_16px_rgba(0,0,0,0.12)] ring-1 ring-slate-200/90">
+      <h3 className="text-sm font-bold leading-snug text-[#F3F5F8]">{project.title}</h3>
       <p className="mt-2.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">업무 유형</p>
       <div className="mt-1.5 flex min-h-[1.75rem] flex-wrap gap-1.5">
         {tags.length > 0 ? (
           tags.map((s) => (
             <span
               key={s}
-              className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+              className="rounded-full bg-[#223550] px-2 py-0.5 text-[11px] font-medium text-slate-400"
             >
               {s}
             </span>
@@ -26,9 +26,9 @@ function CompactTrendingCard({ project }: { project: ProjectWithId }) {
           <span className="text-[11px] text-slate-400">—</span>
         )}
       </div>
-      <div className="mt-3 flex items-center justify-between gap-2 text-xs font-medium text-slate-600">
+      <div className="mt-3 flex items-center justify-between gap-2 text-xs font-medium text-slate-400">
         <span>단기 시프트</span>
-        <span className="font-bold text-[#2563EB]">모집 중</span>
+        <span className="font-bold text-[#356AE6]">모집 중</span>
       </div>
       <Link
         href={project.id ? `/projects/${project.id}` : "/explore"}
@@ -62,7 +62,7 @@ export default function BentoTrendingProjects() {
 
   return (
     <article
-      className="flex h-full flex-col rounded-xl bg-gradient-to-br from-[#1d4ed8] via-[#1e40af] to-[#172554] p-6 text-white shadow-[0_4px_24px_rgba(15,23,42,0.2)] ring-1 ring-white/10"
+      className="flex h-full flex-col rounded-xl bg-gradient-to-br from-[#2B5AD4] via-[#1e40af] to-[#172554] p-6 text-white shadow-[0_4px_24px_rgba(15,23,42,0.2)] ring-1 ring-white/10"
       aria-labelledby="bento-trending-heading"
     >
       <h2

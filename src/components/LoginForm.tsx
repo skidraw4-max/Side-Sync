@@ -48,10 +48,10 @@ export default function LoginForm({ redirectTo }: { redirectTo?: string }) {
   return (
     <form onSubmit={handleSubmit} className="w-full max-w-md space-y-5">
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="email" className="block text-sm font-medium text-slate-300">
           이메일
         </label>
-        <div className="mt-1.5 flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2.5">
+        <div className="mt-1.5 flex items-center gap-3 rounded-lg border border-[#2E425C] bg-[#1A2B42] px-3 py-2.5">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
@@ -72,16 +72,16 @@ export default function LoginForm({ redirectTo }: { redirectTo?: string }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="flex-1 bg-transparent text-gray-900 placeholder:text-gray-400 focus:outline-none"
+            className="flex-1 bg-transparent text-[#F3F5F8] placeholder:text-gray-400 focus:outline-none"
             autoComplete="email"
           />
         </div>
       </div>
       <div>
-        <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="password" className="block text-sm font-medium text-slate-300">
           비밀번호
         </label>
-        <div className="mt-1.5 flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2.5">
+        <div className="mt-1.5 flex items-center gap-3 rounded-lg border border-[#2E425C] bg-[#1A2B42] px-3 py-2.5">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
@@ -102,7 +102,7 @@ export default function LoginForm({ redirectTo }: { redirectTo?: string }) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            className="flex-1 bg-transparent text-gray-900 placeholder:text-gray-400 focus:outline-none"
+            className="flex-1 bg-transparent text-[#F3F5F8] placeholder:text-gray-400 focus:outline-none"
             autoComplete="current-password"
           />
         </div>
@@ -118,13 +118,13 @@ export default function LoginForm({ redirectTo }: { redirectTo?: string }) {
             type="checkbox"
             checked={rememberMe}
             onChange={(e) => setRememberMe(e.target.checked)}
-            className="rounded border-gray-300 text-[#2563EB] focus:ring-[#2563EB]"
+            className="rounded border-gray-300 text-[#356AE6] focus:ring-[#356AE6]"
           />
-          <span className="text-sm text-gray-700">로그인 상태 유지</span>
+          <span className="text-sm text-slate-300">로그인 상태 유지</span>
         </label>
         <Link
           href="/forgot-password"
-          className="text-sm font-medium text-[#2563EB] hover:underline"
+          className="text-sm font-medium text-[#356AE6] hover:underline"
         >
           비밀번호를 잊으셨나요?
         </Link>
@@ -133,7 +133,7 @@ export default function LoginForm({ redirectTo }: { redirectTo?: string }) {
       <button
         type="submit"
         disabled={isLoading}
-        className="mt-6 w-full rounded-xl bg-[#2563EB] py-3.5 text-base font-medium text-white transition-colors hover:bg-[#1d4ed8] disabled:opacity-70"
+        className="mt-6 w-full rounded-xl bg-[#356AE6] py-3.5 text-base font-medium text-white transition-colors hover:bg-[#2B5AD4] disabled:opacity-70"
       >
         {isLoading ? "로그인 중..." : "로그인"}
       </button>

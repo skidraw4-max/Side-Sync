@@ -77,10 +77,10 @@ export default function SignupForm() {
   return (
     <form onSubmit={handleSubmit} className="mt-8 space-y-5">
       <div>
-        <label htmlFor="signup-name" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="signup-name" className="block text-sm font-medium text-slate-300">
           이름
         </label>
-        <div className="mt-1.5 flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2.5">
+        <div className="mt-1.5 flex items-center gap-3 rounded-lg border border-[#2E425C] bg-[#1A2B42] px-3 py-2.5">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
@@ -102,15 +102,15 @@ export default function SignupForm() {
             onChange={(e) => setFullName(e.target.value)}
             required
             autoComplete="name"
-            className="flex-1 bg-transparent text-gray-900 placeholder:text-gray-400 focus:outline-none"
+            className="flex-1 bg-transparent text-[#F3F5F8] placeholder:text-gray-400 focus:outline-none"
           />
         </div>
       </div>
       <div>
-        <label htmlFor="signup-email" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="signup-email" className="block text-sm font-medium text-slate-300">
           이메일
         </label>
-        <div className="mt-1.5 flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2.5">
+        <div className="mt-1.5 flex items-center gap-3 rounded-lg border border-[#2E425C] bg-[#1A2B42] px-3 py-2.5">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
@@ -132,15 +132,15 @@ export default function SignupForm() {
             onChange={(e) => setEmail(e.target.value)}
             required
             autoComplete="email"
-            className="flex-1 bg-transparent text-gray-900 placeholder:text-gray-400 focus:outline-none"
+            className="flex-1 bg-transparent text-[#F3F5F8] placeholder:text-gray-400 focus:outline-none"
           />
         </div>
       </div>
       <div>
-        <label htmlFor="signup-password" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="signup-password" className="block text-sm font-medium text-slate-300">
           비밀번호
         </label>
-        <div className="mt-1.5 flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2.5">
+        <div className="mt-1.5 flex items-center gap-3 rounded-lg border border-[#2E425C] bg-[#1A2B42] px-3 py-2.5">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
@@ -163,15 +163,15 @@ export default function SignupForm() {
             required
             minLength={8}
             autoComplete="new-password"
-            className="flex-1 bg-transparent text-gray-900 placeholder:text-gray-400 focus:outline-none"
+            className="flex-1 bg-transparent text-[#F3F5F8] placeholder:text-gray-400 focus:outline-none"
           />
         </div>
       </div>
       <div>
-        <label htmlFor="signup-confirm" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="signup-confirm" className="block text-sm font-medium text-slate-300">
           비밀번호 확인
         </label>
-        <div className="mt-1.5 flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2.5">
+        <div className="mt-1.5 flex items-center gap-3 rounded-lg border border-[#2E425C] bg-[#1A2B42] px-3 py-2.5">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="20"
@@ -193,7 +193,7 @@ export default function SignupForm() {
             onChange={(e) => setConfirmPassword(e.target.value)}
             required
             autoComplete="new-password"
-            className="flex-1 bg-transparent text-gray-900 placeholder:text-gray-400 focus:outline-none"
+            className="flex-1 bg-transparent text-[#F3F5F8] placeholder:text-gray-400 focus:outline-none"
           />
         </div>
       </div>
@@ -206,14 +206,14 @@ export default function SignupForm() {
           type="checkbox"
           checked={termsAccepted}
           onChange={(e) => setTermsAccepted(e.target.checked)}
-          className="mt-1 rounded border-gray-300 text-[#2563EB] focus:ring-[#2563EB]"
+          className="mt-1 rounded border-gray-300 text-[#356AE6] focus:ring-[#356AE6]"
         />
-        <span className="text-sm text-gray-700">
-          <Link href="/terms" className="font-medium text-[#2563EB] hover:underline">
+        <span className="text-sm text-slate-300">
+          <Link href="/terms" className="font-medium text-[#356AE6] hover:underline">
             이용약관
           </Link>
           및{" "}
-          <Link href="/privacy" className="font-medium text-[#2563EB] hover:underline">
+          <Link href="/privacy" className="font-medium text-[#356AE6] hover:underline">
             개인정보처리방침
           </Link>
           에 동의합니다.
@@ -223,7 +223,7 @@ export default function SignupForm() {
       <button
         type="submit"
         disabled={isLoading}
-        className="mt-6 w-full rounded-xl bg-[#2563EB] py-3.5 text-base font-medium text-white transition-colors hover:bg-[#1d4ed8] disabled:opacity-70"
+        className="mt-6 w-full rounded-xl bg-[#356AE6] py-3.5 text-base font-medium text-white transition-colors hover:bg-[#2B5AD4] disabled:opacity-70"
       >
         {isLoading ? "가입 처리 중..." : "회원 가입"}
       </button>

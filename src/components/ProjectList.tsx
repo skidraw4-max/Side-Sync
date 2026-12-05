@@ -15,7 +15,7 @@ export default function ProjectList({ userId }: ProjectListProps) {
   return (
     <section className="px-6 md:px-12 lg:px-24">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900">내 프로젝트</h1>
+        <h1 className="text-2xl font-bold text-[#F3F5F8]">내 프로젝트</h1>
         <p className="mt-1 text-sm text-gray-500">
           내가 올린 모집과 참여 중인 사이드 프로젝트 목록입니다.
         </p>
@@ -35,14 +35,14 @@ export default function ProjectList({ userId }: ProjectListProps) {
             프로젝트 목록을 불러올 수 없습니다.{" "}
             {error instanceof Error ? error.message : "알 수 없는 오류가 발생했습니다."}
           </p>
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="mt-2 text-sm text-slate-400">
             Supabase 연결 설정(.env.local)을 확인해 주세요.
           </p>
         </div>
       )}
 
       {!isLoading && !isError && projects && projects.length > 0 && (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-6 xl:gap-7">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
             <ProjectCard
               key={project.id}
@@ -53,6 +53,8 @@ export default function ProjectList({ userId }: ProjectListProps) {
               description={project.description}
               gradient={project.gradient}
               recruitmentState={project.recruitmentState}
+              recruitmentRoles={project.recruitmentRoles}
+              durationMonths={project.durationMonths}
               completedPostAction={project.completedPostAction ?? null}
               showWorkspaceLink
             />

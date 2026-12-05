@@ -49,10 +49,10 @@ function getParticipationMilestones(roleLabel: string | null): string[] {
 }
 
 const btnOutline =
-  "inline-flex items-center justify-center gap-2 rounded-md border border-[#1e293b] bg-white px-4 py-2 text-sm font-medium text-[#1e293b] transition-colors hover:bg-[#1e293b] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-[#1e293b]";
+  "inline-flex items-center justify-center gap-2 rounded-md border border-[#1e293b] bg-[#1A2B42] px-4 py-2 text-sm font-medium text-[#1e293b] transition-colors hover:bg-[#1e293b] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#1A2B42] disabled:hover:text-[#1e293b]";
 
 const btnOutlineIcon =
-  "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#1e293b] bg-white text-[#1e293b] transition-colors hover:bg-[#1e293b] hover:text-white";
+  "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#1e293b] bg-[#1A2B42] text-[#1e293b] transition-colors hover:bg-[#1e293b] hover:text-white";
 
 export interface CertificateClientProps {
   projectTitle: string;
@@ -70,7 +70,7 @@ export interface CertificateClientProps {
 function OfficialSeal() {
   return (
     <div
-      className="flex h-[5.75rem] w-[5.75rem] shrink-0 flex-col items-center justify-center rounded-full border-[3px] border-[#1e40af] bg-white shadow-[0_2px_12px_rgba(30,64,175,0.22)] ring-2 ring-[#93c5fd]/90 ring-offset-2 ring-offset-white"
+      className="flex h-[5.75rem] w-[5.75rem] shrink-0 flex-col items-center justify-center rounded-full border-[3px] border-[#1e40af] bg-[#1A2B42] shadow-[0_2px_12px_rgba(30,64,175,0.22)] ring-2 ring-[#93c5fd]/90 ring-offset-2 ring-offset-white"
       aria-hidden
     >
       <span
@@ -79,7 +79,7 @@ function OfficialSeal() {
       >
         Official
       </span>
-      <span className="mt-1 text-center text-[0.72rem] font-bold leading-none text-[#1d4ed8]">
+      <span className="mt-1 text-center text-[0.72rem] font-bold leading-none text-[#2B5AD4]">
         Side-Sync
       </span>
       <span className="mt-1 text-[0.48rem] font-semibold tracking-[0.08em] text-slate-500">
@@ -255,7 +255,7 @@ export default function CertificateClient({
               <div
                 id="linkedin-cert-help-panel"
                 role="tooltip"
-                className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-[min(20rem,calc(100vw-2rem))] border border-slate-200 bg-white p-3 text-left text-[#111] shadow-sm"
+                className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-[min(20rem,calc(100vw-2rem))] border border-[#2E425C] bg-[#1A2B42] p-3 text-left text-[#111] shadow-sm"
               >
                 <p className="text-xs font-semibold">링크드인에 등록하면 무엇이 좋은가요?</p>
                 <ul className="mt-2 list-disc space-y-1.5 pl-4 text-[11px] leading-relaxed text-[#111]">
@@ -270,15 +270,15 @@ export default function CertificateClient({
       </div>
 
       {shareUrl ? (
-        <div className="no-print mb-4 border border-slate-200 bg-white px-4 py-3 text-xs text-[#111] shadow-sm">
+        <div className="no-print mb-4 border border-[#2E425C] bg-[#1A2B42] px-4 py-3 text-xs text-[#111] shadow-sm">
           <p className="font-semibold text-[#1e293b]">본인 확인용 조회 링크</p>
-          <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
+          <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
             아래 링크를 저장해 두면 로그인 없이도 동일 증명서를 다시 열 수 있습니다. 링크가 있으면 누구나
             열람할 수 있으니 타인과 공유하지 마세요.
           </p>
           <p className="mt-2 break-all font-mono text-[11px] text-[#111]">{shareUrl}</p>
           {linkedInCertId ? (
-            <p className="mt-3 border-t border-slate-100 pt-3 text-[11px] text-slate-700">
+            <p className="mt-3 border-t border-[#2E425C]/80 pt-3 text-[11px] text-slate-300">
               <span className="font-semibold text-[#1e293b]">공개 검증 코드</span> (링크드인 식별번호·누구나
               검증 가능): <span className="font-mono">{linkedInCertId}</span>
             </p>
@@ -287,20 +287,20 @@ export default function CertificateClient({
       ) : null}
 
       {!shareUrl && linkedInCertId ? (
-        <div className="no-print mb-4 border border-slate-200 bg-white px-4 py-3 text-xs text-[#111] shadow-sm">
+        <div className="no-print mb-4 border border-[#2E425C] bg-[#1A2B42] px-4 py-3 text-xs text-[#111] shadow-sm">
           <p className="font-semibold text-[#1e293b]">공개 검증</p>
           <p className="mt-1 font-mono text-[11px]">{linkedInCertId}</p>
-          <p className="mt-1 break-all text-[11px] text-slate-600">
+          <p className="mt-1 break-all text-[11px] text-slate-400">
             {verifySiteOrigin.replace(/\/$/, "")}/verify/{linkedInCertId}
           </p>
         </div>
       ) : null}
 
       {/* 이중 테두리 공식 문서 시트 */}
-      <div className="certificate-outer border border-[#1e293b] bg-white p-[3px] shadow-sm print:shadow-none">
+      <div className="certificate-outer border border-[#1e293b] bg-[#1A2B42] p-[3px] shadow-sm print:shadow-none">
         <div
           ref={sheetRef}
-          className="certificate-sheet relative overflow-hidden border border-[#1e293b] bg-white px-7 py-10 md:px-11 md:py-12 print:border-[#1e293b]"
+          className="certificate-sheet relative overflow-hidden border border-[#1e293b] bg-[#1A2B42] px-7 py-10 md:px-11 md:py-12 print:border-[#1e293b]"
         >
           {/* 워터마크 */}
           <div
@@ -322,14 +322,14 @@ export default function CertificateClient({
               >
                 Project Completion Certificate
               </p>
-              <p className="mt-3 text-sm font-semibold tracking-[0.35em] text-slate-800">활 동 확 인 서</p>
+              <p className="mt-3 text-sm font-semibold tracking-[0.35em] text-[#E2E8F0]">활 동 확 인 서</p>
               <p className="mt-1.5 text-center text-xs font-medium text-slate-500">
                 Side-Sync · 사이드 프로젝트 협업 플랫폼
               </p>
             </header>
 
-            <div className="mt-8 space-y-7 text-[15px] leading-relaxed text-slate-800">
-              <p className="text-center text-[15px] text-slate-700 md:text-base">
+            <div className="mt-8 space-y-7 text-[15px] leading-relaxed text-[#E2E8F0]">
+              <p className="text-center text-[15px] text-slate-300 md:text-base">
                 본 문서는 아래 인원이 Side-Sync에 등록된 프로젝트에 참여했음을 확인합니다.
               </p>
 
@@ -339,33 +339,33 @@ export default function CertificateClient({
                     <th className="w-[132px] py-2.5 pr-3 align-top text-xs font-bold uppercase tracking-wide text-[#1e293b]">
                       성명
                     </th>
-                    <td className="py-2.5 text-lg font-semibold text-slate-900">{participantName}</td>
+                    <td className="py-2.5 text-lg font-semibold text-[#F3F5F8]">{participantName}</td>
                   </tr>
                   <tr className="border-b border-[#1e293b]/15">
                     <th className="py-2.5 pr-3 align-top text-xs font-bold uppercase tracking-wide text-[#1e293b]">
                       프로젝트명
                     </th>
-                    <td className="py-2.5 font-medium text-slate-900">{projectTitle}</td>
+                    <td className="py-2.5 font-medium text-[#F3F5F8]">{projectTitle}</td>
                   </tr>
                   {roleLabel ? (
                     <tr className="border-b border-[#1e293b]/15">
                       <th className="py-2.5 pr-3 align-top text-xs font-bold uppercase tracking-wide text-[#1e293b]">
                         역할·포지션
                       </th>
-                      <td className="py-2.5 text-slate-800">{roleLabel}</td>
+                      <td className="py-2.5 text-[#E2E8F0]">{roleLabel}</td>
                     </tr>
                   ) : null}
                   <tr className="border-b border-[#1e293b]/15">
                     <th className="py-2.5 pr-3 align-top text-xs font-bold uppercase tracking-wide text-[#1e293b]">
                       참여 기간
                     </th>
-                    <td className="py-2.5 text-slate-800">{periodLabel}</td>
+                    <td className="py-2.5 text-[#E2E8F0]">{periodLabel}</td>
                   </tr>
                   <tr className="border-b border-[#1e293b]/15">
                     <th className="py-2.5 pr-3 align-top text-xs font-bold uppercase tracking-wide text-[#1e293b]">
                       발급 번호
                     </th>
-                    <td className="py-2.5 font-mono text-sm font-semibold tracking-wide text-slate-900">
+                    <td className="py-2.5 font-mono text-sm font-semibold tracking-wide text-[#F3F5F8]">
                       {issuanceNumber}
                     </td>
                   </tr>
@@ -373,7 +373,7 @@ export default function CertificateClient({
                     <th className="py-2.5 pr-3 align-top text-xs font-bold uppercase tracking-wide text-[#1e293b]">
                       발급 일자
                     </th>
-                    <td className="py-2.5 text-slate-800">{issuedAtLabel}</td>
+                    <td className="py-2.5 text-[#E2E8F0]">{issuedAtLabel}</td>
                   </tr>
                 </tbody>
               </table>
@@ -385,7 +385,7 @@ export default function CertificateClient({
                 >
                   참여 내용
                 </h2>
-                <ul className="mt-3 list-none space-y-2.5 pl-0 text-[14px] leading-relaxed text-slate-800">
+                <ul className="mt-3 list-none space-y-2.5 pl-0 text-[14px] leading-relaxed text-[#E2E8F0]">
                   {milestones.map((line) => (
                     <li key={line} className="flex gap-2.5">
                       <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#1e293b]" aria-hidden />
@@ -403,7 +403,7 @@ export default function CertificateClient({
                     <p className="text-[10px] font-semibold uppercase tracking-wider text-[#1e293b]">
                       진위 확인
                     </p>
-                    <div className="rounded-lg border border-[#1e293b]/15 bg-white p-2 shadow-sm">
+                    <div className="rounded-lg border border-[#1e293b]/15 bg-[#1A2B42] p-2 shadow-sm">
                       <QRCode
                         value={verifyPageUrl}
                         size={96}
@@ -439,7 +439,7 @@ export default function CertificateClient({
                   ? "이 증명서는 데이터 위변조 방지 기술로 보호되며, 상기 QR/URL을 통해 진위 확인이 가능합니다."
                   : "이 증명서는 플랫폼 활동 기록 및 발급 번호 체계로 무결성을 유지하며, 공개 검증 코드가 연결된 경우 URL을 통해 진위 확인이 가능합니다."}
               </p>
-              <p className="text-xs leading-relaxed text-slate-600">
+              <p className="text-xs leading-relaxed text-slate-400">
                 본 증명서는 Side-Sync 내 활동 기록을 바탕으로 발급되었으며, 법적 효력은 없습니다.
               </p>
             </div>

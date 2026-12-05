@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   },
   description:
     "사이드 프로젝트 모집 탐색, 지원·수락 기반 팀 빌딩, 워크스페이스 협업, 완주 후 링크드인 연동 활동 확인서까지. Side-Sync에서 아이디어를 팀과 함께 완성하세요.",
+  themeColor: "#0F1A2A",
   keywords: [
     "사이드 프로젝트",
     "팀 빌딩",

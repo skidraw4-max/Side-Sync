@@ -64,7 +64,7 @@ export default function Breadcrumb({ projectId, projectTitle }: BreadcrumbProps)
   const crumbs = buildItems(pathname, projectId, projectTitle);
 
   return (
-    <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-slate-600">
+    <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-slate-400">
       {crumbs.map((item, i) => {
         const isLast = i === crumbs.length - 1;
         return (
@@ -73,9 +73,9 @@ export default function Breadcrumb({ projectId, projectTitle }: BreadcrumbProps)
               <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" aria-hidden strokeWidth={2} />
             )}
             {isLast ? (
-              <span className="font-semibold text-slate-900">{item.label}</span>
+              <span className="font-semibold text-[#F3F5F8]">{item.label}</span>
             ) : item.href ? (
-              <Link href={item.href} className="transition-colors hover:text-slate-900">
+              <Link href={item.href} className="transition-colors hover:text-[#F3F5F8]">
                 {item.label}
               </Link>
             ) : (

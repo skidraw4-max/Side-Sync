@@ -28,7 +28,7 @@ export default function BentoProfileOnboarding() {
         <span className="mt-3 text-xs font-medium text-white/80">시프트 등록부터 지원자 관리까지 간편하게 시작하세요.</span>
       </Link>
       <div className="mt-4 flex flex-wrap gap-2">
-        <Link href="/explore" className="rounded-xl bg-white px-4 py-2 text-sm font-bold text-[#1e40af] transition hover:bg-blue-50">일자리 찾기</Link>
+        <Link href="/explore" className="rounded-xl bg-[#1A2B42] px-4 py-2 text-sm font-bold text-[#1e40af] transition hover:bg-blue-50">일자리 찾기</Link>
         <Link href="/projects/create" className="rounded-xl border border-white/60 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/15">공고 올리기</Link>
       </div>
     </article>

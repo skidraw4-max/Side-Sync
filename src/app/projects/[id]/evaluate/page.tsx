@@ -169,7 +169,7 @@ export default function EvaluatePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC]">
+      <div className="min-h-screen bg-[#0F1A2A]">
         <main className="page-content-scale px-6 py-12 md:px-12 lg:px-24">
           <p className="mb-4 text-center text-sm text-gray-500">데이터를 불러오는 중입니다…</p>
           <EvaluatePageSkeleton />
@@ -180,15 +180,15 @@ export default function EvaluatePage() {
 
   if (loadError) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC]">
+      <div className="min-h-screen bg-[#0F1A2A]">
         <main className="page-content-scale px-6 py-12 md:px-12 lg:px-24">
           <div className="mx-auto max-w-lg text-center">
-            <h1 className="text-2xl font-bold text-gray-900">Team Evaluation</h1>
-            <p className="mt-4 text-sm text-gray-600">{loadError}</p>
+            <h1 className="text-2xl font-bold text-[#F3F5F8]">Team Evaluation</h1>
+            <p className="mt-4 text-sm text-slate-400">{loadError}</p>
             <button
               type="button"
               onClick={() => void fetchData()}
-              className="mt-6 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
+              className="mt-6 rounded-lg bg-[#356AE6] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2B5AD4]"
             >
               다시 시도
             </button>
@@ -201,15 +201,15 @@ export default function EvaluatePage() {
 
   if (error && !project) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC]">
+      <div className="min-h-screen bg-[#0F1A2A]">
         <main className="page-content-scale px-6 py-12 md:px-12 lg:px-24">
           <div className="mx-auto max-w-lg">
-            <h1 className="text-2xl font-bold text-gray-900">Team Evaluation</h1>
+            <h1 className="text-2xl font-bold text-[#F3F5F8]">Team Evaluation</h1>
             <div className="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
             <div className="mt-8 flex justify-center gap-3">
               <Link
                 href="/projects"
-                className="rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1d4ed8]"
+                className="rounded-lg bg-[#356AE6] px-6 py-3 text-sm font-semibold text-white hover:bg-[#2B5AD4]"
               >
                 프로젝트 목록
               </Link>
@@ -225,14 +225,14 @@ export default function EvaluatePage() {
     teamMembers.length > 0 && teamMembers.every((m) => evaluatedIds.has(m.id));
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="min-h-screen bg-[#0F1A2A]">
       <main className="page-content-scale px-6 py-12 md:px-12 lg:px-24">
         <div className="mx-auto max-w-4xl">
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
             INTERNAL EVALUATION PHASE
           </p>
-          <h1 className="mt-2 text-2xl font-bold text-gray-900">Team Evaluation</h1>
-          <p className="mt-1 text-gray-600">
+          <h1 className="mt-2 text-2xl font-bold text-[#F3F5F8]">Team Evaluation</h1>
+          <p className="mt-1 text-slate-400">
             {(project?.title ?? "프로젝트")} • 상호 평가
           </p>
           <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-3 py-1 text-sm font-medium text-blue-800">
@@ -302,7 +302,7 @@ export default function EvaluatePage() {
                 return (
                   <div
                     key={member.id}
-                    className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+                    className="rounded-xl border border-[#2E425C] bg-[#1A2B42] p-6 shadow-sm"
                   >
                     <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
                       <div className="flex shrink-0 items-center gap-4">
@@ -313,14 +313,14 @@ export default function EvaluatePage() {
                             className="h-14 w-14 rounded-full object-cover"
                           />
                         ) : (
-                          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gray-200 text-lg font-semibold text-gray-600">
+                          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gray-200 text-lg font-semibold text-slate-400">
                             {(member.full_name ?? "?")[0].toUpperCase()}
                           </div>
                         )}
                         <div>
-                          <p className="font-semibold text-gray-900">{member.full_name ?? "Unknown"}</p>
+                          <p className="font-semibold text-[#F3F5F8]">{member.full_name ?? "Unknown"}</p>
                           <p className="text-xs font-medium uppercase tracking-wider text-gray-500">{member.role}</p>
-                          <p className="mt-1 text-sm text-[#2563EB] font-medium">
+                          <p className="mt-1 text-sm text-[#356AE6] font-medium">
                             {typeof member.manner_temp === "number" ? `${member.manner_temp}°C` : member.manner_temp ?? "36.5°C"}
                           </p>
                         </div>
@@ -344,8 +344,8 @@ export default function EvaluatePage() {
                                   onClick={() => handleQuickFeedbackToggle(member.id, opt.label)}
                                   className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
                                     state.quick_feedback.includes(opt.label)
-                                      ? "bg-[#2563EB] text-white"
-                                      : "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                                      ? "bg-[#356AE6] text-white"
+                                      : "border border-gray-300 bg-[#1A2B42] text-slate-300 hover:bg-[#223550]"
                                   }`}
                                 >
                                   {opt.label}
@@ -368,13 +368,13 @@ export default function EvaluatePage() {
                               }
                               placeholder={`${member.full_name ?? "이 팀원"}과 함께한 경험을 공유해주세요...`}
                               rows={3}
-                              className="mt-2 w-full resize-none rounded-lg border border-gray-200 px-4 py-3 text-sm focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+                              className="mt-2 w-full resize-none rounded-lg border border-[#2E425C] px-4 py-3 text-sm focus:border-[#356AE6] focus:outline-none focus:ring-2 focus:ring-[#356AE6]/20"
                             />
                             <button
                               type="button"
                               onClick={() => handleSubmitOne(member.id)}
                               disabled={!canSubmit || submittingId === member.id}
-                              className="mt-4 flex items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8] disabled:opacity-60"
+                              className="mt-4 flex items-center gap-2 rounded-lg bg-[#356AE6] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2B5AD4] disabled:opacity-60"
                             >
                               {submittingId === member.id ? "제출 중..." : "이 팀원 평가 제출"}
                             </button>
@@ -391,7 +391,7 @@ export default function EvaluatePage() {
           <div className="mt-10 flex justify-center">
             <Link
               href={`/projects/${projectId}/workspace`}
-              className="rounded-lg border border-gray-200 bg-white px-6 py-3 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+              className="rounded-lg border border-[#2E425C] bg-[#1A2B42] px-6 py-3 text-sm font-medium text-slate-300 transition-colors hover:bg-[#223550]"
             >
               워크스페이스로 돌아가기
             </Link>

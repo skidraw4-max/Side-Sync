@@ -17,38 +17,38 @@ function BusinessDisclosure() {
   return (
     <div className="mt-8 space-y-1.5 text-center text-xs leading-relaxed text-slate-500 md:text-left">
       <p>
-        <span className="text-slate-600">상호명</span> : {COMPANY.tradeName}(
+        <span className="text-slate-400">상호명</span> : {COMPANY.tradeName}(
         {COMPANY.tradeNameEn})
         <span className="mx-1.5 text-slate-300" aria-hidden>
           |
         </span>
-        <span className="text-slate-600">대표자명</span> : {COMPANY.ceo}
+        <span className="text-slate-400">대표자명</span> : {COMPANY.ceo}
       </p>
       <p>
-        <span className="text-slate-600">사업자등록번호</span> :{" "}
+        <span className="text-slate-400">사업자등록번호</span> :{" "}
         {COMPANY.businessRegistrationNumber}{" "}
         <a
           href={COMPANY.businessInfoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[#2563EB] underline-offset-2 hover:underline"
+          className="text-[#356AE6] underline-offset-2 hover:underline"
         >
           사업자정보확인
         </a>
         <span className="mx-1.5 text-slate-300" aria-hidden>
           |
         </span>
-        <span className="text-slate-600">통신판매업 신고번호</span> :{" "}
+        <span className="text-slate-400">통신판매업 신고번호</span> :{" "}
         {COMPANY.mailOrderRegistrationNumber}
       </p>
       <p>
-        <span className="text-slate-600">주소</span> : {COMPANY.address}
+        <span className="text-slate-400">주소</span> : {COMPANY.address}
       </p>
       <p>
-        <span className="text-slate-600">이메일</span> :{" "}
+        <span className="text-slate-400">이메일</span> :{" "}
         <a
           href={COMPANY.emailMailto}
-          className="text-[#2563EB] underline-offset-2 hover:underline"
+          className="text-[#356AE6] underline-offset-2 hover:underline"
         >
           {COMPANY.email}
         </a>
@@ -65,7 +65,7 @@ function FooterNav() {
           <a
             key={link.label}
             href={link.href}
-            className="text-sm text-gray-600 transition-colors hover:text-gray-900"
+            className="text-sm text-slate-400 transition-colors hover:text-[#F3F5F8]"
           >
             {link.label}
           </a>
@@ -73,7 +73,7 @@ function FooterNav() {
           <Link
             key={link.label}
             href={link.href}
-            className="text-sm text-gray-600 transition-colors hover:text-gray-900"
+            className="text-sm text-slate-400 transition-colors hover:text-[#F3F5F8]"
           >
             {link.label}
           </Link>
@@ -86,7 +86,7 @@ function FooterNav() {
 export default function Footer({ variant = "default" }: FooterProps) {
   if (variant === "compact") {
     return (
-      <footer className="mt-auto border-t border-gray-100 px-4 py-8 text-center">
+      <footer className="mt-auto border-t border-[#2E425C] px-4 py-8 text-center">
         <p className="text-xs leading-relaxed text-slate-500">
           {COMPANY.tradeName}({COMPANY.tradeNameEn}) · 사업자등록번호{" "}
           {COMPANY.businessRegistrationNumber}
@@ -99,21 +99,23 @@ export default function Footer({ variant = "default" }: FooterProps) {
   }
 
   return (
-    <footer className="mt-4 border-t border-gray-100 px-6 py-12 md:mt-5 md:px-12 lg:px-24">
-      <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-        <div className="flex items-center gap-0.5">
-          <BrandLogoMark size={77} />
-          <span className="text-xl font-semibold text-gray-800">{COMPANY.serviceName}</span>
+    <footer className="mt-4 border-t border-[#2E425C] bg-[#1A2B42] px-4 py-10 md:mt-5 md:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1200px]">
+        <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+          <div className="flex items-center gap-0.5">
+            <BrandLogoMark size={64} />
+            <span className="text-lg font-semibold text-[#F3F5F8]">{COMPANY.serviceName}</span>
+          </div>
+          <FooterNav />
         </div>
-        <FooterNav />
+        <p className="mt-5 max-w-3xl text-sm leading-relaxed text-slate-400 md:mx-auto md:text-center">
+          {COMPANY.tagline}
+        </p>
+        <BusinessDisclosure />
+        <p className="mt-5 text-center text-sm text-slate-500">
+          © {COMPANY.copyrightYear} {COMPANY.serviceName} Platform. All rights reserved.
+        </p>
       </div>
-      <p className="mt-6 max-w-3xl text-sm leading-relaxed text-gray-600 md:mx-auto md:text-center">
-        {COMPANY.tagline}
-      </p>
-      <BusinessDisclosure />
-      <p className="mt-6 text-center text-sm text-gray-500">
-        © {COMPANY.copyrightYear} {COMPANY.serviceName} Platform. All rights reserved.
-      </p>
     </footer>
   );
 }

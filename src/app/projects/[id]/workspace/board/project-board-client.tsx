@@ -613,9 +613,9 @@ export default function ProjectBoardClient({
 
   return (
     <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 p-4 md:grid-cols-[340px,1fr] md:p-6">
-      <section className="min-h-0 rounded-2xl border border-slate-200 bg-white">
-        <div className="border-b border-slate-200 p-4">
-          <h1 className="text-lg font-semibold text-slate-900">팀 게시판</h1>
+      <section className="min-h-0 rounded-2xl border border-[#2E425C] bg-[#1A2B42]">
+        <div className="border-b border-[#2E425C] p-4">
+          <h1 className="text-lg font-semibold text-[#F3F5F8]">팀 게시판</h1>
           <p className="mt-1 text-xs text-slate-500">{projectTitle}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {[
@@ -631,7 +631,7 @@ export default function ProjectBoardClient({
                 className={`rounded-full border px-3 py-1 text-xs font-medium ${
                   selectedCategory === item.value
                     ? "border-blue-200 bg-blue-50 text-blue-700"
-                    : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    : "border-[#2E425C] bg-[#1A2B42] text-slate-400 hover:bg-[#223550]"
                 }`}
               >
                 {item.label}
@@ -642,8 +642,8 @@ export default function ProjectBoardClient({
         <div className="max-h-[420px] overflow-y-auto p-2 md:max-h-[calc(100vh-260px)]">
           {isLoading ? (
             <div className="space-y-2 p-2">
-              <div className="h-20 animate-pulse rounded-xl bg-slate-100" />
-              <div className="h-20 animate-pulse rounded-xl bg-slate-100" />
+              <div className="h-20 animate-pulse rounded-xl bg-[#223550]" />
+              <div className="h-20 animate-pulse rounded-xl bg-[#223550]" />
             </div>
           ) : posts.length === 0 ? (
             <div className="p-4 text-sm text-slate-500">아직 게시글이 없습니다.</div>
@@ -654,7 +654,7 @@ export default function ProjectBoardClient({
                 className={`mb-2 rounded-xl border p-3 ${
                   selectedId === post.id
                     ? "border-blue-200 bg-blue-50/60"
-                    : "border-slate-200 hover:bg-slate-50"
+                    : "border-[#2E425C] hover:bg-[#223550]"
                 }`}
               >
                 <button
@@ -676,12 +676,12 @@ export default function ProjectBoardClient({
                       {formatRelativeTime(post.created_at)}
                     </span>
                   </div>
-                  <p className="line-clamp-1 text-sm font-semibold text-slate-900">{post.title}</p>
+                  <p className="line-clamp-1 text-sm font-semibold text-[#F3F5F8]">{post.title}</p>
                   <p className="mt-1 flex items-center gap-1 text-[11px] text-slate-500">
                     <span>💬</span>
                     <span>{commentCounts[post.id] ?? 0}</span>
                   </p>
-                  <p className="mt-1 line-clamp-2 text-xs text-slate-600">
+                  <p className="mt-1 line-clamp-2 text-xs text-slate-400">
                     {post.content.replace(/\n/g, " ")}
                   </p>
                 </button>
@@ -703,7 +703,7 @@ export default function ProjectBoardClient({
       </section>
 
       <section className="grid min-h-0 grid-rows-[1fr,auto] gap-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-[#2E425C] bg-[#1A2B42] p-5">
           {!selectedPost ? (
             <div className="text-sm text-slate-500">왼쪽 목록에서 게시글을 선택해주세요.</div>
           ) : (
@@ -724,7 +724,7 @@ export default function ProjectBoardClient({
                   {formatRelativeTime(selectedPost.created_at)}
                 </span>
               </div>
-              <h2 className="text-xl font-semibold text-slate-900">{selectedPost.title}</h2>
+              <h2 className="text-xl font-semibold text-[#F3F5F8]">{selectedPost.title}</h2>
               <p className="mt-2 text-xs text-slate-500">
                 작성자: {profiles[selectedPost.author_id]?.full_name ?? "알 수 없음"}
               </p>
@@ -739,11 +739,11 @@ export default function ProjectBoardClient({
                   </button>
                 </div>
               ) : null}
-              <div className="mt-4 whitespace-pre-wrap text-sm leading-6 text-slate-700">
+              <div className="mt-4 whitespace-pre-wrap text-sm leading-6 text-slate-300">
                 {selectedPost.content}
               </div>
-              <div className="mt-6 border-t border-slate-200 pt-4">
-                <h3 className="text-sm font-semibold text-slate-900">
+              <div className="mt-6 border-t border-[#2E425C] pt-4">
+                <h3 className="text-sm font-semibold text-[#F3F5F8]">
                   댓글 {commentCounts[selectedPost.id] ?? comments.length}
                 </h3>
                 <div className="mt-3 space-y-3">
@@ -756,7 +756,7 @@ export default function ProjectBoardClient({
                       return (
                         <div
                           key={comment.id}
-                          className={`rounded-lg border border-slate-200 p-3 ${isReply ? "ml-6" : ""}`}
+                          className={`rounded-lg border border-[#2E425C] p-3 ${isReply ? "ml-6" : ""}`}
                         >
                           <div className="mb-2 flex items-center gap-2">
                             {author?.avatar_url ? (
@@ -766,11 +766,11 @@ export default function ProjectBoardClient({
                                 className="h-7 w-7 rounded-full object-cover"
                               />
                             ) : (
-                              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-200 text-xs font-medium text-slate-600">
+                              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-200 text-xs font-medium text-slate-400">
                                 {(author?.full_name?.[0] ?? "?").toUpperCase()}
                               </div>
                             )}
-                            <p className="text-xs font-medium text-slate-800">
+                            <p className="text-xs font-medium text-[#E2E8F0]">
                               {author?.full_name ?? "알 수 없음"}
                             </p>
                             <span className="text-[11px] text-slate-500">
@@ -795,7 +795,7 @@ export default function ProjectBoardClient({
                               ) : null}
                             </div>
                           </div>
-                          <p className="whitespace-pre-wrap text-sm text-slate-700">
+                          <p className="whitespace-pre-wrap text-sm text-slate-300">
                             {comment.content}
                           </p>
                         </div>
@@ -804,14 +804,14 @@ export default function ProjectBoardClient({
                   )}
                 </div>
 
-                <div className="mt-4 rounded-lg border border-slate-200 p-3">
+                <div className="mt-4 rounded-lg border border-[#2E425C] p-3">
                   {replyParentId ? (
-                    <div className="mb-2 flex items-center justify-between rounded bg-slate-50 px-2 py-1 text-xs text-slate-600">
+                    <div className="mb-2 flex items-center justify-between rounded bg-[#223550] px-2 py-1 text-xs text-slate-400">
                       <span>답글 작성 중</span>
                       <button
                         type="button"
                         onClick={() => setReplyParentId(null)}
-                        className="text-slate-500 hover:text-slate-700"
+                        className="text-slate-500 hover:text-slate-300"
                       >
                         취소
                       </button>
@@ -842,17 +842,17 @@ export default function ProjectBoardClient({
                     }}
                     rows={3}
                     placeholder="댓글을 입력하세요."
-                    className="w-full rounded-md border border-slate-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                    className="w-full rounded-md border border-[#2E425C] px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                   />
                   {showMentionDropdown && mentionCandidates.length > 0 ? (
-                    <div className="mt-2 max-h-48 overflow-y-auto rounded-md border border-slate-200 bg-white shadow-sm">
+                    <div className="mt-2 max-h-48 overflow-y-auto rounded-md border border-[#2E425C] bg-[#1A2B42] shadow-sm">
                       {mentionCandidates.map((participant) => (
                         <button
                           key={participant.id}
                           type="button"
                           onMouseDown={(e) => e.preventDefault()}
                           onClick={() => applyMention(participant)}
-                          className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-slate-50"
+                          className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-[#223550]"
                         >
                           {participant.avatar_url ? (
                             <img
@@ -861,11 +861,11 @@ export default function ProjectBoardClient({
                               className="h-6 w-6 rounded-full object-cover"
                             />
                           ) : (
-                            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-200 text-[10px] font-medium text-slate-600">
+                            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-200 text-[10px] font-medium text-slate-400">
                               {(participant.full_name?.[0] ?? "?").toUpperCase()}
                             </div>
                           )}
-                          <span className="text-xs font-medium text-slate-800">
+                          <span className="text-xs font-medium text-[#E2E8F0]">
                             @{(participant.full_name ?? "").replace(/\s+/g, "")}
                           </span>
                         </button>
@@ -888,12 +888,12 @@ export default function ProjectBoardClient({
           )}
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-[#2E425C] bg-[#1A2B42] p-5">
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-base font-semibold text-slate-900">새 글 작성</h3>
+            <h3 className="text-base font-semibold text-[#F3F5F8]">새 글 작성</h3>
             <Link
               href={`/projects/${projectId}`}
-              className="text-xs text-slate-500 hover:text-slate-700"
+              className="text-xs text-slate-500 hover:text-slate-300"
             >
               프로젝트 메인으로
             </Link>
@@ -904,12 +904,12 @@ export default function ProjectBoardClient({
               placeholder="제목"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-lg border border-[#2E425C] px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
             />
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as CategoryValue)}
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-lg border border-[#2E425C] px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
             >
               {CATEGORIES.filter((item) => isLeader || item.value !== "notice").map((item) => (
                 <option key={item.value} value={item.value}>
@@ -927,7 +927,7 @@ export default function ProjectBoardClient({
               onChange={(e) => setContent(e.target.value)}
               rows={5}
               placeholder="내용을 입력하세요."
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-lg border border-[#2E425C] px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
             />
             <button
               type="button"

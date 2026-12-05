@@ -136,8 +136,8 @@ export default function TaskWikiLink({ projectId, task }: TaskWikiLinkProps) {
   };
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-gray-50/80 p-4">
-      <h4 className="text-sm font-semibold text-gray-900">{WORKSPACE.taskWikiSectionTitle}</h4>
+    <div className="rounded-xl border border-[#2E425C] bg-[#223550]/80 p-4">
+      <h4 className="text-sm font-semibold text-[#F3F5F8]">{WORKSPACE.taskWikiSectionTitle}</h4>
       <p className="mt-1 text-xs text-gray-500">{WORKSPACE.taskWikiSectionHint}</p>
 
       {loading ? (
@@ -148,35 +148,35 @@ export default function TaskWikiLink({ projectId, task }: TaskWikiLinkProps) {
             type="button"
             onClick={() => void handleCreate()}
             disabled={creating}
-            className="rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#1d4ed8] disabled:opacity-50"
+            className="rounded-xl bg-[#356AE6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2B5AD4] disabled:opacity-50"
           >
             {creating ? WORKSPACE.taskWikiCreating : WORKSPACE.taskWikiCreateButton}
           </button>
           {task.description?.trim() ? (
-            <p className="mt-2 text-xs text-gray-600">{WORKSPACE.taskWikiAiHint}</p>
+            <p className="mt-2 text-xs text-slate-400">{WORKSPACE.taskWikiAiHint}</p>
           ) : null}
         </div>
       ) : (
         <div className="mt-3 space-y-3">
           {!editing ? (
             <>
-              <p className="text-sm font-medium text-gray-900">{wiki.title}</p>
+              <p className="text-sm font-medium text-[#F3F5F8]">{wiki.title}</p>
               {preview ? (
-                <p className="line-clamp-3 text-xs leading-relaxed text-gray-600">{preview}</p>
+                <p className="line-clamp-3 text-xs leading-relaxed text-slate-400">{preview}</p>
               ) : (
                 <p className="text-xs text-gray-400">{WORKSPACE.taskWikiEmptyPreview}</p>
               )}
               <button
                 type="button"
                 onClick={openEdit}
-                className="rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50"
+                className="rounded-xl border border-gray-300 bg-[#1A2B42] px-3 py-2 text-sm font-medium text-[#E2E8F0] hover:bg-[#223550]"
               >
                 {WORKSPACE.taskWikiEdit}
               </button>
             </>
           ) : (
             <div className="space-y-2">
-              <label className="block text-xs font-medium text-gray-700">
+              <label className="block text-xs font-medium text-slate-300">
                 {WORKSPACE.taskWikiTitleLabel}
               </label>
               <input
@@ -185,7 +185,7 @@ export default function TaskWikiLink({ projectId, task }: TaskWikiLinkProps) {
                 onChange={(e) => setDraftTitle(e.target.value)}
                 className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
-              <label className="mt-2 block text-xs font-medium text-gray-700">
+              <label className="mt-2 block text-xs font-medium text-slate-300">
                 {WORKSPACE.taskWikiBodyLabel}
               </label>
               <textarea
@@ -200,7 +200,7 @@ export default function TaskWikiLink({ projectId, task }: TaskWikiLinkProps) {
                   type="button"
                   onClick={() => setEditing(false)}
                   disabled={saving}
-                  className="rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                  className="rounded-xl border border-gray-300 bg-[#1A2B42] px-3 py-2 text-sm text-slate-300 hover:bg-[#223550]"
                 >
                   {WORKSPACE.taskWikiEditCancel}
                 </button>
@@ -208,7 +208,7 @@ export default function TaskWikiLink({ projectId, task }: TaskWikiLinkProps) {
                   type="button"
                   onClick={() => void handleSaveEdit()}
                   disabled={saving || !draftTitle.trim()}
-                  className="rounded-xl bg-[#2563EB] px-3 py-2 text-sm font-medium text-white hover:bg-[#1d4ed8] disabled:opacity-50"
+                  className="rounded-xl bg-[#356AE6] px-3 py-2 text-sm font-medium text-white hover:bg-[#2B5AD4] disabled:opacity-50"
                 >
                   {saving ? WORKSPACE.taskWikiSaving : WORKSPACE.taskWikiEditSave}
                 </button>
