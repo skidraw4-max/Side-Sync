@@ -12,7 +12,19 @@ function isAuthRoute(pathname: string): boolean {
   return AUTH_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
 }
 
+/**
+ * 프로젝트 상세(`/projects/{id}`)만 비로그인 열람 허용.
+ * create 및 edit/manage/workspace 등 하위 경로는 인증 유지.
+ */
+function isPublicProjectDetailPath(pathname: string): boolean {
+  const match = pathname.match(/^\/projects\/([^/]+)\/?$/);
+  if (!match) return false;
+  const segment = match[1];
+  return segment !== "create";
+}
+
 function isProtectedRoute(pathname: string): boolean {
+  if (isPublicProjectDetailPath(pathname)) return false;
   return PROTECTED_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
 }
 

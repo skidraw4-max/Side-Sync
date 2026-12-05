@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     absolute: "Side-Sync | 아이디어를 프로젝트로, 프로젝트를 결과물로",
   },
   description:
-    "혼자서는 시작하기 어려웠던 프로젝트, SideSync에서 함께할 사람을 만나고 실제 결과물로 만들어 보세요. 탐색·지원·팀 빌딩·워크스페이스까지.",
+    "본업을 유지하면서 사이드 프로젝트를 수주하고, SideSync에서 함께할 사람을 만나 실제 결과물로 만들어 보세요. 탐색·지원·팀 빌딩·워크스페이스까지.",
   alternates: {
     canonical: "https://sidesync.io",
   },

@@ -18,9 +18,9 @@ export default function TrendingProjects({ searchQuery, onSearchQueryChange }: T
     <section className="px-6 md:px-12 lg:px-24">
       <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0 flex-1">
-          <h2 className="text-2xl font-bold text-gray-900">Trending Projects</h2>
+          <h2 className="text-2xl font-bold text-gray-900">모집 중인 프로젝트</h2>
           <p className="mt-1 text-sm text-gray-500">
-            Discover what the community is building right now.
+            지금 커뮤니티에서 함께할 사람을 찾고 있는 사이드 프로젝트입니다.
           </p>
         </div>
         <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center lg:w-auto lg:min-w-[320px]">
@@ -53,10 +53,10 @@ export default function TrendingProjects({ searchQuery, onSearchQueryChange }: T
             </div>
           </div>
           <a
-            href="/projects"
+            href="/explore"
             className="flex shrink-0 items-center gap-1 text-[#2563EB] font-medium hover:underline"
           >
-            View all projects
+            전체 탐색
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="16"

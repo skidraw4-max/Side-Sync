@@ -44,7 +44,7 @@ export default function SignupPage() {
       </main>
       <footer className="py-8 text-center">
         <p className="text-sm text-gray-400">
-          © 2024 Side-Sync Inc. All rights reserved.
+          © 2026 Side-Sync Platform. All rights reserved.
         </p>
       </footer>
     </div>

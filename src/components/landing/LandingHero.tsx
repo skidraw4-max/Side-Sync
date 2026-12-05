@@ -25,9 +25,9 @@ export default function LandingHero() {
           함께 현실로.
         </h1>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 md:text-lg">
-          혼자서는 시작하기 어려웠던 프로젝트,
+          본업을 유지하면서 사이드 프로젝트를 수주하고,
           <br className="hidden sm:block" />
-          SideSync에서 함께할 사람을 만나고 실제 결과물로 만들어 보세요.
+          SideSync에서 함께할 사람을 만나 실제 결과물로 만들어 보세요.
         </p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
           <Link

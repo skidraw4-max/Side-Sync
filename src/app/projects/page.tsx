@@ -9,9 +9,9 @@ import CreateProjectFloatingButton from "@/components/CreateProjectFloatingButto
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
-  title: "내 공고·근무",
+  title: "내 프로젝트",
   description:
-    "내가 올린 시프트 공고와 참여 중인 근무를 확인하고, 새 공고를 올리거나 지원 현황을 관리하세요.",
+    "내가 올린 사이드 프로젝트 모집과 참여 중인 프로젝트를 확인하고, 새 프로젝트를 등록하거나 지원 현황을 관리하세요.",
   robots: { index: false, follow: true },
 };
 
@@ -42,7 +42,7 @@ export default async function ProjectsPage() {
               홈
             </Link>
             <span className="mx-2">›</span>
-            <span className="text-gray-900">내 공고·근무</span>
+            <span className="text-gray-900">내 프로젝트</span>
           </nav>
         </div>
         <div className="mt-24">

@@ -30,22 +30,22 @@ export default function DashboardPage() {
       <Header />
       <main className="page-content-scale px-6 py-12 md:px-12 lg:px-24">
         <div className="mx-auto max-w-4xl">
-          <h1 className="text-2xl font-bold text-gray-900">내 근무</h1>
+          <h1 className="text-2xl font-bold text-gray-900">내 프로젝트</h1>
           <p className="mt-2 text-gray-500">
-            지원·확정·완료된 시프트와 내가 올린 공고를 한곳에서 확인하세요.
+            지원·참여·완료한 사이드 프로젝트와 내가 올린 모집을 한곳에서 확인하세요.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="/explore"
               className="rounded-lg bg-[#2563EB] px-6 py-3 font-medium text-white transition-colors hover:bg-[#1d4ed8]"
             >
-              일자리 찾기
+              프로젝트 탐색
             </Link>
             <Link
               href="/projects/create"
               className="rounded-lg border-2 border-[#2563EB] bg-white px-6 py-3 font-medium text-[#2563EB] transition-colors hover:bg-[#2563EB]/5"
             >
-              공고 올리기
+              프로젝트 등록
             </Link>
             <Link
               href="/dashboard/applicants"
@@ -57,7 +57,7 @@ export default function DashboardPage() {
               href="/projects"
               className="rounded-lg border border-gray-200 bg-white px-6 py-3 font-medium text-gray-700 transition-colors hover:bg-gray-50"
             >
-              내 공고·근무
+              내 프로젝트 목록
             </Link>
           </div>
         </div>

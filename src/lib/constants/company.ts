@@ -29,7 +29,7 @@ export const COMPANY = {
   businessInfoUrl: `https://www.ftc.go.kr.kr/bizCommPop.do?wrkr_no=${BUSINESS_REGISTRATION_DIGITS}`,
   /** 푸터·About 한 줄 소개 */
   tagline:
-    "Side-Sync는 아일 스튜디오(Aisle Studio)가 운영하는 단기 일자리·시프트·공수 관리 플랫폼입니다.",
+    "Side-Sync는 아일 스튜디오(Aisle Studio)가 운영하는 사이드 프로젝트 수주·팀 빌딩·협업 플랫폼입니다.",
   /** About 운영사 소개 본문 */
   operatorIntro:
     "아일 스튜디오(Aisle Studio)는 AI·웹 서비스를 기획·개발하는 1인 스튜디오입니다. Side-Sync와 AIsle Hub 등 서비스를 같은 운영 주체가 제공합니다.",

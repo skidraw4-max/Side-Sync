@@ -15,9 +15,9 @@ export default function ProjectList({ userId }: ProjectListProps) {
   return (
     <section className="px-6 md:px-12 lg:px-24">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900">내 공고·근무</h1>
+        <h1 className="text-2xl font-bold text-gray-900">내 프로젝트</h1>
         <p className="mt-1 text-sm text-gray-500">
-          내가 올린 시프트 공고와 참여 중인 근무 목록입니다.
+          내가 올린 모집과 참여 중인 사이드 프로젝트 목록입니다.
         </p>
       </div>
 
@@ -32,7 +32,7 @@ export default function ProjectList({ userId }: ProjectListProps) {
       {isError && (
         <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center">
           <p className="text-red-700">
-            공고·근무 목록을 불러올 수 없습니다.{" "}
+            프로젝트 목록을 불러올 수 없습니다.{" "}
             {error instanceof Error ? error.message : "알 수 없는 오류가 발생했습니다."}
           </p>
           <p className="mt-2 text-sm text-gray-600">
@@ -69,11 +69,11 @@ export default function ProjectList({ userId }: ProjectListProps) {
               <line x1="9" y1="14" x2="15" y2="14" />
             </svg>
           }
-          title="등록·참여 중인 시프트가 없습니다"
-          description="새 공고를 올리거나 일자리 찾기에서 시프트에 지원해 보세요."
+          title="등록·참여 중인 프로젝트가 없습니다"
+          description="새 프로젝트를 등록하거나 탐색에서 관심 프로젝트에 지원해 보세요."
           actions={[
-            { label: "일자리 찾기", href: "/explore", primary: true },
-            { label: "공고 올리기", href: "/projects/create", primary: false },
+            { label: "프로젝트 탐색", href: "/explore", primary: true },
+            { label: "프로젝트 등록", href: "/projects/create", primary: false },
           ]}
         />
       )}

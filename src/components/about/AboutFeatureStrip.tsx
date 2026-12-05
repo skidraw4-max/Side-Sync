@@ -1,20 +1,20 @@
-import { Bot, Shield, Users } from "lucide-react";
+import { FolderKanban, Shield, Users } from "lucide-react";
 
 const items = [
   {
-    icon: Users,
-    title: "EXPERT MATCHING",
-    body: "프로필·스택·매너 온도를 반영해 나와 맞는 팀과 포지션을 빠르게 찾습니다.",
+    icon: FolderKanban,
+    title: "PROJECT DISCOVERY",
+    body: "모집 중인 사이드 프로젝트를 탐색하고, 역할·스택에 맞는 공고를 비교해 지원합니다.",
   },
   {
-    icon: Bot,
-    title: "AI GUIDANCE",
-    body: "추천과 인사이트로 다음 협업과 성장 포인트를 데이터 기반으로 제안합니다.",
+    icon: Users,
+    title: "TEAM BUILDING",
+    body: "프로젝트 수행에 필요한 역할을 모집하고, 지원·수락으로 팀을 구성합니다.",
   },
   {
     icon: Shield,
     title: "SECURE WORKSPACE",
-    body: "전용 워크스페이스에서 칸반·채팅·공지를 한곳에 모아 안전하게 실행합니다.",
+    body: "전용 워크스페이스에서 칸반·공지·채팅으로 협업을 이어 갑니다.",
   },
 ] as const;
 

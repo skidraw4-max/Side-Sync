@@ -11,11 +11,11 @@ import AboutOperator from "@/components/about/AboutOperator";
 export const metadata: Metadata = {
   title: "소개",
   description:
-    "Side-Sync는 아일 스튜디오(Aisle Studio)가 운영하는 단기 일자리·시프트·공수 관리 플랫폼입니다. 서비스와 운영사 정보를 안내합니다.",
+    "Side-Sync는 아일 스튜디오(Aisle Studio)가 운영하는 사이드 프로젝트 수주·팀 빌딩·협업 플랫폼입니다. 서비스와 운영사 정보를 안내합니다.",
   openGraph: {
     title: "소개 | Side-Sync",
     description:
-      "아일 스튜디오가 운영하는 Side-Sync. 단기 일자리·공수 관리와 운영사(사업자) 정보를 확인하세요.",
+      "본업을 유지하면서 사이드 프로젝트를 찾고, 함께할 사람을 연결하는 Side-Sync와 운영사 정보를 확인하세요.",
     url: "https://sidesync.io/about",
     siteName: "Side-Sync",
     locale: "ko_KR",
