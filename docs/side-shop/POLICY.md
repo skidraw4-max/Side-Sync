@@ -30,8 +30,8 @@
 
 ## 권한
 - 고객: 본인 `shop_applications`만 CRUD(draft/submitted 범위)
-- 운영: `app_metadata.role = side_shop_admin` (또는 별도 운영 테이블) — 승인·반려
-- 생성 사이트 공개 조회: `published`만 anon 가능
+- 운영: `app_metadata.role = side_shop_admin` 또는 허용 이메일 — 승인·반려·게시 (`/shop/admin`)
+- 생성 사이트: `published`는 anon 공개, `preview`는 소유자·운영·`preview_token`
 
 ## 수정 정책 (초안)
 - 게시 전 미리보기 수정: 보완 요청으로 재접수

@@ -29,6 +29,9 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
             <Link href="/shop/apply" className="font-semibold text-[#356AE6] hover:text-[#2B5AD4]">
               제작 신청
             </Link>
+            <Link href="/shop/admin" className="text-slate-500 hover:text-slate-300">
+              운영
+            </Link>
             <Link
               href="https://sidesync.io"
               className="text-slate-400 hover:text-[#F3F5F8]"
