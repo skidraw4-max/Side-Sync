@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isSideShopAdmin } from "@/lib/side-shop/admin";
+import { SIDE_SYNC_ORIGIN } from "@/lib/side-shop/constants";
 import { ShopAdminPanel } from "@/components/shop/ShopAdminPanel";
 
 export const metadata: Metadata = {
@@ -18,7 +19,8 @@ export default async function ShopAdminPage() {
   } = await supabase.auth.getUser();
 
   if (!user) {
-    redirect("/login?redirectTo=/shop/admin");
+    // shop 서브도메인에서도 메인 로그인으로 (세션·/login 라우트)
+    redirect(`${SIDE_SYNC_ORIGIN}/login?redirectTo=${encodeURIComponent("/shop/admin")}`);
   }
 
   if (!isSideShopAdmin(user)) {

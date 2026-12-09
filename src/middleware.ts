@@ -2,12 +2,30 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/types/database";
 import { getPublicSiteOriginFromRequest } from "@/lib/public-site-url";
-import { isShopHost, SIDE_SHOP_BASE_PATH } from "@/lib/side-shop/constants";
+import {
+  isShopHost,
+  SIDE_SHOP_BASE_PATH,
+  SIDE_SYNC_ORIGIN,
+} from "@/lib/side-shop/constants";
 
 const AUTH_ROUTES = ["/login", "/signup", "/forgot-password"];
 const PROTECTED_ROUTES = ["/onboarding", "/projects", "/workspace", "/profile", "/notifications"];
 const PROJECTS_PATH = "/projects";
 const ONBOARDING_PATH = "/onboarding";
+
+/** shop 호스트 → 메인 오리진으로 리다이렉트 (로그인·OAuth) */
+function shouldRedirectShopHostToMain(pathname: string): boolean {
+  return isAuthRoute(pathname) || pathname.startsWith("/auth/");
+}
+
+/** /api 등은 rewrite하지 않고 동일 배포에서 처리 */
+function shouldSkipShopRewrite(pathname: string): boolean {
+  return (
+    shouldRedirectShopHostToMain(pathname) ||
+    pathname.startsWith("/api/") ||
+    pathname.startsWith("/_next/")
+  );
+}
 
 /** shop.sidesync.io → /shop/* rewrite (메인 앱과 동일 배포) */
 function shopRewritePath(request: NextRequest): string | null {
@@ -15,6 +33,8 @@ function shopRewritePath(request: NextRequest): string | null {
   if (!isShopHost(hostname)) return null;
 
   const pathname = request.nextUrl.pathname;
+  if (shouldSkipShopRewrite(pathname)) return null;
+
   if (pathname === SIDE_SHOP_BASE_PATH || pathname.startsWith(`${SIDE_SHOP_BASE_PATH}/`)) {
     return pathname;
   }
@@ -48,6 +68,15 @@ function isShopAppPath(pathname: string): boolean {
 }
 
 export async function middleware(request: NextRequest) {
+  const hostname = request.headers.get("host") ?? "";
+  const pathnameEarly = request.nextUrl.pathname;
+
+  // shop 서브도메인 로그인·OAuth → 메인 오리진 ( /shop/login 404 방지 )
+  if (isShopHost(hostname) && shouldRedirectShopHostToMain(pathnameEarly)) {
+    const target = new URL(pathnameEarly + request.nextUrl.search, SIDE_SYNC_ORIGIN);
+    return NextResponse.redirect(target);
+  }
+
   const rewrittenShopPath = shopRewritePath(request);
   const isShopRequest = rewrittenShopPath !== null;
   const effectivePath = rewrittenShopPath ?? request.nextUrl.pathname;

@@ -2,6 +2,8 @@
 
 export const SIDE_SHOP_DOMAIN = "shop.sidesync.io";
 export const SIDE_SHOP_ORIGIN = `https://${SIDE_SHOP_DOMAIN}`;
+/** 메인 앱(로그인·세션) 오리진 — shop 서브도메인과 쿠키 공유 전제 */
+export const SIDE_SYNC_ORIGIN = "https://sidesync.io";
 /** 메인 앱 내 path (서브도메인 rewrite 대상) */
 export const SIDE_SHOP_BASE_PATH = "/shop";
 

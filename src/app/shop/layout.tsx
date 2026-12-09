@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SIDE_SHOP_ORIGIN } from "@/lib/side-shop/constants";
+import { SIDE_SHOP_ORIGIN, SIDE_SYNC_ORIGIN } from "@/lib/side-shop/constants";
 
 export const metadata: Metadata = {
   title: {
@@ -29,7 +29,10 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
             <Link href="/shop/apply" className="font-semibold text-[#356AE6] hover:text-[#2B5AD4]">
               제작 신청
             </Link>
-            <Link href="/shop/admin" className="text-slate-500 hover:text-slate-300">
+            <Link
+              href={`${SIDE_SYNC_ORIGIN}/shop/admin`}
+              className="text-slate-500 hover:text-slate-300"
+            >
               운영
             </Link>
             <Link
