@@ -21,6 +21,8 @@ export interface ShopSiteContent {
   primary_color: string;
   tone: string | null;
   highlights: string[];
+  logo_url: string | null;
+  hero_image_urls: string[];
   cafe24_store_url: string | null;
   cta_shop_url: string | null;
   cta_inquiry: string | null;
@@ -44,6 +46,8 @@ export function buildSiteContent(app: ShopApplicationRow): ShopSiteContent {
     primary_color: (app.primary_color ?? "#356AE6").trim() || "#356AE6",
     tone: app.tone,
     highlights: asStringArray(app.highlights),
+    logo_url: app.logo_path,
+    hero_image_urls: asStringArray(app.hero_image_paths),
     cafe24_store_url: app.cafe24_store_url,
     cta_shop_url: app.cta_shop_url ?? app.cafe24_store_url,
     cta_inquiry: app.cta_inquiry,

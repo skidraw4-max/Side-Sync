@@ -11,7 +11,6 @@
 - 미리보기: `/shop/s/[slug]?token=…` (소유자·운영자·토큰)
 - 게시 후: `/shop/s/[slug]` 공개 (`status=published`)
 
-## 아직 안 함
-- 로고·히어로 업로드
-- 카페24 Theme/페이지 API 연동
-- 신청자 마이페이지(`/shop/my`)
+## 이후
+- 신청자 마이페이지·업로드·Cafe24 OAuth → `STAGE-5-6.md`
+- Cafe24 테마/페이지 배포 API는 별도

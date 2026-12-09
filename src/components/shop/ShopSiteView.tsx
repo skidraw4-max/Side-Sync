@@ -33,6 +33,16 @@ export function ShopSiteView({ content, status }: ShopSiteViewProps) {
         }
       >
         <div className={`mx-auto max-w-[960px] ${isB2b ? "text-left" : "text-center"}`}>
+          {content.logo_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={content.logo_url}
+              alt=""
+              className={`mb-4 h-14 w-14 rounded-xl border border-[#2E425C] bg-[#1A2B42] object-contain ${
+                isB2b ? "" : "mx-auto"
+              }`}
+            />
+          ) : null}
           <p
             className="text-xs font-bold tracking-[0.14em] uppercase"
             style={{ color: accent }}
@@ -46,6 +56,17 @@ export function ShopSiteView({ content, status }: ShopSiteViewProps) {
           >
             {content.brand_name}
           </h1>
+          {content.hero_image_urls?.[0] ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={content.hero_image_urls[0]}
+              alt=""
+              className={`mt-6 w-full max-w-3xl rounded-xl border border-[#2E425C] object-cover ${
+                isB2b ? "" : "mx-auto"
+              }`}
+              style={{ maxHeight: 320 }}
+            />
+          ) : null}
           {content.tagline ? (
             <p
               className={`mt-3 max-w-2xl text-base leading-relaxed text-slate-300 ${

@@ -1,10 +1,15 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { SIDE_SHOP_TEMPLATES } from "@/lib/side-shop/constants";
+import {
+  isAllowedShopImage,
+  SHOP_ASSET_ACCEPT,
+  SHOP_ASSETS_BUCKET,
+} from "@/lib/side-shop/storage";
 
 interface ShopApplyFormState {
   cafe24_store_url: string;
@@ -50,6 +55,8 @@ const INITIAL: ShopApplyFormState = {
   cta_inquiry: "",
 };
 
+const EDITABLE_STATUSES = new Set(["draft", "needs_revision", "submitted"]);
+
 function fieldClassName(): string {
   return "mt-1.5 w-full rounded-xl border border-[#2E425C] bg-[#0F1A2A] px-3 py-2.5 text-sm text-[#F3F5F8] placeholder:text-slate-500 focus:border-[#356AE6] focus:outline-none focus:ring-1 focus:ring-[#356AE6]";
 }
@@ -58,11 +65,20 @@ function labelClassName(): string {
   return "block text-xs font-semibold text-slate-300";
 }
 
-/** Side Shop 제작 신청 폼 — 로그인 사용자만 접수 */
-export function ShopApplyForm() {
+interface ShopApplyFormProps {
+  editId?: string | null;
+}
+
+/** Side Shop 제작 신청 폼 — 로고·히어로 업로드 + 수정 재접수 */
+export function ShopApplyForm({ editId = null }: ShopApplyFormProps) {
   const router = useRouter();
   const [form, setForm] = useState<ShopApplyFormState>(INITIAL);
+  const [logoFile, setLogoFile] = useState<File | null>(null);
+  const [heroFiles, setHeroFiles] = useState<File[]>([]);
+  const [existingLogo, setExistingLogo] = useState<string | null>(null);
+  const [existingHeroes, setExistingHeroes] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
+  const [loadingEdit, setLoadingEdit] = useState(Boolean(editId));
   const [error, setError] = useState<string | null>(null);
   const [doneId, setDoneId] = useState<string | null>(null);
 
@@ -72,6 +88,126 @@ export function ShopApplyForm() {
       setForm((prev) => ({ ...prev, [key]: value }));
       setError(null);
     };
+
+  useEffect(() => {
+    if (!editId) return;
+
+    async function loadEdit() {
+      setLoadingEdit(true);
+      setError(null);
+      try {
+        const supabase = createClient();
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (!user) {
+          router.push(`/login?redirectTo=${encodeURIComponent(`/shop/apply?edit=${editId}`)}`);
+          return;
+        }
+
+        const { data, error: loadError } = await (supabase as any)
+          .from("shop_applications")
+          .select("*")
+          .eq("id", editId)
+          .eq("user_id", user.id)
+          .maybeSingle();
+
+        if (loadError || !data) {
+          setError("수정할 신청을 찾을 수 없습니다.");
+          setLoadingEdit(false);
+          return;
+        }
+        if (!EDITABLE_STATUSES.has(String(data.status))) {
+          setError("현재 상태에서는 수정할 수 없습니다. 내 신청에서 확인해 주세요.");
+          setLoadingEdit(false);
+          return;
+        }
+
+        const highlights = Array.isArray(data.highlights)
+          ? (data.highlights as string[]).join("\n")
+          : "";
+
+        setForm({
+          cafe24_store_url: data.cafe24_store_url ?? "",
+          business_name: data.business_name ?? "",
+          ceo_name: data.ceo_name ?? "",
+          business_registration_number: data.business_registration_number ?? "",
+          mail_order_number: data.mail_order_number ?? "",
+          business_address: data.business_address ?? "",
+          contact_phone: data.contact_phone ?? "",
+          contact_email: data.contact_email ?? "",
+          contact_channel: data.contact_channel ?? "",
+          industry: data.industry ?? "",
+          brand_name: data.brand_name ?? "",
+          tagline: data.tagline ?? "",
+          about_body: data.about_body ?? "",
+          primary_color: data.primary_color ?? "#356AE6",
+          tone: data.tone ?? "minimal",
+          template_id: data.template_id ?? SIDE_SHOP_TEMPLATES[0]?.id ?? "minimal-store",
+          highlights,
+          cta_shop_url: data.cta_shop_url ?? "",
+          cta_inquiry: data.cta_inquiry ?? "",
+        });
+        setExistingLogo(data.logo_path ?? null);
+        setExistingHeroes(
+          Array.isArray(data.hero_image_paths) ? (data.hero_image_paths as string[]) : []
+        );
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "불러오기 실패");
+      } finally {
+        setLoadingEdit(false);
+      }
+    }
+
+    void loadEdit();
+  }, [editId, router]);
+
+  async function uploadAssets(userId: string): Promise<{
+    logo_path: string | null;
+    hero_image_paths: string[];
+  }> {
+    const supabase = createClient();
+    let logo_path = existingLogo;
+    let hero_image_paths = [...existingHeroes];
+
+    if (logoFile || heroFiles.length > 0) {
+      await fetch("/api/storage/ensure-shop-bucket", { method: "POST" });
+    }
+
+    if (logoFile) {
+      if (!isAllowedShopImage(logoFile)) {
+        throw new Error("로고는 5MB 이하 PNG/JPEG/WebP/SVG만 가능합니다.");
+      }
+      const ext = logoFile.name.split(".").pop() || "png";
+      const path = `${userId}/logo-${Date.now()}.${ext}`;
+      const { error: upErr } = await supabase.storage
+        .from(SHOP_ASSETS_BUCKET)
+        .upload(path, logoFile, { upsert: true });
+      if (upErr) throw new Error(upErr.message || "로고 업로드 실패");
+      const { data } = supabase.storage.from(SHOP_ASSETS_BUCKET).getPublicUrl(path);
+      logo_path = data.publicUrl;
+    }
+
+    if (heroFiles.length > 0) {
+      const uploaded: string[] = [];
+      for (const [i, file] of heroFiles.slice(0, 3).entries()) {
+        if (!isAllowedShopImage(file)) {
+          throw new Error("히어로 이미지는 5MB 이하 PNG/JPEG/WebP/SVG만 가능합니다.");
+        }
+        const ext = file.name.split(".").pop() || "jpg";
+        const path = `${userId}/hero-${Date.now()}-${i}.${ext}`;
+        const { error: upErr } = await supabase.storage
+          .from(SHOP_ASSETS_BUCKET)
+          .upload(path, file, { upsert: true });
+        if (upErr) throw new Error(upErr.message || "히어로 업로드 실패");
+        const { data } = supabase.storage.from(SHOP_ASSETS_BUCKET).getPublicUrl(path);
+        uploaded.push(data.publicUrl);
+      }
+      hero_image_paths = uploaded;
+    }
+
+    return { logo_path, hero_image_paths };
+  }
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -86,7 +222,9 @@ export function ShopApplyForm() {
       } = await supabase.auth.getUser();
 
       if (userError || !user) {
-        const redirect = encodeURIComponent("/shop/apply");
+        const redirect = encodeURIComponent(
+          editId ? `/shop/apply?edit=${editId}` : "/shop/apply"
+        );
         router.push(`/login?redirectTo=${redirect}`);
         return;
       }
@@ -96,9 +234,9 @@ export function ShopApplyForm() {
         .map((line) => line.trim())
         .filter(Boolean);
 
+      const assets = await uploadAssets(user.id);
       const now = new Date().toISOString();
-      const payload = {
-        user_id: user.id,
+      const fields = {
         status: "submitted",
         template_id: form.template_id,
         cafe24_store_url: form.cafe24_store_url.trim(),
@@ -116,26 +254,43 @@ export function ShopApplyForm() {
         about_body: form.about_body.trim(),
         primary_color: form.primary_color.trim() || null,
         tone: form.tone || null,
+        logo_path: assets.logo_path,
+        hero_image_paths: assets.hero_image_paths,
         highlights,
         cta_shop_url: form.cta_shop_url.trim() || form.cafe24_store_url.trim() || null,
         cta_inquiry: form.cta_inquiry.trim() || null,
         submitted_at: now,
         updated_at: now,
+        revision_note: null,
       };
 
-      // Database 타입에 Relationships가 없는 기존 테이블과 혼재 → insert 추론 never 회피
-      const { data, error: insertError } = await (supabase as any)
-        .from("shop_applications")
-        .insert(payload)
-        .select("id")
-        .single();
+      if (editId) {
+        const { data, error: updateError } = await (supabase as any)
+          .from("shop_applications")
+          .update(fields)
+          .eq("id", editId)
+          .eq("user_id", user.id)
+          .select("id")
+          .single();
 
-      if (insertError) {
-        setError(insertError.message || "신청 저장에 실패했습니다.");
-        return;
+        if (updateError) {
+          setError(updateError.message || "수정 저장에 실패했습니다.");
+          return;
+        }
+        setDoneId(String(data.id));
+      } else {
+        const { data, error: insertError } = await (supabase as any)
+          .from("shop_applications")
+          .insert({ ...fields, user_id: user.id })
+          .select("id")
+          .single();
+
+        if (insertError) {
+          setError(insertError.message || "신청 저장에 실패했습니다.");
+          return;
+        }
+        setDoneId(String(data.id));
       }
-
-      setDoneId(String(data.id));
     } catch (err) {
       setError(err instanceof Error ? err.message : "신청 중 오류가 발생했습니다.");
     } finally {
@@ -143,32 +298,34 @@ export function ShopApplyForm() {
     }
   }
 
+  if (loadingEdit) {
+    return <p className="text-sm text-slate-400">신청 불러오는 중…</p>;
+  }
+
   if (doneId) {
     return (
       <div className="rounded-xl border border-[#2E425C] bg-[#1A2B42] p-6 text-center">
         <p className="text-xs font-bold tracking-wide text-[#16A085]">SUBMITTED</p>
-        <h2 className="mt-2 text-lg font-bold text-[#F3F5F8]">신청이 접수되었습니다</h2>
+        <h2 className="mt-2 text-lg font-bold text-[#F3F5F8]">
+          {editId ? "재접수되었습니다" : "신청이 접수되었습니다"}
+        </h2>
         <p className="mt-2 text-sm text-slate-400">
           운영 검토 후 안내드립니다. 접수 번호:{" "}
           <span className="font-mono text-xs text-slate-300">{doneId.slice(0, 8)}</span>
         </p>
         <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
           <Link
+            href="/shop/my"
+            className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[#356AE6] px-5 text-sm font-semibold text-white hover:bg-[#2B5AD4]"
+          >
+            내 신청 보기
+          </Link>
+          <Link
             href="/shop"
             className="inline-flex min-h-10 items-center justify-center rounded-xl border border-[#2E425C] bg-[#0F1A2A] px-5 text-sm font-semibold text-[#F3F5F8] hover:bg-[#223550]"
           >
             Side Shop 홈
           </Link>
-          <button
-            type="button"
-            onClick={() => {
-              setDoneId(null);
-              setForm(INITIAL);
-            }}
-            className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[#356AE6] px-5 text-sm font-semibold text-white hover:bg-[#2B5AD4]"
-          >
-            추가 신청
-          </button>
         </div>
       </div>
     );
@@ -176,6 +333,12 @@ export function ShopApplyForm() {
 
   return (
     <form onSubmit={onSubmit} className="space-y-6">
+      {editId ? (
+        <p className="rounded-xl border border-[#356AE6]/30 bg-[#356AE6]/10 px-4 py-3 text-xs text-[#B8D0FF]">
+          기존 신청을 수정·재접수합니다.
+        </p>
+      ) : null}
+
       <section className="rounded-xl border border-[#2E425C] bg-[#1A2B42] p-5">
         <h2 className="text-sm font-bold text-[#F3F5F8]">카페24 · 사업자</h2>
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -412,6 +575,59 @@ export function ShopApplyForm() {
       </section>
 
       <section className="rounded-xl border border-[#2E425C] bg-[#1A2B42] p-5">
+        <h2 className="text-sm font-bold text-[#F3F5F8]">로고 · 히어로</h2>
+        <p className="mt-1 text-xs text-slate-500">PNG/JPEG/WebP/SVG · 파일당 최대 5MB</p>
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label className={labelClassName()} htmlFor="logo">
+              로고
+            </label>
+            <input
+              id="logo"
+              type="file"
+              accept={SHOP_ASSET_ACCEPT}
+              onChange={(e) => setLogoFile(e.target.files?.[0] ?? null)}
+              className="mt-1.5 block w-full text-sm text-slate-400 file:mr-3 file:rounded-xl file:border-0 file:bg-[#356AE6] file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white"
+            />
+            {existingLogo && !logoFile ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={existingLogo}
+                alt=""
+                className="mt-2 h-14 w-14 rounded-xl border border-[#2E425C] object-cover"
+              />
+            ) : null}
+          </div>
+          <div>
+            <label className={labelClassName()} htmlFor="heroes">
+              히어로 이미지 (최대 3장)
+            </label>
+            <input
+              id="heroes"
+              type="file"
+              accept={SHOP_ASSET_ACCEPT}
+              multiple
+              onChange={(e) => setHeroFiles(Array.from(e.target.files ?? []).slice(0, 3))}
+              className="mt-1.5 block w-full text-sm text-slate-400 file:mr-3 file:rounded-xl file:border-0 file:bg-[#356AE6] file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white"
+            />
+            {existingHeroes.length > 0 && heroFiles.length === 0 ? (
+              <div className="mt-2 flex gap-2">
+                {existingHeroes.map((url) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={url}
+                    src={url}
+                    alt=""
+                    className="h-14 w-20 rounded-xl border border-[#2E425C] object-cover"
+                  />
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </section>
+
+      <section className="rounded-xl border border-[#2E425C] bg-[#1A2B42] p-5">
         <h2 className="text-sm font-bold text-[#F3F5F8]">템플릿 *</h2>
         <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {SIDE_SHOP_TEMPLATES.map((t) => {
@@ -446,23 +662,22 @@ export function ShopApplyForm() {
       ) : null}
 
       <p className="text-xs text-slate-500">
-        로그인한 계정으로 접수됩니다. 미로그인 시 로그인 화면으로 이동합니다. 로고·이미지
-        업로드는 다음 단계에서 연결합니다.
+        로그인한 계정으로 접수됩니다. 미로그인 시 로그인 화면으로 이동합니다.
       </p>
 
       <div className="flex flex-col gap-2.5 sm:flex-row">
         <Link
-          href="/shop/cafe24"
+          href="/shop/my"
           className="inline-flex min-h-10 items-center justify-center rounded-xl border border-[#2E425C] bg-[#1A2B42] px-5 text-sm font-semibold text-[#F3F5F8] hover:bg-[#223550]"
         >
-          ← 카페24 가이드
+          내 신청
         </Link>
         <button
           type="submit"
           disabled={submitting}
           className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[#356AE6] px-5 text-sm font-semibold text-white hover:bg-[#2B5AD4] disabled:opacity-60"
         >
-          {submitting ? "접수 중…" : "제작 신청 접수"}
+          {submitting ? "접수 중…" : editId ? "수정·재접수" : "제작 신청 접수"}
         </button>
       </div>
     </form>
