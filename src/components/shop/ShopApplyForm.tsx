@@ -13,6 +13,8 @@ import {
 
 interface ShopApplyFormState {
   cafe24_store_url: string;
+  cafe24_design_login_id: string;
+  cafe24_design_login_password: string;
   business_name: string;
   ceo_name: string;
   business_registration_number: string;
@@ -35,6 +37,8 @@ interface ShopApplyFormState {
 
 const INITIAL: ShopApplyFormState = {
   cafe24_store_url: "",
+  cafe24_design_login_id: "",
+  cafe24_design_login_password: "",
   business_name: "",
   ceo_name: "",
   business_registration_number: "",
@@ -129,6 +133,8 @@ export function ShopApplyForm({ editId = null }: ShopApplyFormProps) {
 
         setForm({
           cafe24_store_url: data.cafe24_store_url ?? "",
+          cafe24_design_login_id: data.cafe24_design_login_id ?? "",
+          cafe24_design_login_password: "",
           business_name: data.business_name ?? "",
           ceo_name: data.ceo_name ?? "",
           business_registration_number: data.business_registration_number ?? "",
@@ -235,62 +241,42 @@ export function ShopApplyForm({ editId = null }: ShopApplyFormProps) {
         .filter(Boolean);
 
       const assets = await uploadAssets(user.id);
-      const now = new Date().toISOString();
-      const fields = {
-        status: "submitted",
-        template_id: form.template_id,
-        cafe24_store_url: form.cafe24_store_url.trim(),
-        business_name: form.business_name.trim(),
-        ceo_name: form.ceo_name.trim(),
-        business_registration_number: form.business_registration_number.trim(),
-        mail_order_number: form.mail_order_number.trim() || null,
-        business_address: form.business_address.trim(),
-        contact_phone: form.contact_phone.trim(),
-        contact_email: form.contact_email.trim(),
-        contact_channel: form.contact_channel.trim() || null,
-        industry: form.industry.trim() || null,
-        brand_name: form.brand_name.trim(),
-        tagline: form.tagline.trim(),
-        about_body: form.about_body.trim(),
-        primary_color: form.primary_color.trim() || null,
-        tone: form.tone || null,
-        logo_path: assets.logo_path,
-        hero_image_paths: assets.hero_image_paths,
-        highlights,
-        cta_shop_url: form.cta_shop_url.trim() || form.cafe24_store_url.trim() || null,
-        cta_inquiry: form.cta_inquiry.trim() || null,
-        submitted_at: now,
-        updated_at: now,
-        revision_note: null,
-      };
-
-      if (editId) {
-        const { data, error: updateError } = await (supabase as any)
-          .from("shop_applications")
-          .update(fields)
-          .eq("id", editId)
-          .eq("user_id", user.id)
-          .select("id")
-          .single();
-
-        if (updateError) {
-          setError(updateError.message || "수정 저장에 실패했습니다.");
-          return;
-        }
-        setDoneId(String(data.id));
-      } else {
-        const { data, error: insertError } = await (supabase as any)
-          .from("shop_applications")
-          .insert({ ...fields, user_id: user.id })
-          .select("id")
-          .single();
-
-        if (insertError) {
-          setError(insertError.message || "신청 저장에 실패했습니다.");
-          return;
-        }
-        setDoneId(String(data.id));
+      const res = await fetch("/api/shop/my/applications/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: editId || undefined,
+          template_id: form.template_id,
+          cafe24_store_url: form.cafe24_store_url.trim(),
+          cafe24_design_login_id: form.cafe24_design_login_id.trim(),
+          cafe24_design_login_password: form.cafe24_design_login_password,
+          business_name: form.business_name.trim(),
+          ceo_name: form.ceo_name.trim(),
+          business_registration_number: form.business_registration_number.trim(),
+          mail_order_number: form.mail_order_number.trim() || null,
+          business_address: form.business_address.trim(),
+          contact_phone: form.contact_phone.trim(),
+          contact_email: form.contact_email.trim(),
+          contact_channel: form.contact_channel.trim() || null,
+          industry: form.industry.trim() || null,
+          brand_name: form.brand_name.trim(),
+          tagline: form.tagline.trim(),
+          about_body: form.about_body.trim(),
+          primary_color: form.primary_color.trim() || null,
+          tone: form.tone || null,
+          logo_path: assets.logo_path,
+          hero_image_paths: assets.hero_image_paths,
+          highlights,
+          cta_shop_url: form.cta_shop_url.trim() || form.cafe24_store_url.trim() || null,
+          cta_inquiry: form.cta_inquiry.trim() || null,
+        }),
+      });
+      const payload = await res.json();
+      if (!res.ok) {
+        setError(payload?.error || "신청 저장에 실패했습니다.");
+        return;
       }
+      setDoneId(String(payload.data.id));
     } catch (err) {
       setError(err instanceof Error ? err.message : "신청 중 오류가 발생했습니다.");
     } finally {
@@ -355,6 +341,44 @@ export function ShopApplyForm({ editId = null }: ShopApplyFormProps) {
               onChange={(e) => set("cafe24_store_url")(e.target.value)}
               className={fieldClassName()}
             />
+          </div>
+          <div className="sm:col-span-2 rounded-xl border border-[#356AE6]/25 bg-[#356AE6]/10 p-4">
+            <p className="text-xs font-bold text-[#B8D0FF]">Cafe24 디자인 편집 계정 *</p>
+            <p className="mt-1 text-xs leading-relaxed text-slate-400">
+              운영팀이 카페24 관리자에서 디자인을 직접 수정할 수 있도록,{" "}
+              <strong className="font-semibold text-slate-300">디자인 편집 권한이 있는</strong>{" "}
+              계정을 만들어 ID·비밀번호를 전달해 주세요. (대표 계정 공유보다 전용 운영자 계정
+              권장)
+            </p>
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label className={labelClassName()} htmlFor="cafe24_design_login_id">
+                  디자인 계정 ID *
+                </label>
+                <input
+                  id="cafe24_design_login_id"
+                  required
+                  autoComplete="off"
+                  value={form.cafe24_design_login_id}
+                  onChange={(e) => set("cafe24_design_login_id")(e.target.value)}
+                  className={fieldClassName()}
+                />
+              </div>
+              <div>
+                <label className={labelClassName()} htmlFor="cafe24_design_login_password">
+                  디자인 계정 비밀번호 {editId ? "(변경 시에만 입력)" : "*"}
+                </label>
+                <input
+                  id="cafe24_design_login_password"
+                  required={!editId}
+                  type="password"
+                  autoComplete="new-password"
+                  value={form.cafe24_design_login_password}
+                  onChange={(e) => set("cafe24_design_login_password")(e.target.value)}
+                  className={fieldClassName()}
+                />
+              </div>
+            </div>
           </div>
           <div>
             <label className={labelClassName()} htmlFor="business_name">

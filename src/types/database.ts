@@ -589,6 +589,8 @@ export interface Database {
           status: string;
           template_id: string | null;
           cafe24_store_url: string | null;
+          cafe24_design_login_id: string | null;
+          cafe24_design_login_password: string | null;
           business_name: string | null;
           ceo_name: string | null;
           business_registration_number: string | null;
@@ -628,6 +630,8 @@ export interface Database {
           status?: string;
           template_id?: string | null;
           cafe24_store_url?: string | null;
+          cafe24_design_login_id?: string | null;
+          cafe24_design_login_password?: string | null;
           business_name?: string | null;
           ceo_name?: string | null;
           business_registration_number?: string | null;
@@ -665,6 +669,8 @@ export interface Database {
           status?: string;
           template_id?: string | null;
           cafe24_store_url?: string | null;
+          cafe24_design_login_id?: string | null;
+          cafe24_design_login_password?: string | null;
           business_name?: string | null;
           ceo_name?: string | null;
           business_registration_number?: string | null;

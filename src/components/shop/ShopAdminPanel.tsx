@@ -14,6 +14,8 @@ interface ApplicationListItem {
   status: string;
   template_id: string | null;
   cafe24_store_url: string | null;
+  cafe24_design_login_id: string | null;
+  cafe24_design_login_password: string | null;
   business_name: string | null;
   brand_name: string | null;
   tagline: string | null;
@@ -45,6 +47,7 @@ export function ShopAdminPanel() {
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [noteById, setNoteById] = useState<Record<string, string>>({});
+  const [revealPw, setRevealPw] = useState<Record<string, boolean>>({});
 
   const load = useCallback(async () => {
     setError(null);
@@ -156,6 +159,36 @@ export function ShopAdminPanel() {
                         {row.cafe24_store_url}
                       </a>
                     ) : null}
+                    {row.cafe24_design_login_id ? (
+                      <div className="mt-2 rounded-xl border border-[#2E425C] bg-[#0F1A2A] px-3 py-2 text-xs text-slate-300">
+                        <p>
+                          <span className="text-slate-500">디자인 ID</span>{" "}
+                          <span className="font-mono">{row.cafe24_design_login_id}</span>
+                        </p>
+                        <p className="mt-1 flex flex-wrap items-center gap-2">
+                          <span className="text-slate-500">PW</span>
+                          <span className="font-mono">
+                            {revealPw[row.id]
+                              ? row.cafe24_design_login_password || "(없음)"
+                              : "••••••••"}
+                          </span>
+                          <button
+                            type="button"
+                            className="text-[#356AE6] hover:underline"
+                            onClick={() =>
+                              setRevealPw((prev) => ({
+                                ...prev,
+                                [row.id]: !prev[row.id],
+                              }))
+                            }
+                          >
+                            {revealPw[row.id] ? "숨기기" : "보기"}
+                          </button>
+                        </p>
+                      </div>
+                    ) : (
+                      <p className="mt-2 text-xs text-amber-200/80">디자인 계정 미입력</p>
+                    )}
                   </div>
                   {previewHref ? (
                     <Link

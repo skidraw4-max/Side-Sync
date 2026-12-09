@@ -29,24 +29,24 @@ export interface SideShopTemplateMeta {
   tone: "minimal" | "brand" | "b2b";
 }
 
-/** 1차 템플릿 카탈로그 — 자동 제작(4단계)에서 구현 */
+/** 회사 홈페이지 템플릿 카탈로그 (id는 DB FK 호환 유지) */
 export const SIDE_SHOP_TEMPLATES: readonly SideShopTemplateMeta[] = [
   {
     id: "minimal-store",
-    name: "미니멀 스토어",
-    summary: "상품 중심, 여백·타이포 위주 홈·소개",
+    name: "미니멀 회사 홈",
+    summary: "여백·타이포 중심의 심플한 회사 소개 홈",
     tone: "minimal",
   },
   {
     id: "brand-story",
-    name: "브랜드 스토리",
-    summary: "감성 소개·비주얼 중심 홈·소개",
+    name: "브랜드 회사 홈",
+    summary: "비주얼·스토리 중심의 감성 회사 소개",
     tone: "brand",
   },
   {
     id: "b2b-intro",
-    name: "B2B 소개",
-    summary: "전문·신뢰 톤의 기업/서비스 소개",
+    name: "B2B 회사 홈",
+    summary: "신뢰·전문 톤의 기업/서비스 소개",
     tone: "b2b",
   },
 ] as const;

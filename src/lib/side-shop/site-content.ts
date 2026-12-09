@@ -82,5 +82,10 @@ export function parseSiteContent(raw: unknown): ShopSiteContent | null {
   if (!raw || typeof raw !== "object") return null;
   const o = raw as Partial<ShopSiteContent>;
   if (o.version !== 1 || typeof o.brand_name !== "string") return null;
-  return o as ShopSiteContent;
+  return {
+    ...o,
+    logo_url: o.logo_url ?? null,
+    hero_image_urls: Array.isArray(o.hero_image_urls) ? o.hero_image_urls : [],
+    highlights: Array.isArray(o.highlights) ? o.highlights : [],
+  } as ShopSiteContent;
 }

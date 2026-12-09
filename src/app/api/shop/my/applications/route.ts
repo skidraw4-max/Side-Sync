@@ -16,7 +16,7 @@ export async function GET() {
   const { data, error } = await (supabase as any)
     .from("shop_applications")
     .select(
-      "id, status, template_id, cafe24_store_url, business_name, brand_name, tagline, logo_path, hero_image_paths, revision_note, admin_note, submitted_at, approved_at, published_at, created_at, updated_at"
+      "id, status, template_id, cafe24_store_url, cafe24_design_login_id, business_name, brand_name, tagline, logo_path, hero_image_paths, revision_note, admin_note, submitted_at, approved_at, published_at, created_at, updated_at"
     )
     .eq("user_id", user.id)
     .order("created_at", { ascending: false });

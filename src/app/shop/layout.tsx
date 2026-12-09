@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     template: "%s | Side Shop",
   },
   description:
-    "카페24 쇼핑몰을 먼저 열고, 홈·소개 페이지 제작을 신청하세요. 승인 후 선택한 템플릿으로 페이지를 제작합니다.",
+    "회사 홈페이지 템플릿 제작을 신청하세요. 카페24는 직접 준비하고, 디자인 편집 계정을 전달하면 운영팀이 수동 반영합니다.",
   alternates: {
     canonical: SIDE_SHOP_ORIGIN,
   },
