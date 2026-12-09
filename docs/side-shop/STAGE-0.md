@@ -11,8 +11,8 @@
 - [x] 정책·필드 요약 (`docs/side-shop/POLICY.md`)
 - [x] Vercel 프로젝트 `side-sync`에 `shop.sidesync.io` 도메인 추가
 - [x] DNS: GoDaddy `shop` CNAME → `7d42cf9503bfc0d3.vercel-dns-017.com.` + SSL 발급
-- [ ] 마이그레이션 원격 적용 (0단계 확인 후)
-- [ ] 프로덕션 배포 후 `/shop` · `shop.sidesync.io` 접속 확인 (0단계 코드 미배포 시 404 가능)
+- [ ] 마이그레이션 원격 적용 (다음 단계 후보)
+- [x] 프로덕션 배포 후 `/shop` · `shop.sidesync.io` 200 확인 (commit `02d5e50`)
 
 ## 완료 확인
 1. `https://sidesync.io/shop` (또는 로컬 `/shop`) 소개 페이지 표시

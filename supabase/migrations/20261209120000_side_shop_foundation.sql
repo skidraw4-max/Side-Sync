@@ -102,23 +102,23 @@ drop policy if exists shop_applications_select_own on public.shop_applications;
 create policy shop_applications_select_own
   on public.shop_applications for select
   to authenticated
-  using (auth.uid() = user_id);
+  using ((select auth.uid()) = user_id);
 
 drop policy if exists shop_applications_insert_own on public.shop_applications;
 create policy shop_applications_insert_own
   on public.shop_applications for insert
   to authenticated
-  with check (auth.uid() = user_id);
+  with check ((select auth.uid()) = user_id);
 
 drop policy if exists shop_applications_update_own_draft on public.shop_applications;
 create policy shop_applications_update_own_draft
   on public.shop_applications for update
   to authenticated
   using (
-    auth.uid() = user_id
+    (select auth.uid()) = user_id
     and status in ('draft', 'needs_revision', 'submitted')
   )
-  with check (auth.uid() = user_id);
+  with check ((select auth.uid()) = user_id);
 
 -- Sites: published readable; owners can read linked preview
 drop policy if exists shop_sites_select_published on public.shop_sites;
@@ -134,7 +134,7 @@ create policy shop_sites_select_own
   using (
     exists (
       select 1 from public.shop_applications a
-      where a.id = shop_sites.application_id and a.user_id = auth.uid()
+      where a.id = shop_sites.application_id and a.user_id = (select auth.uid())
     )
   );
 

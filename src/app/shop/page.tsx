@@ -39,23 +39,21 @@ export default function ShopHomePage() {
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
               쇼핑몰을 연 뒤 제작을 신청하면, 승인 후 선택한 템플릿으로 홈·소개 페이지를
-              만들어 드립니다. (신청·자동 제작은 단계적으로 오픈합니다.)
+              만들어 드립니다. 카페24 가이드와 제작 신청은 지금 이용할 수 있습니다.
             </p>
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
               <Link
-                href="/shop/apply"
+                href="/shop/cafe24"
                 className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[#356AE6] px-5 text-sm font-semibold text-white hover:bg-[#2B5AD4]"
               >
-                제작 신청 안내 →
+                카페24 가이드 →
               </Link>
-              <a
-                href="https://www.cafe24.com"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/shop/apply"
                 className="inline-flex min-h-10 items-center justify-center rounded-xl border border-white/30 px-5 text-sm font-semibold text-white hover:bg-white/10"
               >
-                카페24 알아보기
-              </a>
+                제작 신청
+              </Link>
             </div>
           </div>
         </div>
@@ -87,7 +85,7 @@ export default function ShopHomePage() {
             예정 템플릿
           </h2>
           <p className="mt-1.5 text-sm text-slate-400">
-            승인 후 아래 유형 중 하나로 홈·소개가 생성됩니다. (구현은 이후 단계)
+            신청 시 하나를 고르면, 승인·제작 단계에서 해당 유형으로 홈·소개가 생성됩니다.
           </p>
           <ul className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
             {SIDE_SHOP_TEMPLATES.map((t) => (

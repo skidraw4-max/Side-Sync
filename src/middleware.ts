@@ -10,18 +10,17 @@ const PROJECTS_PATH = "/projects";
 const ONBOARDING_PATH = "/onboarding";
 
 /** shop.sidesync.io → /shop/* rewrite (메인 앱과 동일 배포) */
-function rewriteShopHost(request: NextRequest): NextResponse | null {
+function shopRewritePath(request: NextRequest): string | null {
   const hostname = request.headers.get("host") ?? "";
   if (!isShopHost(hostname)) return null;
 
-  const url = request.nextUrl.clone();
-  if (url.pathname === SIDE_SHOP_BASE_PATH || url.pathname.startsWith(`${SIDE_SHOP_BASE_PATH}/`)) {
-    return NextResponse.next();
+  const pathname = request.nextUrl.pathname;
+  if (pathname === SIDE_SHOP_BASE_PATH || pathname.startsWith(`${SIDE_SHOP_BASE_PATH}/`)) {
+    return pathname;
   }
 
-  const suffix = url.pathname === "/" ? "" : url.pathname;
-  url.pathname = `${SIDE_SHOP_BASE_PATH}${suffix}`;
-  return NextResponse.rewrite(url);
+  const suffix = pathname === "/" ? "" : pathname;
+  return `${SIDE_SHOP_BASE_PATH}${suffix}`;
 }
 
 function isAuthRoute(pathname: string): boolean {
@@ -44,11 +43,14 @@ function isProtectedRoute(pathname: string): boolean {
   return PROTECTED_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
 }
 
+function isShopAppPath(pathname: string): boolean {
+  return pathname === SIDE_SHOP_BASE_PATH || pathname.startsWith(`${SIDE_SHOP_BASE_PATH}/`);
+}
+
 export async function middleware(request: NextRequest) {
-  const shopRewrite = rewriteShopHost(request);
-  if (shopRewrite) {
-    return shopRewrite;
-  }
+  const rewrittenShopPath = shopRewritePath(request);
+  const isShopRequest = rewrittenShopPath !== null;
+  const effectivePath = rewrittenShopPath ?? request.nextUrl.pathname;
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -59,10 +61,23 @@ export async function middleware(request: NextRequest) {
     supabaseAnonKey !== "placeholder-key";
 
   if (!isConfigured) {
+    if (isShopRequest && rewrittenShopPath !== request.nextUrl.pathname) {
+      const url = request.nextUrl.clone();
+      url.pathname = rewrittenShopPath;
+      return NextResponse.rewrite(url);
+    }
     return NextResponse.next();
   }
 
-  const response = NextResponse.next({ request });
+  let response: NextResponse;
+  if (isShopRequest && rewrittenShopPath !== request.nextUrl.pathname) {
+    const url = request.nextUrl.clone();
+    url.pathname = rewrittenShopPath;
+    response = NextResponse.rewrite(url);
+  } else {
+    response = NextResponse.next({ request });
+  }
+
   const supabase = createServerClient<Database>(supabaseUrl!, supabaseAnonKey!, {
     cookies: {
       getAll() {
@@ -79,13 +94,14 @@ export async function middleware(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const pathname = request.nextUrl.pathname;
   const siteOrigin = getPublicSiteOriginFromRequest(request);
 
-  // Side Shop 공개 경로 — 인증 가드 제외
-  if (pathname === SIDE_SHOP_BASE_PATH || pathname.startsWith(`${SIDE_SHOP_BASE_PATH}/`)) {
+  // Side Shop 공개 경로 — 세션 갱신만 하고 인증 가드는 제외
+  if (isShopRequest || isShopAppPath(effectivePath)) {
     return response;
   }
+
+  const pathname = request.nextUrl.pathname;
 
   if (user) {
     const applyCookiesToRedirect = (redirectResponse: NextResponse) => {
