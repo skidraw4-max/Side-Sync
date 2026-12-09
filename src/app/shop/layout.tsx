@@ -23,6 +23,9 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
             Side Shop
           </Link>
           <nav className="flex items-center gap-4 text-sm">
+            <Link href="/shop/templates" className="text-slate-400 hover:text-[#F3F5F8]">
+              템플릿
+            </Link>
             <Link href="/shop/cafe24" className="text-slate-400 hover:text-[#F3F5F8]">
               카페24 가이드
             </Link>

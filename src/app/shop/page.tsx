@@ -44,10 +44,10 @@ export default function ShopHomePage() {
             </p>
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
               <Link
-                href="/shop/cafe24"
+                href="/shop/templates"
                 className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[#356AE6] px-5 text-sm font-semibold text-white hover:bg-[#2B5AD4]"
               >
-                카페24 준비 가이드 →
+                템플릿 미리보기 →
               </Link>
               <Link
                 href="/shop/apply"
@@ -82,20 +82,38 @@ export default function ShopHomePage() {
 
       <section className="px-4 pb-12 md:px-6 lg:px-8" aria-labelledby="shop-templates-heading">
         <div className="mx-auto max-w-[1200px]">
-          <h2 id="shop-templates-heading" className="text-xl font-bold text-[#F3F5F8]">
-            회사 홈페이지 템플릿
-          </h2>
-          <p className="mt-1.5 text-sm text-slate-400">
-            신청 시 하나를 고르면, 승인 후 Side Shop에서 회사 홈 미리보기가 생성됩니다.
-          </p>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="shop-templates-heading" className="text-xl font-bold text-[#F3F5F8]">
+                회사 홈페이지 템플릿
+              </h2>
+              <p className="mt-1.5 text-sm text-slate-400">
+                신청 전에 컨셉을 미리 보고, 승인 후 같은 레이아웃으로 생성됩니다.
+              </p>
+            </div>
+            <Link
+              href="/shop/templates"
+              className="text-sm font-semibold text-[#356AE6] hover:text-[#2B5AD4]"
+            >
+              전체 보기 →
+            </Link>
+          </div>
           <ul className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
             {SIDE_SHOP_TEMPLATES.map((t) => (
               <li
                 key={t.id}
-                className="rounded-xl border border-[#2E425C] bg-[#1A2B42] p-5"
+                className="flex flex-col rounded-xl border border-[#2E425C] bg-[#1A2B42] p-5"
               >
                 <p className="text-sm font-bold text-[#F3F5F8]">{t.name}</p>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{t.summary}</p>
+                <p className="mt-1.5 flex-1 text-xs leading-relaxed text-slate-400">
+                  {t.summary}
+                </p>
+                <Link
+                  href={`/shop/templates/${t.id}`}
+                  className="mt-4 inline-flex min-h-9 items-center justify-center rounded-xl border border-[#2E425C] bg-[#0F1A2A] px-3 text-xs font-semibold text-[#F3F5F8] hover:bg-[#223550]"
+                >
+                  컨셉 미리보기
+                </Link>
               </li>
             ))}
           </ul>

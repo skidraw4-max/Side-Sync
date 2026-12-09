@@ -8,12 +8,12 @@ export const metadata: Metadata = {
 };
 
 interface PageProps {
-  searchParams: Promise<{ edit?: string }>;
+  searchParams: Promise<{ edit?: string; template?: string }>;
 }
 
 /** 제작 신청 폼·DB 저장 (+ 수정 재접수) */
 export default async function ShopApplyPage({ searchParams }: PageProps) {
-  const { edit } = await searchParams;
+  const { edit, template } = await searchParams;
 
   return (
     <div className="px-4 py-10 md:px-6 lg:px-8">
@@ -27,8 +27,15 @@ export default async function ShopApplyPage({ searchParams }: PageProps) {
           넘어갑니다.
         </p>
         <p className="mt-3 text-sm">
+          <Link
+            href="/shop/templates"
+            className="font-semibold text-[#356AE6] hover:text-[#2B5AD4]"
+          >
+            템플릿 미리보기
+          </Link>
+          {" · "}
           <Link href="/shop/cafe24" className="font-semibold text-[#356AE6] hover:text-[#2B5AD4]">
-            아직 카페24 준비가 안 됐다면 → 개설 가이드
+            카페24 가이드
           </Link>
           {" · "}
           <Link href="/shop/my" className="font-semibold text-[#356AE6] hover:text-[#2B5AD4]">
@@ -37,7 +44,7 @@ export default async function ShopApplyPage({ searchParams }: PageProps) {
         </p>
 
         <div className="mt-8">
-          <ShopApplyForm editId={edit ?? null} />
+          <ShopApplyForm editId={edit ?? null} initialTemplateId={template ?? null} />
         </div>
       </div>
     </div>

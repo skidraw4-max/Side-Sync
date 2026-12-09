@@ -71,12 +71,25 @@ function labelClassName(): string {
 
 interface ShopApplyFormProps {
   editId?: string | null;
+  initialTemplateId?: string | null;
 }
 
 /** Side Shop 제작 신청 폼 — 로고·히어로 업로드 + 수정 재접수 */
-export function ShopApplyForm({ editId = null }: ShopApplyFormProps) {
+export function ShopApplyForm({
+  editId = null,
+  initialTemplateId = null,
+}: ShopApplyFormProps) {
   const router = useRouter();
-  const [form, setForm] = useState<ShopApplyFormState>(INITIAL);
+  const initialTone =
+    SIDE_SHOP_TEMPLATES.find((t) => t.id === initialTemplateId)?.tone ?? INITIAL.tone;
+  const [form, setForm] = useState<ShopApplyFormState>({
+    ...INITIAL,
+    template_id:
+      SIDE_SHOP_TEMPLATES.some((t) => t.id === initialTemplateId) && initialTemplateId
+        ? initialTemplateId
+        : INITIAL.template_id,
+    tone: initialTone,
+  });
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [heroFiles, setHeroFiles] = useState<File[]>([]);
   const [existingLogo, setExistingLogo] = useState<string | null>(null);
@@ -652,19 +665,27 @@ export function ShopApplyForm({ editId = null }: ShopApplyFormProps) {
       </section>
 
       <section className="rounded-xl border border-[#2E425C] bg-[#1A2B42] p-5">
-        <h2 className="text-sm font-bold text-[#F3F5F8]">템플릿 *</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-bold text-[#F3F5F8]">템플릿 *</h2>
+          <Link
+            href="/shop/templates"
+            className="text-xs font-semibold text-[#356AE6] hover:text-[#2B5AD4]"
+          >
+            컨셉 전체 보기 →
+          </Link>
+        </div>
         <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {SIDE_SHOP_TEMPLATES.map((t) => {
             const selected = form.template_id === t.id;
             return (
-              <li key={t.id}>
+              <li key={t.id} className="flex flex-col gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     set("template_id")(t.id);
                     set("tone")(t.tone);
                   }}
-                  className={`w-full rounded-xl border p-4 text-left transition-colors ${
+                  className={`w-full flex-1 rounded-xl border p-4 text-left transition-colors ${
                     selected
                       ? "border-[#356AE6] bg-[#356AE6]/15"
                       : "border-[#2E425C] bg-[#0F1A2A] hover:bg-[#223550]"
@@ -673,6 +694,14 @@ export function ShopApplyForm({ editId = null }: ShopApplyFormProps) {
                   <p className="text-sm font-bold text-[#F3F5F8]">{t.name}</p>
                   <p className="mt-1 text-xs leading-relaxed text-slate-400">{t.summary}</p>
                 </button>
+                <Link
+                  href={`/shop/templates/${t.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-center text-[11px] font-semibold text-slate-400 hover:text-[#356AE6]"
+                >
+                  미리보기 ↗
+                </Link>
               </li>
             );
           })}
