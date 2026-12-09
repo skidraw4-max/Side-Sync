@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { SIDE_SHOP_ORIGIN } from "@/lib/side-shop/constants";
+
+export const metadata: Metadata = {
+  title: {
+    default: "Side Shop | 카페24 쇼핑몰 홈·소개 제작",
+    template: "%s | Side Shop",
+  },
+  description:
+    "카페24 쇼핑몰을 먼저 열고, 홈·소개 페이지 제작을 신청하세요. 승인 후 선택한 템플릿으로 페이지를 제작합니다.",
+  alternates: {
+    canonical: SIDE_SHOP_ORIGIN,
+  },
+};
+
+export default function ShopLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="min-h-screen bg-[#0F1A2A] text-[#F3F5F8]">
+      <header className="border-b border-[#2E425C] bg-[#1A2B42]">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 md:px-6 lg:px-8">
+          <Link href="/shop" className="text-base font-bold tracking-tight">
+            Side Shop
+          </Link>
+          <nav className="flex items-center gap-4 text-sm">
+            <Link href="/shop/apply" className="font-semibold text-[#356AE6] hover:text-[#2B5AD4]">
+              제작 신청
+            </Link>
+            <Link
+              href="https://sidesync.io"
+              className="text-slate-400 hover:text-[#F3F5F8]"
+            >
+              Side-Sync
+            </Link>
+          </nav>
+        </div>
+      </header>
+      <main>{children}</main>
+      <footer className="border-t border-[#2E425C] bg-[#1A2B42] px-4 py-8 md:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1200px] text-sm text-slate-400">
+          <p className="font-semibold text-[#F3F5F8]">Side Shop</p>
+          <p className="mt-1">카페24 쇼핑몰 개설 후 홈·소개 페이지 제작 서비스 · shop.sidesync.io</p>
+          <p className="mt-3 text-xs text-slate-500">
+            Side-Sync 팀 빌딩 플랫폼과 별도 운영됩니다.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}

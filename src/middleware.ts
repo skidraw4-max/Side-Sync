@@ -2,11 +2,27 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/types/database";
 import { getPublicSiteOriginFromRequest } from "@/lib/public-site-url";
+import { isShopHost, SIDE_SHOP_BASE_PATH } from "@/lib/side-shop/constants";
 
 const AUTH_ROUTES = ["/login", "/signup", "/forgot-password"];
 const PROTECTED_ROUTES = ["/onboarding", "/projects", "/workspace", "/profile", "/notifications"];
 const PROJECTS_PATH = "/projects";
 const ONBOARDING_PATH = "/onboarding";
+
+/** shop.sidesync.io → /shop/* rewrite (메인 앱과 동일 배포) */
+function rewriteShopHost(request: NextRequest): NextResponse | null {
+  const hostname = request.headers.get("host") ?? "";
+  if (!isShopHost(hostname)) return null;
+
+  const url = request.nextUrl.clone();
+  if (url.pathname === SIDE_SHOP_BASE_PATH || url.pathname.startsWith(`${SIDE_SHOP_BASE_PATH}/`)) {
+    return NextResponse.next();
+  }
+
+  const suffix = url.pathname === "/" ? "" : url.pathname;
+  url.pathname = `${SIDE_SHOP_BASE_PATH}${suffix}`;
+  return NextResponse.rewrite(url);
+}
 
 function isAuthRoute(pathname: string): boolean {
   return AUTH_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
@@ -29,6 +45,11 @@ function isProtectedRoute(pathname: string): boolean {
 }
 
 export async function middleware(request: NextRequest) {
+  const shopRewrite = rewriteShopHost(request);
+  if (shopRewrite) {
+    return shopRewrite;
+  }
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const isConfigured =
@@ -60,6 +81,11 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
   const pathname = request.nextUrl.pathname;
   const siteOrigin = getPublicSiteOriginFromRequest(request);
+
+  // Side Shop 공개 경로 — 인증 가드 제외
+  if (pathname === SIDE_SHOP_BASE_PATH || pathname.startsWith(`${SIDE_SHOP_BASE_PATH}/`)) {
+    return response;
+  }
 
   if (user) {
     const applyCookiesToRedirect = (redirectResponse: NextResponse) => {
