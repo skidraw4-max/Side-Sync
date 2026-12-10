@@ -4,12 +4,25 @@ import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { SIDE_SHOP_TEMPLATES } from "@/lib/side-shop/constants";
+import {
+  getColorPreset,
+  isColorPresetId,
+  isFontPresetId,
+  isUiPresetId,
+  uiFromLegacyTemplateId,
+  type ShopColorPresetId,
+  type ShopFontPresetId,
+  type ShopUiPresetId,
+} from "@/lib/side-shop/presets";
 import {
   isAllowedShopImage,
   SHOP_ASSET_ACCEPT,
   SHOP_ASSETS_BUCKET,
 } from "@/lib/side-shop/storage";
+import {
+  ShopAxisPicker,
+  type ShopAxisSelection,
+} from "@/components/shop/ShopAxisPicker";
 
 interface ShopApplyFormState {
   cafe24_store_url: string;
@@ -27,9 +40,6 @@ interface ShopApplyFormState {
   brand_name: string;
   tagline: string;
   about_body: string;
-  primary_color: string;
-  tone: string;
-  template_id: string;
   highlights: string;
   cta_shop_url: string;
   cta_inquiry: string;
@@ -51,9 +61,6 @@ const INITIAL: ShopApplyFormState = {
   brand_name: "",
   tagline: "",
   about_body: "",
-  primary_color: "#356AE6",
-  tone: "minimal",
-  template_id: SIDE_SHOP_TEMPLATES[0]?.id ?? "minimal-store",
   highlights: "",
   cta_shop_url: "",
   cta_inquiry: "",
@@ -71,24 +78,28 @@ function labelClassName(): string {
 
 interface ShopApplyFormProps {
   editId?: string | null;
-  initialTemplateId?: string | null;
+  initialColor?: string | null;
+  initialFont?: string | null;
+  initialUi?: string | null;
 }
 
-/** Side Shop 제작 신청 폼 — 로고·히어로 업로드 + 수정 재접수 */
+/** Side Shop 제작 신청 폼 — 축 조합 + 로고 업로드 + 재접수 */
 export function ShopApplyForm({
   editId = null,
-  initialTemplateId = null,
+  initialColor = null,
+  initialFont = null,
+  initialUi = null,
 }: ShopApplyFormProps) {
   const router = useRouter();
-  const initialTone =
-    SIDE_SHOP_TEMPLATES.find((t) => t.id === initialTemplateId)?.tone ?? INITIAL.tone;
-  const [form, setForm] = useState<ShopApplyFormState>({
-    ...INITIAL,
-    template_id:
-      SIDE_SHOP_TEMPLATES.some((t) => t.id === initialTemplateId) && initialTemplateId
-        ? initialTemplateId
-        : INITIAL.template_id,
-    tone: initialTone,
+  const [form, setForm] = useState<ShopApplyFormState>(INITIAL);
+  const [axes, setAxes] = useState<ShopAxisSelection>({
+    color_preset_id: isColorPresetId(initialColor ?? "")
+      ? (initialColor as ShopColorPresetId)
+      : null,
+    font_preset_id: isFontPresetId(initialFont ?? "")
+      ? (initialFont as ShopFontPresetId)
+      : null,
+    ui_preset_id: isUiPresetId(initialUi ?? "") ? (initialUi as ShopUiPresetId) : null,
   });
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [heroFiles, setHeroFiles] = useState<File[]>([]);
@@ -160,12 +171,20 @@ export function ShopApplyForm({
           brand_name: data.brand_name ?? "",
           tagline: data.tagline ?? "",
           about_body: data.about_body ?? "",
-          primary_color: data.primary_color ?? "#356AE6",
-          tone: data.tone ?? "minimal",
-          template_id: data.template_id ?? SIDE_SHOP_TEMPLATES[0]?.id ?? "minimal-store",
           highlights,
           cta_shop_url: data.cta_shop_url ?? "",
           cta_inquiry: data.cta_inquiry ?? "",
+        });
+        setAxes({
+          color_preset_id: isColorPresetId(data.color_preset_id ?? "")
+            ? data.color_preset_id
+            : "navy-blue",
+          font_preset_id: isFontPresetId(data.font_preset_id ?? "")
+            ? data.font_preset_id
+            : "pretendard",
+          ui_preset_id: isUiPresetId(data.ui_preset_id ?? "")
+            ? data.ui_preset_id
+            : uiFromLegacyTemplateId(data.template_id),
         });
         setExistingLogo(data.logo_path ?? null);
         setExistingHeroes(
@@ -253,13 +272,26 @@ export function ShopApplyForm({
         .map((line) => line.trim())
         .filter(Boolean);
 
+      if (
+        !axes.color_preset_id ||
+        !axes.font_preset_id ||
+        !axes.ui_preset_id
+      ) {
+        setError("색상·폰트·UI를 모두 선택해 주세요.");
+        setSubmitting(false);
+        return;
+      }
+
       const assets = await uploadAssets(user.id);
+      const color = getColorPreset(axes.color_preset_id);
       const res = await fetch("/api/shop/my/applications/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           id: editId || undefined,
-          template_id: form.template_id,
+          color_preset_id: axes.color_preset_id,
+          font_preset_id: axes.font_preset_id,
+          ui_preset_id: axes.ui_preset_id,
           cafe24_store_url: form.cafe24_store_url.trim(),
           cafe24_design_login_id: form.cafe24_design_login_id.trim(),
           cafe24_design_login_password: form.cafe24_design_login_password,
@@ -275,8 +307,7 @@ export function ShopApplyForm({
           brand_name: form.brand_name.trim(),
           tagline: form.tagline.trim(),
           about_body: form.about_body.trim(),
-          primary_color: form.primary_color.trim() || null,
-          tone: form.tone || null,
+          primary_color: color.primary,
           logo_path: assets.logo_path,
           hero_image_paths: assets.hero_image_paths,
           highlights,
@@ -558,33 +589,6 @@ export function ShopApplyForm({
             />
           </div>
           <div>
-            <label className={labelClassName()} htmlFor="primary_color">
-              브랜드 컬러
-            </label>
-            <input
-              id="primary_color"
-              type="color"
-              value={form.primary_color}
-              onChange={(e) => set("primary_color")(e.target.value)}
-              className="mt-1.5 h-10 w-full cursor-pointer rounded-xl border border-[#2E425C] bg-[#0F1A2A] p-1"
-            />
-          </div>
-          <div>
-            <label className={labelClassName()} htmlFor="tone">
-              톤
-            </label>
-            <select
-              id="tone"
-              value={form.tone}
-              onChange={(e) => set("tone")(e.target.value)}
-              className={fieldClassName()}
-            >
-              <option value="minimal">미니멀</option>
-              <option value="brand">브랜드/감성</option>
-              <option value="b2b">B2B/전문</option>
-            </select>
-          </div>
-          <div>
             <label className={labelClassName()} htmlFor="cta_shop_url">
               상점 CTA URL
             </label>
@@ -665,47 +669,16 @@ export function ShopApplyForm({
       </section>
 
       <section className="rounded-xl border border-[#2E425C] bg-[#1A2B42] p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-[#F3F5F8]">템플릿 *</h2>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-bold text-[#F3F5F8]">디자인 조합 *</h2>
           <Link
             href="/shop/templates"
             className="text-xs font-semibold text-[#356AE6] hover:text-[#2B5AD4]"
           >
-            컨셉 전체 보기 →
+            별도 페이지에서 조합 →
           </Link>
         </div>
-        <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {SIDE_SHOP_TEMPLATES.map((t) => {
-            const selected = form.template_id === t.id;
-            return (
-              <li key={t.id} className="flex flex-col gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    set("template_id")(t.id);
-                    set("tone")(t.tone);
-                  }}
-                  className={`w-full flex-1 rounded-xl border p-4 text-left transition-colors ${
-                    selected
-                      ? "border-[#356AE6] bg-[#356AE6]/15"
-                      : "border-[#2E425C] bg-[#0F1A2A] hover:bg-[#223550]"
-                  }`}
-                >
-                  <p className="text-sm font-bold text-[#F3F5F8]">{t.name}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-400">{t.summary}</p>
-                </button>
-                <Link
-                  href={`/shop/templates/${t.id}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-center text-[11px] font-semibold text-slate-400 hover:text-[#356AE6]"
-                >
-                  미리보기 ↗
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <ShopAxisPicker value={axes} onChange={setAxes} embedded />
       </section>
 
       {error ? (

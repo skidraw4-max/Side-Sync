@@ -13,6 +13,9 @@ interface ApplicationListItem {
   id: string;
   status: string;
   template_id: string | null;
+  color_preset_id: string | null;
+  font_preset_id: string | null;
+  ui_preset_id: string | null;
   cafe24_store_url: string | null;
   cafe24_design_login_id: string | null;
   cafe24_design_login_password: string | null;
@@ -143,8 +146,11 @@ export function ShopAdminPanel() {
                       </span>
                     </p>
                     <p className="mt-1 text-xs text-slate-400">
-                      {row.business_name || "—"} · {row.template_id || "템플릿 없음"} ·{" "}
-                      {row.contact_email || "이메일 없음"}
+                      {row.business_name || "—"} ·{" "}
+                      {[row.color_preset_id, row.font_preset_id, row.ui_preset_id]
+                        .filter(Boolean)
+                        .join(" / ") || row.template_id || "조합 없음"}{" "}
+                      · {row.contact_email || "이메일 없음"}
                     </p>
                     {row.tagline ? (
                       <p className="mt-1 text-xs text-slate-500">{row.tagline}</p>

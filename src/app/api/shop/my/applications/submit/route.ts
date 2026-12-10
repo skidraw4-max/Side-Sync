@@ -1,10 +1,21 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { sealShopSecret } from "@/lib/side-shop/credentials";
+import {
+  getColorPreset,
+  isColorPresetId,
+  isFontPresetId,
+  isUiPresetId,
+  legacyTemplateIdFromUi,
+  type ShopUiPresetId,
+} from "@/lib/side-shop/presets";
 
 interface SubmitBody {
   id?: string;
   template_id?: string;
+  color_preset_id?: string;
+  font_preset_id?: string;
+  ui_preset_id?: string;
   cafe24_store_url?: string;
   cafe24_design_login_id?: string;
   cafe24_design_login_password?: string;
@@ -66,10 +77,26 @@ export async function POST(request: Request) {
     );
   }
 
+  const colorId = body.color_preset_id ?? "";
+  const fontId = body.font_preset_id ?? "";
+  const uiId = body.ui_preset_id ?? "";
+  if (!isColorPresetId(colorId) || !isFontPresetId(fontId) || !isUiPresetId(uiId)) {
+    return NextResponse.json(
+      { error: "색상·폰트·UI 프리셋을 모두 선택해 주세요." },
+      { status: 400 }
+    );
+  }
+
+  const color = getColorPreset(colorId);
+  const templateId = legacyTemplateIdFromUi(uiId as ShopUiPresetId);
+
   const now = new Date().toISOString();
   const fields: Record<string, unknown> = {
     status: "submitted",
-    template_id: body.template_id ?? null,
+    template_id: templateId,
+    color_preset_id: colorId,
+    font_preset_id: fontId,
+    ui_preset_id: uiId,
     cafe24_store_url: (body.cafe24_store_url ?? "").trim() || null,
     cafe24_design_login_id: loginId,
     business_name: (body.business_name ?? "").trim() || null,
@@ -84,8 +111,8 @@ export async function POST(request: Request) {
     brand_name: (body.brand_name ?? "").trim() || null,
     tagline: (body.tagline ?? "").trim() || null,
     about_body: (body.about_body ?? "").trim() || null,
-    primary_color: body.primary_color?.trim() || null,
-    tone: body.tone || null,
+    primary_color: body.primary_color?.trim() || color.primary,
+    tone: uiId,
     logo_path: body.logo_path ?? null,
     hero_image_paths: body.hero_image_paths ?? [],
     highlights: body.highlights ?? [],

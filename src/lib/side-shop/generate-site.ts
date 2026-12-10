@@ -24,12 +24,11 @@ export async function generateShopSitePreview(
   db: AdminDb,
   application: ShopApplicationRow
 ): Promise<GenerateSiteResult> {
-  const templateId = application.template_id;
-  if (!templateId) {
-    throw new Error("템플릿이 선택되지 않았습니다.");
-  }
-
   const content = buildSiteContent(application);
+  const templateId = content.template_id;
+  if (!templateId) {
+    throw new Error("템플릿(UI 프리셋)이 선택되지 않았습니다.");
+  }
   const slug = buildSiteSlug(content.brand_name, application.id);
   const previewToken = randomUUID().replace(/-/g, "");
   const now = new Date().toISOString();

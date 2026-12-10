@@ -26,7 +26,7 @@ export async function GET() {
   const { data, error } = await (admin as any)
     .from("shop_applications")
     .select(
-      "id, status, template_id, cafe24_store_url, cafe24_design_login_id, cafe24_design_login_password, business_name, brand_name, tagline, contact_email, contact_phone, submitted_at, approved_at, published_at, revision_note, admin_note, created_at, updated_at, user_id"
+      "id, status, template_id, color_preset_id, font_preset_id, ui_preset_id, cafe24_store_url, cafe24_design_login_id, cafe24_design_login_password, business_name, brand_name, tagline, contact_email, contact_phone, submitted_at, approved_at, published_at, revision_note, admin_note, created_at, updated_at, user_id"
     )
     .order("created_at", { ascending: false })
     .limit(100);
