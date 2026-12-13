@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/types/database";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { mannerTempTargetForDb } from "@/lib/manner-temp-db";
+import { isUuid, rateLimit, tooManyRequests } from "@/lib/api-guard";
 
 type ProjectRow = Pick<
   Database["public"]["Tables"]["projects"]["Row"],
@@ -41,24 +42,34 @@ export async function POST(
     return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401 });
   }
 
-  let body: { evaluatee_id: string; quick_feedback?: string[]; additional_feedback?: string };
+  let body: { evaluatee_id?: unknown; quick_feedback?: unknown; additional_feedback?: unknown };
   try {
     body = await request.json();
   } catch {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
-  const evaluateeId = body.evaluatee_id?.trim();
-  if (!evaluateeId) {
+  const evaluateeId = typeof body.evaluatee_id === "string" ? body.evaluatee_id.trim() : "";
+  if (!isUuid(evaluateeId)) {
     return NextResponse.json({ error: "evaluatee_id가 필요합니다." }, { status: 400 });
   }
+
+  const limited = await rateLimit(`peer-eval:${user.id}`, 30, 10 * 60 * 1000);
+  if (!limited.ok) return tooManyRequests(limited.retryAfterSec);
 
   if (evaluateeId === user.id) {
     return NextResponse.json({ error: "자기 자신을 평가할 수 없습니다." }, { status: 400 });
   }
 
-  const quickFeedback = Array.isArray(body.quick_feedback) ? body.quick_feedback : [];
-  const additionalFeedback = typeof body.additional_feedback === "string" ? body.additional_feedback.trim() : null;
+  // 정의된 빠른 피드백 키만 허용 (임의 문자열 저장 방지)
+  const quickFeedback = (Array.isArray(body.quick_feedback) ? body.quick_feedback : []).filter(
+    (k): k is string => typeof k === "string" && k in QUICK_FEEDBACK_SCORES
+  );
+  const additionalFeedback =
+    typeof body.additional_feedback === "string" ? body.additional_feedback.trim() : null;
+  if (additionalFeedback && additionalFeedback.length > 1000) {
+    return NextResponse.json({ error: "추가 의견은 1000자 이하여야 합니다." }, { status: 400 });
+  }
 
   let score = 0;
   quickFeedback.forEach((key) => {

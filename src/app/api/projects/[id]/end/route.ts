@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/types/database";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { grantMannerTempBonus } from "@/lib/manner-temp-grant";
+import { revalidatePublicProjects } from "@/lib/revalidate-projects";
 
 type ProjectRow = Pick<
   Database["public"]["Tables"]["projects"]["Row"],
@@ -121,5 +122,6 @@ export async function POST(
     }
   }
 
+  revalidatePublicProjects(projectId);
   return NextResponse.json({ ok: true, status: "completed" });
 }

@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { projectTaskAccessDenied } from "@/lib/api/project-task-access";
 import { KANBAN_PRIORITY_SET } from "@/lib/kanban/constants";
 import { generateTaskWikiDraftMarkdown } from "@/lib/wiki-task-ai";
+import { isDateString, isUuid, rateLimit, tooManyRequests } from "@/lib/api-guard";
 
 /**
  * POST /api/projects/[id]/tasks
@@ -29,6 +30,9 @@ export async function POST(
   if (!title) {
     return NextResponse.json({ error: "제목이 비어 있습니다." }, { status: 400 });
   }
+  if (title.length > 200) {
+    return NextResponse.json({ error: "제목은 200자 이하여야 합니다." }, { status: 400 });
+  }
 
   const priority = typeof body.priority === "string" ? body.priority : "";
   if (!KANBAN_PRIORITY_SET.has(priority)) {
@@ -36,13 +40,18 @@ export async function POST(
   }
 
   const category =
-    typeof body.category === "string" && body.category.trim() ? body.category.trim() : "GENERAL";
+    typeof body.category === "string" && body.category.trim()
+      ? body.category.trim().slice(0, 40)
+      : "GENERAL";
 
   let assignee_id: string | null = null;
   if ("assignee_id" in body) {
     const aid = body.assignee_id;
     if (aid === null || aid === "") assignee_id = null;
-    else if (typeof aid === "string" && !aid.startsWith("__role_")) assignee_id = aid;
+    else if (isUuid(aid)) assignee_id = aid;
+    else if (typeof aid === "string" && !aid.startsWith("__role_")) {
+      return NextResponse.json({ error: "유효하지 않은 담당자입니다." }, { status: 400 });
+    }
   }
 
   let sort_order: number | undefined;
@@ -56,6 +65,9 @@ export async function POST(
 
   let due_date: string | undefined;
   if (typeof body.due_date === "string" && body.due_date.trim()) {
+    if (!isDateString(body.due_date.trim())) {
+      return NextResponse.json({ error: "마감일 형식이 올바르지 않습니다." }, { status: 400 });
+    }
     due_date = body.due_date.trim();
   }
 
@@ -81,6 +93,9 @@ export async function POST(
 
   const denied = await projectTaskAccessDenied(supabase, projectId, user.id);
   if (denied) return denied;
+
+  const limited = await rateLimit(`task-create:${user.id}`, 60, 10 * 60 * 1000);
+  if (!limited.ok) return tooManyRequests(limited.retryAfterSec);
 
   if (!assignee_id) {
     return NextResponse.json(

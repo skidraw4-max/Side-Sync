@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { projectTaskAccessDenied } from "@/lib/api/project-task-access";
+import { isDateString, isUuid } from "@/lib/api-guard";
 import type { KanbanTaskStatus } from "@/lib/kanban/constants";
 import { KANBAN_PRIORITY_SET, KANBAN_STATUS_SET } from "@/lib/kanban/constants";
 import {
@@ -103,6 +104,9 @@ export async function PATCH(
     if (!t) {
       return NextResponse.json({ error: "제목이 비어 있습니다." }, { status: 400 });
     }
+    if (t.length > 200) {
+      return NextResponse.json({ error: "제목은 200자 이하여야 합니다." }, { status: 400 });
+    }
     patch.title = t;
   }
 
@@ -117,7 +121,7 @@ export async function PATCH(
     const aid = body.assignee_id;
     if (aid === null || aid === "") {
       patch.assignee_id = null;
-    } else if (typeof aid === "string" && !aid.startsWith("__role_")) {
+    } else if (isUuid(aid)) {
       patch.assignee_id = aid;
     } else {
       patch.assignee_id = null;
@@ -127,7 +131,10 @@ export async function PATCH(
   if (body.due_date === null || body.due_date === "") {
     patch.due_date = null;
   } else if (typeof body.due_date === "string") {
-    patch.due_date = body.due_date;
+    if (!isDateString(body.due_date.trim())) {
+      return NextResponse.json({ error: "마감일 형식이 올바르지 않습니다." }, { status: 400 });
+    }
+    patch.due_date = body.due_date.trim();
   }
 
   if (body.sort_order !== undefined && body.sort_order !== null) {

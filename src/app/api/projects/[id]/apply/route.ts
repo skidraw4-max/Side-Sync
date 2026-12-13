@@ -38,7 +38,7 @@ export async function POST(
   }
 
   // 사용자당 10분 윈도우 요청 제한 (남용·중복 클릭 방지)
-  const limited = rateLimit(`project-apply:${user.id}`, 20, 10 * 60 * 1000);
+  const limited = await rateLimit(`project-apply:${user.id}`, 20, 10 * 60 * 1000);
   if (!limited.ok) return tooManyRequests(limited.retryAfterSec);
 
   let body: { motivation?: string; role?: string; techStack?: string; agreeShareProfile?: boolean };

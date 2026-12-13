@@ -71,6 +71,10 @@ export default function CreateProjectPage() {
       toast.error("프로젝트 제목을 입력해주세요.");
       return;
     }
+    if (title.trim().length < 3) {
+      toast.error("프로젝트 제목은 3자 이상 입력해주세요.");
+      return;
+    }
 
     const recruitErr = recruitmentEntriesValidationMessage(recruitments);
     if (recruitErr) {

@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   }
 
   // 사용자당 10분 윈도우 요청 제한 (남용·중복 클릭 방지)
-  const limited = rateLimit(`shop-confirm:${user.id}`, 10, 10 * 60 * 1000);
+  const limited = await rateLimit(`shop-confirm:${user.id}`, 10, 10 * 60 * 1000);
   if (!limited.ok) return tooManyRequests(limited.retryAfterSec);
 
   let body: ConfirmBody;

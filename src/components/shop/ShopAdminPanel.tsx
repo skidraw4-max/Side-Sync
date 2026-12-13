@@ -7,6 +7,13 @@ import {
   type ShopHandoffChecklist,
 } from "@/lib/side-shop/handoff";
 
+import { SHOP_ACTION_ALLOWED_FROM, type ShopStatusAction } from "@/lib/side-shop/transitions";
+
+/** 현재 상태에서 해당 액션이 가능한지 (서버 검증과 동일 규칙) */
+function canRun(status: string, action: ShopStatusAction): boolean {
+  return (SHOP_ACTION_ALLOWED_FROM[action] as readonly string[]).includes(status);
+}
+
 interface SiteBrief {
   slug: string;
   status: string;
@@ -310,28 +317,28 @@ export function ShopAdminPanel() {
 
                 <div className="mt-3 flex flex-wrap gap-2">
                   <ActionBtn
-                    disabled={busy}
+                    disabled={busy || !canRun(row.status, "in_review")}
                     onClick={() => void runAction(row.id, "in_review")}
                     label="검토중"
                   />
                   <ActionBtn
-                    disabled={busy}
+                    disabled={busy || !canRun(row.status, "approve")}
                     primary
                     onClick={() => void runAction(row.id, "approve")}
                     label="승인·미리보기 생성"
                   />
                   <ActionBtn
-                    disabled={busy}
+                    disabled={busy || !canRun(row.status, "needs_revision")}
                     onClick={() => void runAction(row.id, "needs_revision")}
                     label="보완 요청"
                   />
                   <ActionBtn
-                    disabled={busy}
+                    disabled={busy || !canRun(row.status, "reject")}
                     onClick={() => void runAction(row.id, "reject")}
                     label="반려"
                   />
                   <ActionBtn
-                    disabled={busy || row.status !== "preview_ready"}
+                    disabled={busy || !canRun(row.status, "publish")}
                     onClick={() => void runAction(row.id, "publish")}
                     label="게시"
                   />

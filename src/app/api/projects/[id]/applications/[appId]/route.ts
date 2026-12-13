@@ -8,6 +8,7 @@ import {
   getEffectiveRecruitmentSlots,
 } from "@/lib/project-application-positions";
 import { grantMannerTempBonus } from "@/lib/manner-temp-grant";
+import { revalidatePublicProjects } from "@/lib/revalidate-projects";
 
 type ProjectRow = Pick<
   Database["public"]["Tables"]["projects"]["Row"],
@@ -56,6 +57,9 @@ export async function PATCH(
 
   const rejectReason =
     typeof body.rejectReason === "string" ? body.rejectReason.trim() : "";
+  if (rejectReason.length > 500) {
+    return NextResponse.json({ error: "거절 사유는 500자 이하여야 합니다." }, { status: 400 });
+  }
   if (status === "rejected" && !rejectReason) {
     return NextResponse.json({ error: "거절 사유를 입력해주세요." }, { status: 400 });
   }
@@ -224,5 +228,6 @@ export async function PATCH(
     }
   }
 
+  if (status === "accepted") revalidatePublicProjects(projectId);
   return NextResponse.json({ ok: true, status });
 }

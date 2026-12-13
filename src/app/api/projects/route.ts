@@ -10,35 +10,11 @@ import {
   stringArray,
   tooManyRequests,
 } from "@/lib/api-guard";
+import { parseRecruitmentStatus } from "@/lib/api/recruitment-validation";
+import { revalidatePublicProjects } from "@/lib/revalidate-projects";
 
-const MAX_ROLES = 12;
-
-/** recruitment_status 배열 검증·정규화 (허용 필드만 통과) */
-function parseRecruitmentStatus(value: unknown): RecruitmentStatusRow[] {
-  if (value === undefined || value === null) return [];
-  if (!Array.isArray(value)) throw new Error("모집 역할 형식이 올바르지 않습니다.");
-  if (value.length > MAX_ROLES) throw new Error(`모집 역할은 최대 ${MAX_ROLES}개까지 입력할 수 있습니다.`);
-
-  const num = (v: unknown): number | undefined =>
-    typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 99 ? Math.floor(v) : undefined;
-
-  return value.map((raw) => {
-    if (!raw || typeof raw !== "object") throw new Error("모집 역할 항목 형식이 올바르지 않습니다.");
-    const r = raw as Record<string, unknown>;
-    const role = requiredString(r.role, "모집 역할 이름", 60);
-    const row: RecruitmentStatusRow = { role };
-    const roleKey = optionalString(r.roleKey, "역할 키", 60);
-    if (roleKey) row.roleKey = roleKey;
-    const count = num(r.count);
-    if (count !== undefined) row.count = count;
-    const total = num(r.total);
-    if (total !== undefined) row.total = total;
-    const filled = num(r.filled);
-    if (filled !== undefined) row.filled = filled;
-    if (r.status === "recruiting" || r.status === "urgent") row.status = r.status;
-    return row;
-  });
-}
+/** 프로젝트 제목 최소 글자 수 (의미 없는 한두 글자 등록 방지) */
+const MIN_TITLE_LENGTH = 3;
 
 /**
  * POST /api/projects — 프로젝트 생성 (서버에서 세션·RLS 일관 적용)
@@ -57,7 +33,7 @@ export async function POST(request: Request) {
   };
   try {
     parsed = {
-      title: requiredString(body.title, "프로젝트 제목", 120),
+      title: requiredString(body.title, "프로젝트 제목", 120, MIN_TITLE_LENGTH),
       description: optionalString(body.description, "프로젝트 소개", 10000) || null,
       goal: optionalString(body.goal, "프로젝트 목표", 2000) || null,
       tech_stack: stringArray(body.tech_stack, "기술 스택", 30, 40),
@@ -85,7 +61,7 @@ export async function POST(request: Request) {
   }
 
   // 사용자당 10분에 5개까지 (도배 방지)
-  const limited = rateLimit(`project-create:${user.id}`, 5, 10 * 60 * 1000);
+  const limited = await rateLimit(`project-create:${user.id}`, 5, 10 * 60 * 1000);
   if (!limited.ok) return tooManyRequests(limited.retryAfterSec);
 
   const row: Database["public"]["Tables"]["projects"]["Insert"] = {
@@ -117,6 +93,9 @@ export async function POST(request: Request) {
   if (!id) {
     return NextResponse.json({ error: "저장 결과를 확인할 수 없습니다." }, { status: 500 });
   }
+
+  // 홈 카드·sitemap 즉시 반영
+  revalidatePublicProjects(id);
 
   return NextResponse.json({ id });
 }

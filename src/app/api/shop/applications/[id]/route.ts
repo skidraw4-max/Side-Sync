@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { shopTransitionError } from "@/lib/side-shop/transitions";
 import { isSideShopAdmin } from "@/lib/side-shop/admin";
 import { generateShopSitePreview } from "@/lib/side-shop/generate-site";
 import {
@@ -108,6 +109,20 @@ export async function PATCH(
 
   const application = appData as ShopApplicationRow;
   const now = new Date().toISOString();
+
+  // 상태를 바꾸는 액션은 현재 상태에서 허용되는 경우에만 수행
+  if (
+    action === "in_review" ||
+    action === "approve" ||
+    action === "needs_revision" ||
+    action === "reject" ||
+    action === "publish"
+  ) {
+    const transitionError = shopTransitionError(action, application.status);
+    if (transitionError) {
+      return NextResponse.json({ error: transitionError }, { status: 409 });
+    }
+  }
 
   if (action === "resend_mail") {
     const event = application.last_mail_event as ShopMailEvent | null;

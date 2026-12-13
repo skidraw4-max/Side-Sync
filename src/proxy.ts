@@ -9,7 +9,7 @@ import {
 } from "@/lib/side-shop/constants";
 
 const AUTH_ROUTES = ["/login", "/signup", "/forgot-password"];
-const PROTECTED_ROUTES = ["/onboarding", "/projects", "/workspace", "/profile", "/notifications"];
+const PROTECTED_ROUTES = ["/onboarding", "/projects", "/workspace", "/profile", "/notifications", "/dashboard"];
 const PROJECTS_PATH = "/projects";
 const ONBOARDING_PATH = "/onboarding";
 
@@ -67,7 +67,7 @@ function isShopAppPath(pathname: string): boolean {
   return pathname === SIDE_SHOP_BASE_PATH || pathname.startsWith(`${SIDE_SHOP_BASE_PATH}/`);
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const hostname = request.headers.get("host") ?? "";
   const pathnameEarly = request.nextUrl.pathname;
 
