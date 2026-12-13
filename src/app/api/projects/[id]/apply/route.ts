@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { rateLimit, tooManyRequests } from "@/lib/api-guard";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/types/database";
@@ -35,6 +36,10 @@ export async function POST(
   if (!user) {
     return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401 });
   }
+
+  // 사용자당 10분 윈도우 요청 제한 (남용·중복 클릭 방지)
+  const limited = rateLimit(`project-apply:${user.id}`, 20, 10 * 60 * 1000);
+  if (!limited.ok) return tooManyRequests(limited.retryAfterSec);
 
   let body: { motivation?: string; role?: string; techStack?: string; agreeShareProfile?: boolean };
   try {

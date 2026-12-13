@@ -219,6 +219,7 @@ export default function ChatRoom({
   const messageElements = filteredMessages.map((m) => {
     const dateLabel = formatDateDivider(m.created_at);
     const showDateDivider = dateLabel !== lastDate;
+    // eslint-disable-next-line react-hooks/immutability -- 렌더 중 지역 변수로 날짜 구분선 계산
     if (showDateDivider) lastDate = dateLabel;
 
     const notification = parseTaskNotification(m.content);

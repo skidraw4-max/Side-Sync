@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
+import { validateAvatarFile } from "@/lib/avatar-upload";
 
 const SUGGESTED_STACKS = ["Python", "Tailwind", "TypeScript", "Node.js"];
 const POPULAR_SKILLS = [
@@ -87,9 +89,14 @@ export default function ProfileEditPage() {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file && file.type.startsWith("image/")) {
-      setAvatarFile(file);
-      setAvatarPreview(URL.createObjectURL(file));
+    if (file) {
+      const invalid = validateAvatarFile(file);
+      if (invalid) {
+        toast.error(invalid);
+      } else {
+        setAvatarFile(file);
+        setAvatarPreview(URL.createObjectURL(file));
+      }
     }
     e.target.value = "";
   };

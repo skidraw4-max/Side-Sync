@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogoMark } from "@/components/BrandLogo";
+import CookieSettingsButton from "@/components/CookieSettingsButton";
 import { COMPANY } from "@/lib/constants/company";
 
 const footerLinks = [
@@ -79,6 +80,7 @@ function FooterNav() {
           </Link>
         )
       )}
+      <CookieSettingsButton />
     </nav>
   );
 }

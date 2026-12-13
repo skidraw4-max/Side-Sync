@@ -28,7 +28,6 @@ interface PublicProjectRow {
   tech_stack: unknown;
   status: string | null;
   recruitment_status: RecruitmentStatusRow[] | null;
-  duration_months: number | null;
   created_at: string | null;
   updated_at: string | null;
 }
@@ -47,13 +46,13 @@ async function loadPublicProjects(limit: number): Promise<PublicProjectSummary[]
 
   const { data, error } = await supabase
     .from("projects")
-    .select("id, title, tech_stack, status, recruitment_status, duration_months, created_at, updated_at")
+    .select("id, title, tech_stack, status, recruitment_status, created_at, updated_at")
     .order("created_at", { ascending: false })
     .limit(limit);
 
   if (error || !data) {
-    console.warn("[public-projects] select 실패:", error?.message);
-    return [];
+    // 던져서 unstable_cache 가 빈 결과를 캐시하지 않게 함
+    throw new Error(`[public-projects] select 실패: ${error?.message ?? "no data"}`);
   }
 
   return (data as unknown as PublicProjectRow[]).map((row) => ({
@@ -62,17 +61,26 @@ async function loadPublicProjects(limit: number): Promise<PublicProjectSummary[]
     techStack: normalizeTechStackForCard(row.tech_stack),
     recruitmentState: inferProjectRecruitmentState(row.status, row.recruitment_status),
     recruitmentRoles: extractRecruitmentRoles(row.recruitment_status),
-    durationMonths: typeof row.duration_months === "number" ? row.duration_months : null,
+    durationMonths: null, // projects 테이블에 duration_months 컬럼 없음
     updatedAt: row.updated_at ?? row.created_at ?? null,
   }));
 }
 
 /** 60초 캐시. 새 프로젝트 등록 후 최대 1분 내 홈에 반영됩니다. */
-export const getPublicProjects = unstable_cache(
+const getPublicProjectsCached = unstable_cache(
   async (limit: number) => loadPublicProjects(limit),
   ["public-projects"],
   { revalidate: 60, tags: ["projects"] }
 );
+
+export async function getPublicProjects(limit: number): Promise<PublicProjectSummary[]> {
+  try {
+    return await getPublicProjectsCached(limit);
+  } catch (e) {
+    console.warn(e);
+    return [];
+  }
+}
 
 /** 홈 노출용: 모집 중/급구를 앞에 두고 최신순 */
 export function pickFeaturedProjects(

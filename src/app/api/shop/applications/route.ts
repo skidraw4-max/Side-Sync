@@ -35,7 +35,7 @@ export async function GET() {
   }
 
   const ids = (data ?? []).map((row: { id: string }) => row.id);
-  let sitesByApp: Record<
+  const sitesByApp: Record<
     string,
     { slug: string; status: string; preview_token: string | null; pending_preview_token: string | null }
   > = {};

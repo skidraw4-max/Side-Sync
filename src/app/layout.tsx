@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import "@fontsource/pretendard";
 import "./globals.css";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import Providers from "@/components/Providers";
+import ConsentManager from "@/components/ConsentManager";
+import { ADSENSE_NPA_INLINE_SCRIPT } from "@/lib/consent";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sidesync.io"),
@@ -48,6 +49,8 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <head>
+        {/* 동의 전에는 비맞춤 광고만 요청 (adsbygoogle.js 로드 전에 플래그 세팅) */}
+        <script dangerouslySetInnerHTML={{ __html: ADSENSE_NPA_INLINE_SCRIPT }} />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2237287742271246"
@@ -56,9 +59,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased font-sans">
         <Providers>{children}</Providers>
-        {process.env.NEXT_PUBLIC_GA_ID ? (
-          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
-        ) : null}
+        <ConsentManager gaId={process.env.NEXT_PUBLIC_GA_ID} />
       </body>
     </html>
   );

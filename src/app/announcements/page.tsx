@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { isPlatformAdmin } from "@/lib/auth/admin";
 import { formatRelativeTime } from "@/lib/relative-time";
 import { toast } from "sonner";
 
@@ -86,7 +87,6 @@ function AnnouncementArticle({
 }
 
 export default function AnnouncementsPage() {
-  const ADMIN_EMAIL = "skidraw4@gmail.com";
   const [rows, setRows] = useState<AnnouncementRow[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -103,7 +103,8 @@ export default function AnnouncementsPage() {
       const {
         data: { user },
       } = await supabase.auth.getUser();
-      setCanManage((user?.email ?? "").toLowerCase() === ADMIN_EMAIL);
+      // UI 노출용 판별 — 실제 권한은 /api/announcements 에서 서버가 검증
+      setCanManage(isPlatformAdmin(user));
 
       const response = await fetch("/api/announcements", { cache: "no-store" });
       const payload = await response.json();

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { createClient } from "@/lib/supabase/client";
+import { validateAvatarFile } from "@/lib/avatar-upload";
 
 const SUGGESTED_STACKS = ["Python", "Tailwind", "TypeScript", "Node.js"];
 const POPULAR_SKILLS = [
@@ -61,9 +62,15 @@ export default function OnboardingPage() {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file && file.type.startsWith("image/")) {
-      setAvatarFile(file);
-      setAvatarPreview(URL.createObjectURL(file));
+    if (file) {
+      const invalid = validateAvatarFile(file);
+      if (invalid) {
+        setError(invalid);
+      } else {
+        setError(null);
+        setAvatarFile(file);
+        setAvatarPreview(URL.createObjectURL(file));
+      }
     }
     e.target.value = "";
   };

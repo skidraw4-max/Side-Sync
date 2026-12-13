@@ -67,7 +67,7 @@ export default function TaskWikiLink({ projectId, task }: TaskWikiLinkProps) {
     void load();
   }, [load]);
 
-  const preview = useMemo(() => (wiki?.body ? previewTextFromBody(wiki.body) : ""), [wiki?.body]);
+  const preview = useMemo(() => (wiki?.body ? previewTextFromBody(wiki.body) : ""), [wiki]);
 
   const handleCreate = async () => {
     setCreating(true);

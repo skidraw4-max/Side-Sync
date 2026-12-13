@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { rateLimit, tooManyRequests } from "@/lib/api-guard";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sealShopSecret } from "@/lib/side-shop/credentials";
@@ -54,6 +55,10 @@ export async function POST(request: Request) {
   if (!user) {
     return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401 });
   }
+
+  // 사용자당 10분 윈도우 요청 제한 (남용·중복 클릭 방지)
+  const limited = rateLimit(`shop-submit:${user.id}`, 10, 10 * 60 * 1000);
+  if (!limited.ok) return tooManyRequests(limited.retryAfterSec);
 
   let body: SubmitBody;
   try {

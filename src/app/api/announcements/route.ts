@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-
-const ADMIN_EMAIL = "skidraw4@gmail.com";
+import { isPlatformAdmin } from "@/lib/auth/admin";
+import { badRequest, optionalString, readJsonObject, requiredString } from "@/lib/api-guard";
 
 export async function GET() {
   const supabase = await createClient();
@@ -41,28 +41,33 @@ export async function POST(req: Request) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user || user.email?.toLowerCase() !== ADMIN_EMAIL) {
+  if (!isPlatformAdmin(user) || !user) {
     return NextResponse.json({ error: "권한이 없습니다." }, { status: 403 });
   }
 
-  const body = (await req.json()) as {
-    title?: string;
-    content?: string;
-    category?: string;
-    pinned?: boolean;
-  };
+  const raw = await readJsonObject(req);
+  if (!raw) return badRequest("요청 본문이 올바르지 않습니다.");
 
-  if (!body.title?.trim() || !body.content?.trim()) {
-    return NextResponse.json({ error: "제목과 내용을 입력해주세요." }, { status: 400 });
+  let parsed: { title: string; content: string; category: string; pinned: boolean };
+  try {
+    parsed = {
+      title: requiredString(raw.title, "제목", 200),
+      content: requiredString(raw.content, "내용", 20000),
+      category: optionalString(raw.category, "카테고리", 40) || "general",
+      pinned: raw.pinned === true,
+    };
+  } catch (e) {
+    return badRequest(e instanceof Error ? e.message : "입력값이 올바르지 않습니다.");
   }
+  const body = parsed;
 
   let { data, error } = await (supabase as any)
     .from("announcements")
     .insert({
-      title: body.title.trim(),
-      content: body.content.trim(),
-      category: body.category?.trim() || "general",
-      pinned: !!body.pinned,
+      title: body.title,
+      content: body.content,
+      category: body.category,
+      pinned: body.pinned,
       author_id: user.id,
     })
     .select("id")
@@ -72,9 +77,9 @@ export async function POST(req: Request) {
     const fallbackInsertWithCategory = await (supabase as any)
       .from("announcements")
       .insert({
-        title: body.title.trim(),
-        content: body.content.trim(),
-        category: body.category?.trim() || "general",
+        title: body.title,
+        content: body.content,
+        category: body.category,
         author_id: user.id,
       })
       .select("id")
@@ -85,8 +90,8 @@ export async function POST(req: Request) {
       const fallbackInsertBare = await (supabase as any)
         .from("announcements")
         .insert({
-          title: body.title.trim(),
-          content: body.content.trim(),
+          title: body.title,
+          content: body.content,
           author_id: user.id,
         })
         .select("id")

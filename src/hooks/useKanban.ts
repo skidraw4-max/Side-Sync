@@ -49,6 +49,8 @@ export function useKanban({ projectId, initialTasks, teamMembers }: UseKanbanOpt
   const router = useRouter();
   const [tasks, setTasks] = useState<KanbanTaskWithAssignee[]>(initialTasks);
   const tasksRef = useRef(tasks);
+  // 렌더 중 최신 값을 ref에 동기화 (콜백에서 stale closure 방지)
+  // eslint-disable-next-line react-hooks/refs
   tasksRef.current = tasks;
 
   useEffect(() => {

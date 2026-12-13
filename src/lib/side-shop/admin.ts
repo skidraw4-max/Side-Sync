@@ -1,30 +1,10 @@
 import type { User } from "@supabase/supabase-js";
+import { DEFAULT_ADMIN_EMAILS, isPlatformAdmin } from "@/lib/auth/admin";
 
 /** 기본 운영자 (공지 관리와 동일 계정) */
-export const SIDE_SHOP_DEFAULT_ADMIN_EMAILS = ["skidraw4@gmail.com"] as const;
+export const SIDE_SHOP_DEFAULT_ADMIN_EMAILS = DEFAULT_ADMIN_EMAILS;
 
-/**
- * Side Shop 운영자 여부.
- * - app_metadata.role === side_shop_admin
- * - 또는 허용 이메일(코드·SIDE_SHOP_ADMIN_EMAILS env)
- */
+/** Side Shop 운영자 여부 — 플랫폼 운영자 기준과 동일 */
 export function isSideShopAdmin(user: User | null | undefined): boolean {
-  if (!user) return false;
-
-  const role = user.app_metadata?.role;
-  if (role === "side_shop_admin") return true;
-
-  const email = (user.email ?? "").toLowerCase().trim();
-  if (!email) return false;
-
-  if (SIDE_SHOP_DEFAULT_ADMIN_EMAILS.includes(email as (typeof SIDE_SHOP_DEFAULT_ADMIN_EMAILS)[number])) {
-    return true;
-  }
-
-  const fromEnv =
-    process.env.SIDE_SHOP_ADMIN_EMAILS?.split(",")
-      .map((s) => s.trim().toLowerCase())
-      .filter(Boolean) ?? [];
-
-  return fromEnv.includes(email);
+  return isPlatformAdmin(user);
 }
