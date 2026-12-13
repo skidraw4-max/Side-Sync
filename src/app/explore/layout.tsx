@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     description:
       "본업을 유지하면서 사이드 프로젝트를 찾고, 함께할 사람을 모집하는 공고를 한곳에서 둘러보세요.",
     url: "https://sidesync.io/explore",
+    images: [{ url: "/images/og-image.png" }],
     siteName: "Side-Sync",
     locale: "ko_KR",
   },

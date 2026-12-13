@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     url: "https://sidesync.io/about",
     siteName: "Side-Sync",
     locale: "ko_KR",
+    images: [{ url: "/images/og-image.png" }],
   },
 };
 
