@@ -87,8 +87,10 @@ Side Shop은 "쇼핑몰 전체 제작"이 아니라 **카페24 몰의 회사 홈
 | 서비스 | 상태 |
 |---|---|
 | Google Search Console | `sidesync.io` 도메인 속성에 `https://sidesync.io/sitemap.xml`(22페이지), `https://shop.sidesync.io/sitemap.xml`(4페이지) 제출 완료. shop 홈 색인 생성 요청 완료 |
-| 네이버 서치어드바이저 | 로그인 필요 (미완료) |
-| Bing Webmaster Tools | 로그인 필요 (미완료) |
+| 네이버 서치어드바이저 | `https://shop.sidesync.io` 등록·소유확인(HTML 태그) 완료, 사이트맵 제출 완료 |
+| Bing Webmaster Tools | `https://shop.sidesync.io/` 추가·소유확인(메타 태그) 완료, 사이트맵 제출 완료. 메인 `sidesync.io`는 미추가(확인 태그는 배포됨) |
+
+소유확인 메타 태그(`naver-site-verification`, `msvalidate.01`)는 `src/app/shop/layout.tsx`, `src/app/layout.tsx`에 있으며 **삭제하면 확인이 풀린다**.
 
 ## 4. 등록 전 점검 체크
 
