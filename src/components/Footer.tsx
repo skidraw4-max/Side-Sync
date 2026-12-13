@@ -5,6 +5,7 @@ import { COMPANY } from "@/lib/constants/company";
 
 const footerLinks = [
   { label: "회사소개", href: "/about" },
+  { label: "Side Shop", href: "https://shop.sidesync.io" },
   { label: "이용약관", href: "/terms" },
   { label: "개인정보처리방침", href: "/privacy" },
   { label: "고객지원", href: COMPANY.emailMailto },

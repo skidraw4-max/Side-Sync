@@ -17,7 +17,13 @@ export const metadata: Metadata = {
       "카페24 몰의 홈·소개 페이지를 템플릿 조합으로 제작합니다. 색·폰트·UI를 고르고 신청하세요.",
     siteName: "Side Shop",
     locale: "ko_KR",
-    images: [{ url: "https://sidesync.io/images/og-image.png" }],
+    // 이미지는 같은 폴더의 opengraph-image.tsx(파일 규칙)가 제공합니다.
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Side Shop | 카페24 쇼핑몰 홈·소개 제작",
+    description:
+      "카페24 몰의 홈·소개 페이지를 템플릿 조합으로 제작합니다. 색·폰트·UI를 고르고 신청하세요.",
   },
 };
 

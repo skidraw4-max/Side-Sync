@@ -5,6 +5,21 @@ import {
   SHOP_FONT_PRESETS,
   SHOP_UI_PRESETS,
 } from "@/lib/side-shop/presets";
+import { SIDE_SHOP_ORIGIN, SIDE_SYNC_ORIGIN } from "@/lib/side-shop/constants";
+
+/** 구조화 데이터 — 실제 제공하는 내용만 (가격·평점 등 미확인 정보는 넣지 않음) */
+const SHOP_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Side Shop",
+  serviceType: "카페24 쇼핑몰 회사 홈·소개 페이지 제작",
+  description:
+    "카페24 몰의 홈·소개 페이지를 색상·폰트·UI 조합으로 제작합니다. 디자인 편집용 계정을 전달하면 운영팀이 직접 반영합니다.",
+  url: SIDE_SHOP_ORIGIN,
+  areaServed: "KR",
+  inLanguage: "ko-KR",
+  provider: { "@type": "Organization", name: "Side-Sync", url: SIDE_SYNC_ORIGIN },
+};
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -37,6 +52,10 @@ const STEPS = [
 export default function ShopHomePage() {
   return (
     <div className="bg-[#0F1A2A]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(SHOP_JSON_LD) }}
+      />
       <section className="px-4 pt-8 md:px-6 md:pt-10 lg:px-8">
         <div className="mx-auto max-w-[1200px]">
           <div className="rounded-2xl border border-[#2E425C] bg-[#14263D] px-5 py-8 sm:px-8 sm:py-10">
