@@ -19,9 +19,10 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     // 이미지는 같은 폴더의 opengraph-image.tsx(파일 규칙)가 제공합니다.
   },
-  // 네이버 서치어드바이저 소유확인 (shop.sidesync.io)
+  // 네이버 서치어드바이저 · Bing Webmaster 소유확인 (shop.sidesync.io)
   other: {
     "naver-site-verification": "901ee2b7fb37e3da9b916ba66565c91a29b609a1",
+    "msvalidate.01": "CF9A45A41DDCFEE337C0D9EF8AAEBC6C",
   },
   twitter: {
     card: "summary_large_image",

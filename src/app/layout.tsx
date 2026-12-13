@@ -7,6 +7,8 @@ import { ADSENSE_NPA_INLINE_SCRIPT } from "@/lib/consent";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sidesync.io"),
+  // Bing Webmaster Tools 소유확인 (shop 레이아웃은 other 로 별도 지정)
+  verification: { other: { "msvalidate.01": "CF9A45A41DDCFEE337C0D9EF8AAEBC6C" } },
   title: {
     default: "Side-Sync | 사이드 프로젝트 탐색·팀 빌딩·링크드인 활동 확인서",
     template: "%s | Side-Sync",
