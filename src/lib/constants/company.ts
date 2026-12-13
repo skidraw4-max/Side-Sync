@@ -4,7 +4,7 @@
  */
 
 const BUSINESS_REGISTRATION_DIGITS = "2385201108";
-const EMAIL = "skidraw4@gmail.com";
+const EMAIL = "help@aisleshub.com";
 
 export const COMPANY = {
   /** 서비스 표시명 */

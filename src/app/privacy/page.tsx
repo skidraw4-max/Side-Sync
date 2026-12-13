@@ -142,7 +142,7 @@ export default function PrivacyPage() {
       <LegalSectionCard id="privacy-5" title="6. 개인정보 보호책임자" icon={UserCircle}>
         <p>
           성명: <strong>함종두</strong> / 이메일:{" "}
-          <a href="mailto:skidraw4@gmail.com">skidraw4@gmail.com</a>
+          <a href="mailto:help@aisleshub.com">help@aisleshub.com</a>
         </p>
         <div className="not-prose mt-4 flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/50 p-4">
           <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#356AE6]" aria-hidden />
@@ -171,8 +171,8 @@ export default function PrivacyPage() {
         <div className="rounded-2xl border border-[#2E425C]/80 bg-[#1A2B42] p-8 text-center shadow-sm">
           <p className="text-slate-400">
             개인정보 처리방침에 관한 문의:{" "}
-            <a href="mailto:skidraw4@gmail.com" className="font-medium text-[#356AE6] hover:underline">
-              skidraw4@gmail.com
+            <a href="mailto:help@aisleshub.com" className="font-medium text-[#356AE6] hover:underline">
+              help@aisleshub.com
             </a>
           </p>
         </div>
