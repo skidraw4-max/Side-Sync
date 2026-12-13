@@ -34,7 +34,9 @@ export default async function ShopGeneratedSitePage({ params, searchParams }: Pa
   const db = admin ?? supabase;
   const { data: site } = await (db as any)
     .from("shop_sites")
-    .select("id, slug, status, preview_token, content, application_id, template_id")
+    .select(
+      "id, slug, status, preview_token, pending_preview_token, content, pending_content, application_id, template_id"
+    )
     .eq("slug", slug)
     .maybeSingle();
 
@@ -43,7 +45,10 @@ export default async function ShopGeneratedSitePage({ params, searchParams }: Pa
   const status = String(site.status) as "preview" | "published" | "archived";
   if (status === "archived") notFound();
 
-  let allowed = status === "published";
+  const pendingToken = site.pending_preview_token ? String(site.pending_preview_token) : "";
+  const showPending = Boolean(token && pendingToken && token === pendingToken && site.pending_content);
+
+  let allowed = status === "published" || showPending;
 
   if (!allowed && token && site.preview_token && token === String(site.preview_token)) {
     allowed = true;
@@ -82,8 +87,9 @@ export default async function ShopGeneratedSitePage({ params, searchParams }: Pa
     );
   }
 
-  const content = parseSiteContent(site.content);
+  const content = parseSiteContent(showPending ? site.pending_content : site.content);
   if (!content) notFound();
 
-  return <ShopSiteView content={content} status={status === "published" ? "published" : "preview"} />;
+  const viewStatus = showPending || status !== "published" ? "preview" : "published";
+  return <ShopSiteView content={content} status={viewStatus} />;
 }

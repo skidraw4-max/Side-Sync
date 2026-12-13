@@ -14,6 +14,8 @@ export interface GenerateSiteResult {
   slug: string;
   previewToken: string;
   previewPath: string;
+  /** 공개 페이지는 유지하고 수정본만 pending에 둔 경우 */
+  replacesPreviousLink: boolean;
 }
 
 /**
@@ -39,15 +41,39 @@ export async function generateShopSitePreview(
     .eq("application_id", application.id)
     .maybeSingle();
 
+  if (existing?.id && existing.status === "published") {
+    const { data, error } = await (db as any)
+      .from("shop_sites")
+      .update({
+        pending_content: content,
+        pending_preview_token: previewToken,
+        updated_at: now,
+      })
+      .eq("id", existing.id)
+      .select("id, slug")
+      .single();
+
+    if (error) throw new Error(error.message || "수정 미리보기 저장 실패");
+
+    return {
+      siteId: String(data.id),
+      slug: String(data.slug),
+      previewToken,
+      previewPath: `/shop/s/${data.slug}?token=${previewToken}`,
+      replacesPreviousLink: true,
+    };
+  }
+
   if (existing?.id) {
-    const keepPublished = existing.status === "published";
     const { data, error } = await (db as any)
       .from("shop_sites")
       .update({
         template_id: templateId,
-        status: keepPublished ? "published" : "preview",
+        status: "preview",
         preview_token: previewToken,
         content,
+        pending_content: null,
+        pending_preview_token: null,
         updated_at: now,
       })
       .eq("id", existing.id)
@@ -61,6 +87,7 @@ export async function generateShopSitePreview(
       slug: String(data.slug),
       previewToken,
       previewPath: `/shop/s/${data.slug}?token=${previewToken}`,
+      replacesPreviousLink: false,
     };
   }
 
@@ -86,5 +113,6 @@ export async function generateShopSitePreview(
     slug: String(data.slug),
     previewToken,
     previewPath: `/shop/s/${data.slug}?token=${previewToken}`,
+    replacesPreviousLink: false,
   };
 }

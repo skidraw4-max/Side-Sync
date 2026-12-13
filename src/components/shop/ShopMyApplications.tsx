@@ -7,6 +7,7 @@ interface SiteBrief {
   slug: string;
   status: string;
   preview_token: string | null;
+  pending_preview_token: string | null;
 }
 
 interface MyApplication {
@@ -135,6 +136,10 @@ export function ShopMyApplications() {
             : row.site.preview_token
               ? `/shop/s/${row.site.slug}?token=${row.site.preview_token}`
               : `/shop/s/${row.site.slug}`);
+        const draftHref =
+          row.site?.slug && row.site.pending_preview_token
+            ? `/shop/s/${row.site.slug}?token=${row.site.pending_preview_token}`
+            : null;
 
         return (
           <li
@@ -212,6 +217,14 @@ export function ShopMyApplications() {
             ) : null}
 
             <div className="mt-4 flex flex-wrap gap-2">
+              {draftHref ? (
+                <Link
+                  href={draftHref}
+                  className="inline-flex min-h-9 items-center justify-center rounded-xl bg-[#356AE6] px-3 text-xs font-semibold text-white hover:bg-[#2B5AD4]"
+                >
+                  수정 미리보기
+                </Link>
+              ) : null}
               {previewHref ? (
                 <Link
                   href={previewHref}

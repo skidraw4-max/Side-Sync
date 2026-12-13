@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { notifyShopEvent, saveShopMailResult } from "@/lib/side-shop/mail";
+import { deliverShopMail } from "@/lib/side-shop/mail";
 
 interface RevisionBody {
   id?: string;
@@ -74,13 +74,13 @@ export async function POST(request: Request) {
 
   if (updateError) return NextResponse.json({ error: updateError.message }, { status: 500 });
 
-  const mail = await notifyShopEvent({
+  await deliverShopMail(admin, id, {
     event: "revision_requested",
     brandName: data.brand_name ?? "",
     contactEmail: data.contact_email,
     note,
+    applicationId: id,
   });
-  await saveShopMailResult(admin, id, mail);
 
   return NextResponse.json({ data: { id, status: "needs_revision" } });
 }

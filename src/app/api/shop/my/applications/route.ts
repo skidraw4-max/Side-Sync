@@ -28,7 +28,12 @@ export async function GET() {
   const ids = (data ?? []).map((row: { id: string }) => row.id);
   const sitesByApp: Record<
     string,
-    { slug: string; status: string; preview_token: string | null }
+    {
+      slug: string;
+      status: string;
+      preview_token: string | null;
+      pending_preview_token: string | null;
+    }
   > = {};
 
   if (ids.length > 0) {
@@ -37,7 +42,7 @@ export async function GET() {
     const db = admin ?? supabase;
     const { data: sites } = await (db as any)
       .from("shop_sites")
-      .select("application_id, slug, status, preview_token")
+      .select("application_id, slug, status, preview_token, pending_preview_token")
       .in("application_id", ids);
 
     for (const s of sites ?? []) {
@@ -45,6 +50,7 @@ export async function GET() {
         slug: String(s.slug),
         status: String(s.status),
         preview_token: s.preview_token ? String(s.preview_token) : null,
+        pending_preview_token: s.pending_preview_token ? String(s.pending_preview_token) : null,
       };
     }
   }

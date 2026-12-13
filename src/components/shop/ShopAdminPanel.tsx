@@ -11,6 +11,7 @@ interface SiteBrief {
   slug: string;
   status: string;
   preview_token: string | null;
+  pending_preview_token: string | null;
 }
 
 interface ApplicationListItem {
@@ -37,6 +38,7 @@ interface ApplicationListItem {
   post_publish_revisions_used: number | null;
   revision_cycle_after_publish: boolean | null;
   last_mail_error: string | null;
+  last_mail_event: string | null;
   site: SiteBrief | null;
 }
 
@@ -96,7 +98,8 @@ export function ShopAdminPanel() {
       | "publish"
       | "discard_credential"
       | "save_checklist"
-      | "mark_applied",
+      | "mark_applied"
+      | "resend_mail",
     extra?: Record<string, unknown>
   ) {
     const note = (noteById[id] ?? "").trim();
@@ -178,12 +181,12 @@ export function ShopAdminPanel() {
         <ul className="space-y-3">
           {rows.map((row) => {
             const busy = busyId === row.id;
-            const previewHref =
-              row.site?.slug && row.site.preview_token
-                ? `/shop/s/${row.site.slug}?token=${row.site.preview_token}`
-                : row.site?.slug
-                  ? `/shop/s/${row.site.slug}`
-                  : null;
+            const previewToken = row.site?.pending_preview_token || row.site?.preview_token;
+            const previewHref = row.site?.slug
+              ? previewToken
+                ? `/shop/s/${row.site.slug}?token=${previewToken}`
+                : `/shop/s/${row.site.slug}`
+              : null;
             const used = row.post_publish_revisions_used ?? 0;
             const limit = row.post_publish_revision_limit ?? 1;
             const handoff = row.handoff_status ?? "pending";
@@ -267,13 +270,23 @@ export function ShopAdminPanel() {
                     {row.last_mail_error ? (
                       <p className="mt-2 text-xs text-amber-200/90">메일: {row.last_mail_error}</p>
                     ) : null}
+                    {row.last_mail_event ? (
+                      <button
+                        type="button"
+                        disabled={busy}
+                        className="mt-2 block text-xs font-semibold text-[#356AE6] hover:underline disabled:opacity-50"
+                        onClick={() => void runAction(row.id, "resend_mail")}
+                      >
+                        메일 다시 보내기
+                      </button>
+                    ) : null}
                   </div>
                   {previewHref ? (
                     <Link
                       href={previewHref}
                       className="text-xs font-semibold text-[#356AE6] hover:text-[#2B5AD4]"
                     >
-                      미리보기 →
+                      {row.site?.pending_preview_token ? "수정 미리보기 →" : "미리보기 →"}
                     </Link>
                   ) : null}
                 </div>

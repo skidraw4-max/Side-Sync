@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sealShopSecret } from "@/lib/side-shop/credentials";
-import { notifyShopEvent, saveShopMailResult } from "@/lib/side-shop/mail";
+import { deliverShopMail } from "@/lib/side-shop/mail";
 import {
   getColorPreset,
   isColorPresetId,
@@ -169,11 +169,12 @@ export async function POST(request: Request) {
 }
 
 async function notifySubmitted(id: string, fields: Record<string, unknown>) {
-  const mail = await notifyShopEvent({
+  const admin = createAdminClient();
+  if (!admin) return;
+  await deliverShopMail(admin, id, {
     event: "submitted",
     brandName: String(fields.brand_name ?? ""),
     contactEmail: fields.contact_email ? String(fields.contact_email) : null,
+    applicationId: id,
   });
-  const admin = createAdminClient();
-  if (admin) await saveShopMailResult(admin, id, mail);
 }

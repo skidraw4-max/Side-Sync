@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { notifyShopEvent, saveShopMailResult } from "@/lib/side-shop/mail";
+import { deliverShopMail } from "@/lib/side-shop/mail";
 
 interface ConfirmBody {
   id?: string;
@@ -74,12 +74,12 @@ export async function POST(request: Request) {
     });
   }
 
-  const mail = await notifyShopEvent({
+  await deliverShopMail(admin, id, {
     event: "handoff_confirmed",
     brandName: data.brand_name ?? "",
     contactEmail: data.contact_email,
+    applicationId: id,
   });
-  await saveShopMailResult(admin, id, mail);
 
   return NextResponse.json({ data: { id, handoff_status: "confirmed" } });
 }

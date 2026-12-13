@@ -632,6 +632,8 @@ export interface Database {
           post_publish_revisions_used: number;
           revision_cycle_after_publish: boolean;
           last_mail_error: string | null;
+          last_mail_event: string | null;
+          last_mail_payload: unknown;
           created_at: string;
           updated_at: string;
         };
@@ -684,6 +686,8 @@ export interface Database {
           post_publish_revisions_used?: number;
           revision_cycle_after_publish?: boolean;
           last_mail_error?: string | null;
+          last_mail_event?: string | null;
+          last_mail_payload?: unknown;
           created_at?: string;
           updated_at?: string;
         };
@@ -734,6 +738,8 @@ export interface Database {
           post_publish_revisions_used?: number;
           revision_cycle_after_publish?: boolean;
           last_mail_error?: string | null;
+          last_mail_event?: string | null;
+          last_mail_payload?: unknown;
           updated_at?: string;
         };
         Relationships: [];
@@ -746,7 +752,9 @@ export interface Database {
           template_id: string;
           status: string;
           preview_token: string | null;
+          pending_preview_token: string | null;
           content: unknown;
+          pending_content: unknown;
           published_at: string | null;
           created_at: string;
           updated_at: string;
@@ -758,7 +766,9 @@ export interface Database {
           template_id: string;
           status?: string;
           preview_token?: string | null;
+          pending_preview_token?: string | null;
           content?: unknown;
+          pending_content?: unknown;
           published_at?: string | null;
           created_at?: string;
           updated_at?: string;
@@ -768,7 +778,9 @@ export interface Database {
           template_id?: string;
           status?: string;
           preview_token?: string | null;
+          pending_preview_token?: string | null;
           content?: unknown;
+          pending_content?: unknown;
           published_at?: string | null;
           updated_at?: string;
         };

@@ -8,7 +8,7 @@ import {
   parseHandoffChecklist,
   type ShopHandoffChecklist,
 } from "@/lib/side-shop/handoff";
-import { notifyShopEvent, saveShopMailResult, type ShopMailEvent } from "@/lib/side-shop/mail";
+import { deliverShopMail, type ShopMailEvent, type ShopMailInput } from "@/lib/side-shop/mail";
 import { SIDE_SHOP_ORIGIN } from "@/lib/side-shop/constants";
 import type { ShopApplicationRow } from "@/lib/side-shop/site-content";
 
@@ -20,7 +20,8 @@ type AdminAction =
   | "publish"
   | "save_checklist"
   | "mark_applied"
-  | "discard_credential";
+  | "discard_credential"
+  | "resend_mail";
 
 interface PatchBody {
   action?: AdminAction;
@@ -75,7 +76,8 @@ export async function PATCH(
     action !== "publish" &&
     action !== "save_checklist" &&
     action !== "mark_applied" &&
-    action !== "discard_credential"
+    action !== "discard_credential" &&
+    action !== "resend_mail"
   ) {
     return NextResponse.json({ error: "지원하지 않는 action입니다." }, { status: 400 });
   }
@@ -106,6 +108,29 @@ export async function PATCH(
 
   const application = appData as ShopApplicationRow;
   const now = new Date().toISOString();
+
+  if (action === "resend_mail") {
+    const event = application.last_mail_event as ShopMailEvent | null;
+    if (!event) {
+      return NextResponse.json({ error: "다시 보낼 메일이 없습니다." }, { status: 400 });
+    }
+    const stored =
+      application.last_mail_payload && typeof application.last_mail_payload === "object"
+        ? (application.last_mail_payload as Partial<ShopMailInput>)
+        : {};
+    await deliverShopMail(admin, id, {
+      event,
+      brandName: stored.brandName || application.brand_name || "",
+      contactEmail: stored.contactEmail ?? application.contact_email,
+      note: stored.note ?? application.revision_note,
+      previewUrl: stored.previewUrl ?? null,
+      publicUrl: stored.publicUrl ?? null,
+      storeUrl: stored.storeUrl ?? application.cafe24_store_url,
+      applicationId: id,
+      replacesPreviousLink: stored.replacesPreviousLink === true,
+    });
+    return NextResponse.json({ data: { id, resent: event } });
+  }
 
   if (action === "save_checklist" || action === "mark_applied") {
     const checklist = parseHandoffChecklist({
@@ -144,13 +169,13 @@ export async function PATCH(
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
     if (!alreadyApplied) {
-      const mail = await notifyShopEvent({
+      await deliverShopMail(admin, id, {
         event: "handoff_applied",
         brandName: application.brand_name ?? "",
         contactEmail: application.contact_email,
         storeUrl: application.cafe24_store_url,
+        applicationId: id,
       });
-      await saveShopMailResult(admin, id, mail);
     }
     return NextResponse.json({ data: { id, handoff_status: "applied" } });
   }
@@ -262,7 +287,10 @@ export async function PATCH(
       }
 
       const previewUrl = `${SIDE_SHOP_ORIGIN}/s/${site.slug}?token=${site.previewToken}`;
-      await mailCustomer(admin, id, application, "preview_ready", null, previewUrl);
+      await mailCustomer(admin, id, application, "preview_ready", null, {
+        previewUrl,
+        replacesPreviousLink: site.replacesPreviousLink,
+      });
       return NextResponse.json({
         data: {
           id,
@@ -287,7 +315,7 @@ export async function PATCH(
   // publish
   const { data: siteRow } = await (admin as any)
     .from("shop_sites")
-    .select("id, status, published_at")
+    .select("id, slug, status, published_at, pending_content")
     .eq("application_id", id)
     .maybeSingle();
 
@@ -299,13 +327,19 @@ export async function PATCH(
   }
 
   const publishedAt = now;
+  const siteUpdate: Record<string, unknown> = {
+    status: "published",
+    published_at: siteRow.published_at ?? publishedAt,
+    updated_at: publishedAt,
+  };
+  if (siteRow.pending_content) {
+    siteUpdate.content = siteRow.pending_content;
+    siteUpdate.pending_content = null;
+    siteUpdate.pending_preview_token = null;
+  }
   const { error: siteErr } = await (admin as any)
     .from("shop_sites")
-    .update({
-      status: "published",
-      published_at: siteRow.published_at ?? publishedAt,
-      updated_at: publishedAt,
-    })
+    .update(siteUpdate)
     .eq("id", siteRow.id);
 
   if (siteErr) {
@@ -329,6 +363,9 @@ export async function PATCH(
     return NextResponse.json({ error: appErr.message }, { status: 500 });
   }
 
+  const publicUrl = `${SIDE_SHOP_ORIGIN}/s/${siteRow.slug}`;
+  await mailCustomer(admin, id, application, "published", null, { publicUrl });
+
   return NextResponse.json({ data: { id, status: "published" } });
 }
 
@@ -338,17 +375,17 @@ async function mailCustomer(
   application: ShopApplicationRow,
   event: ShopMailEvent,
   note: string | null,
-  previewUrl?: string
+  extra?: Pick<ShopMailInput, "previewUrl" | "publicUrl" | "replacesPreviousLink">
 ) {
-  const mail = await notifyShopEvent({
+  await deliverShopMail(admin, id, {
     event,
     brandName: application.brand_name ?? "",
     contactEmail: application.contact_email,
     note,
-    previewUrl,
     storeUrl: application.cafe24_store_url,
+    applicationId: id,
+    ...extra,
   });
-  await saveShopMailResult(admin, id, mail);
 }
 
 /** GET — 운영자: 신청 상세 */
