@@ -19,6 +19,10 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     // 이미지는 같은 폴더의 opengraph-image.tsx(파일 규칙)가 제공합니다.
   },
+  // 네이버 서치어드바이저 소유확인 (shop.sidesync.io)
+  other: {
+    "naver-site-verification": "901ee2b7fb37e3da9b916ba66565c91a29b609a1",
+  },
   twitter: {
     card: "summary_large_image",
     title: "Side Shop | 카페24 쇼핑몰 홈·소개 제작",
