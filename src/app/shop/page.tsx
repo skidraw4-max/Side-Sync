@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   SHOP_COLOR_PRESETS,
   SHOP_FONT_PRESETS,
   SHOP_UI_PRESETS,
 } from "@/lib/side-shop/presets";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const STEPS = [
   {

@@ -1,23 +1,14 @@
-"use client";
-
 import Link from "next/link";
-import { useMemo } from "react";
 import LandingProjectCard from "@/components/landing/LandingProjectCard";
-import { useProjects, type ProjectWithId } from "@/hooks/useProjects";
-import { DEMO_PROJECTS } from "@/lib/demo-projects";
+import { getPublicProjects, pickFeaturedProjects } from "@/lib/server/public-projects";
 
-const DEMO_IDS = new Set(DEMO_PROJECTS.map((p) => p.id));
-
-function isSampleProject(project: ProjectWithId): boolean {
-  return !!project.id && (DEMO_IDS.has(project.id) || project.id.startsWith("fallback-"));
-}
-
-/** 10초 발견 — Hero 직후, 실데이터 프로젝트 카드 */
-export default function LandingFeaturedProjects() {
-  const { data, isLoading, isError } = useProjects("");
-  const projects = useMemo(() => {
-    return (data ?? []).filter((p) => !isSampleProject(p)).slice(0, 4);
-  }, [data]);
+/**
+ * 10초 발견 — Hero 직후, 실데이터 프로젝트 카드.
+ * 서버에서 렌더링(60초 캐시)하므로 첫 HTML에 카드가 포함되고 크롤러·LCP에 유리합니다.
+ */
+export default async function LandingFeaturedProjects() {
+  const all = await getPublicProjects(24);
+  const projects = pickFeaturedProjects(all, 4);
 
   return (
     <section
@@ -45,21 +36,7 @@ export default function LandingFeaturedProjects() {
           </Link>
         </div>
 
-        {isLoading && (
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {[1, 2].map((i) => (
-              <div key={i} className="h-32 animate-pulse rounded-xl bg-[#1A2B42]" />
-            ))}
-          </div>
-        )}
-
-        {isError && (
-          <p className="mt-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
-            프로젝트를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.
-          </p>
-        )}
-
-        {!isLoading && !isError && projects.length === 0 && (
+        {projects.length === 0 ? (
           <div className="mt-4 rounded-xl border border-dashed border-[#2E425C] bg-[#1A2B42] px-5 py-8 text-center">
             <p className="text-sm font-semibold text-[#F3F5F8]">아직 모집 중인 프로젝트가 없어요</p>
             <p className="mt-1.5 text-sm text-slate-500">
@@ -72,9 +49,7 @@ export default function LandingFeaturedProjects() {
               프로젝트 등록
             </Link>
           </div>
-        )}
-
-        {!isLoading && !isError && projects.length > 0 && (
+        ) : (
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {projects.map((project) => (
               <LandingProjectCard

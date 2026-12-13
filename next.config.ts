@@ -1,17 +1,30 @@
 import type { NextConfig } from "next";
 
+const SECURITY_HEADERS = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), payment=()",
+  },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains",
+  },
+];
+
 const nextConfig: NextConfig = {
-  // 로컬에서 히어로 등 public 이미지 교체 후에도 /_next/image 캐시로 옛 이미지가
-  // 보이는 것을 줄이기 위해 최소 TTL을 0으로 둡니다. (배포 시 필요하면 60 등으로 올리세요.)
   images: {
-    minimumCacheTTL: 0,
+    // 최적화된 이미지를 1시간 캐시 (이전 0 → 재방문·CDN 캐시 불가)
+    minimumCacheTTL: 3600,
   },
   async headers() {
-    // Vercel/Next 배포 중 청크(manifest) 불일치로 발생하는 ChunkLoadError를 완화하기 위해
-    // /_next/static/ 리소스 캐시를 강하게 낮춥니다.
-    // (기본값이 immutable로 길게 캐시되는 경우가 있어 배포 직후 사용자 브라우저가
-    // 이전 청크 파일명을 요청할 수 있습니다.)
     return [
+      {
+        source: "/(.*)",
+        headers: SECURITY_HEADERS,
+      },
       {
         source: "/ads.txt",
         headers: [
@@ -21,15 +34,7 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      {
-        source: "/_next/static/(.*)",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=0, must-revalidate",
-          },
-        ],
-      },
+      // /_next/static 은 해시 파일명이므로 Next 기본값(immutable 장기 캐시)을 그대로 사용합니다.
     ];
   },
 };

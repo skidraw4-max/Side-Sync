@@ -5,6 +5,9 @@ import Footer from "@/components/Footer";
 import AdBanner from "@/components/AdBanner";
 import { ADSENSE_CLIENT_ID, ADSENSE_SLOTS } from "@/lib/ads-config";
 
+/** 정적 생성 + 60초마다 갱신(ISR). 모집 중 프로젝트 카드는 서버에서 렌더링됩니다. */
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: {
     absolute: "Side-Sync | 본업은 그대로, 새로운 가능성은 함께",

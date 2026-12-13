@@ -3,7 +3,6 @@ import "@fontsource/pretendard";
 import "./globals.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Providers from "@/components/Providers";
-import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sidesync.io"),
@@ -26,31 +25,26 @@ export const metadata: Metadata = {
     "링크드인 증명서",
     "활동 확인서",
   ],
-  /** apex 도메인을 대표 URL로 고정 (www·미러 URL과의 혼선 방지) */
-  alternates: {
-    canonical: "https://sidesync.io",
-  },
+  // canonical·og:url은 페이지별로 지정합니다. (루트에 두면 모든 하위 페이지가 홈을 canonical로 상속)
   openGraph: {
     title: "Side-Sync | 사이드 프로젝트 탐색·팀 빌딩·링크드인 활동 확인서",
     description:
       "프로젝트 탐색, 팀 빌딩, 워크스페이스 협업, 링크드인 연동 활동 확인서까지 한곳에서.",
-    url: "https://sidesync.io",
     siteName: "Side-Sync",
     locale: "ko_KR",
     images: [{ url: "/images/og-image.png" }],
   },
 };
 
-export default async function RootLayout({
+/**
+ * 루트 레이아웃은 쿠키·세션을 읽지 않습니다. (읽으면 모든 페이지가 동적 렌더링이 되어 캐시 불가)
+ * 로그인 상태는 클라이언트(Header 등)에서 supabase.auth로 확인합니다.
+ */
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const supabase = await createClient();
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
-
   return (
     <html lang="ko">
       <head>
@@ -61,7 +55,7 @@ export default async function RootLayout({
         />
       </head>
       <body className="antialiased font-sans">
-        <Providers initialSession={session}>{children}</Providers>
+        <Providers>{children}</Providers>
         {process.env.NEXT_PUBLIC_GA_ID ? (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
         ) : null}

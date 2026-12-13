@@ -26,7 +26,7 @@ export const COMPANY = {
   email: EMAIL,
   emailMailto: `mailto:${EMAIL}`,
   /** 공정거래위원회 사업자정보 확인 */
-  businessInfoUrl: `https://www.ftc.go.kr.kr/bizCommPop.do?wrkr_no=${BUSINESS_REGISTRATION_DIGITS}`,
+  businessInfoUrl: `https://www.ftc.go.kr/bizCommPop.do?wrkr_no=${BUSINESS_REGISTRATION_DIGITS}`,
   /** 푸터·About 한 줄 소개 */
   tagline:
     "Side-Sync는 아일 스튜디오(Aisle Studio)가 운영하는 사이드 프로젝트 수주·팀 빌딩·협업 플랫폼입니다.",

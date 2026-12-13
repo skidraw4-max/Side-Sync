@@ -13,7 +13,7 @@ export default function Providers({
   initialSession,
 }: {
   children: React.ReactNode;
-  initialSession: Session | null;
+  initialSession?: Session | null;
 }) {
   const [queryClient] = useState(
     () =>

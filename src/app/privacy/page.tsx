@@ -14,6 +14,7 @@ import {
 
 export const metadata: Metadata = {
   title: "개인정보 처리방침",
+  alternates: { canonical: "/privacy" },
   description:
     "Side-Sync 개인정보 처리방침: 수집 항목, 이용 목적, 보유 기간, Google AdSense·쿠키, 제3자 제공 및 문의처를 안내합니다.",
 };

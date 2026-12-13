@@ -12,6 +12,7 @@ import {
 
 export const metadata: Metadata = {
   title: "이용약관",
+  alternates: { canonical: "/terms" },
   description:
     "Side-Sync 이용약관: 서비스 내용, 회원 의무, 게시물·저작권, 면책, 팀 빌딩·워크스페이스 이용에 관한 기본 규정을 정합니다.",
 };

@@ -3,14 +3,21 @@ import Link from "next/link";
 import { SIDE_SHOP_ORIGIN, SIDE_SYNC_ORIGIN } from "@/lib/side-shop/constants";
 
 export const metadata: Metadata = {
+  // 캐노니컬은 shop 서브도메인 기준. 페이지별 alternates.canonical(상대 경로)이 이 base로 해석됩니다.
+  metadataBase: new URL(SIDE_SHOP_ORIGIN),
   title: {
     default: "Side Shop | 카페24 쇼핑몰 홈·소개 제작",
     template: "%s | Side Shop",
   },
   description:
     "회사 홈페이지 템플릿 제작을 신청하세요. 카페24는 직접 준비하고, 디자인 편집 계정을 전달하면 운영팀이 수동 반영합니다.",
-  alternates: {
-    canonical: SIDE_SHOP_ORIGIN,
+  openGraph: {
+    title: "Side Shop | 카페24 쇼핑몰 홈·소개 제작",
+    description:
+      "카페24 몰의 홈·소개 페이지를 템플릿 조합으로 제작합니다. 색·폰트·UI를 고르고 신청하세요.",
+    siteName: "Side Shop",
+    locale: "ko_KR",
+    images: [{ url: "https://sidesync.io/images/og-image.png" }],
   },
 };
 

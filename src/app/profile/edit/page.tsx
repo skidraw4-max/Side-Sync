@@ -111,9 +111,6 @@ export default function ProfileEditPage() {
       let avatarUrl: string | null = null;
 
       if (avatarFile) {
-        // avatars 버킷이 없으면 생성 (서버 API 호출)
-        await fetch("/api/storage/ensure-bucket", { method: "POST" });
-
         const ext = avatarFile.name.split(".").pop() || "jpg";
         const path = `${user.id}/avatar.${ext}`;
         const { error: uploadError } = await supabase.storage

@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import WorkspaceResponsiveShell from "@/components/WorkspaceResponsiveShell";
+
+/** 팀 전용 영역 — 색인 제외, 상위 프로젝트 canonical 상속 해제 */
+export const metadata: Metadata = {
+  alternates: { canonical: null },
+  robots: { index: false, follow: false },
+};
 
 interface WorkspaceLayoutProps {
   children: React.ReactNode;

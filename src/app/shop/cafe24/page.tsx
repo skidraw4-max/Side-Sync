@@ -3,6 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "카페24 준비 가이드",
+  alternates: { canonical: "/cafe24" },
   description:
     "Side Shop 신청 전 카페24 몰 개설과 디자인 편집 계정 준비 체크리스트입니다.",
 };

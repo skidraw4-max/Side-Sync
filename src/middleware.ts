@@ -120,9 +120,11 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // 인증 쿠키가 없는 방문자(크롤러 포함)는 Supabase 네트워크 호출을 생략해 TTFB를 줄입니다.
+  const hasAuthCookie = request.cookies
+    .getAll()
+    .some((c) => c.name.startsWith("sb-") && c.name.includes("-auth-token"));
+  const user = hasAuthCookie ? (await supabase.auth.getUser()).data.user : null;
   const siteOrigin = getPublicSiteOriginFromRequest(request);
 
   // Side Shop 공개 경로 — 세션 갱신만 하고 인증 가드는 제외
@@ -203,6 +205,7 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     // ads.txt는 AdSense·IAB 검증용 정적 파일 — Supabase 세션 처리를 거치지 않게 함
-    "/((?!_next/static|_next/image|favicon.ico|ads\\.txt$|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    // robots.txt·sitemap.xml은 호스트(메인/shop)별로 라우트에서 직접 응답
+    "/((?!_next/static|_next/image|favicon.ico|ads\\.txt$|robots\\.txt$|sitemap\\.xml$|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

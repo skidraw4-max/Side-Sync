@@ -21,6 +21,7 @@ export async function generateMetadata({
       title: demo.title,
       description:
         demo.description.length > 155 ? `${demo.description.slice(0, 152)}…` : demo.description,
+      alternates: { canonical: `/projects/${id}` },
     };
   }
   const supabase = await createClient();
@@ -38,7 +39,13 @@ export async function generateMetadata({
         ? `${raw.slice(0, 152)}…`
         : raw
       : `${title} 모집 상세·지원 방법. Side-Sync에서 사이드 프로젝트 팀원을 만나 보세요.`;
-  return { title, description };
+  return {
+    title,
+    description,
+    alternates: { canonical: `/projects/${id}` },
+    // 존재하지 않는 프로젝트는 색인하지 않음
+    ...(p ? {} : { robots: { index: false, follow: false } }),
+  };
 }
 
 export default async function ProjectIdLayout({ children, params }: ProjectIdLayoutProps) {

@@ -10,6 +10,7 @@ import AboutOperator from "@/components/about/AboutOperator";
 
 export const metadata: Metadata = {
   title: "소개",
+  alternates: { canonical: "/about" },
   description:
     "Side-Sync는 아일 스튜디오(Aisle Studio)가 운영하는 사이드 프로젝트 수주·팀 빌딩·협업 플랫폼입니다. 서비스와 운영사 정보를 안내합니다.",
   openGraph: {

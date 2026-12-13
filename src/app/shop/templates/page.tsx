@@ -3,6 +3,7 @@ import { ShopTemplatesClient } from "@/components/shop/ShopTemplatesClient";
 
 export const metadata: Metadata = {
   title: "템플릿 조합",
+  alternates: { canonical: "/templates" },
   description: "색상·폰트·UI를 골라 회사 홈 컨셉을 미리 확인하세요.",
 };
 

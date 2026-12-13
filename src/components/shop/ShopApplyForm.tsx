@@ -208,10 +208,6 @@ export function ShopApplyForm({
     let logo_path = existingLogo;
     let hero_image_paths = [...existingHeroes];
 
-    if (logoFile || heroFiles.length > 0) {
-      await fetch("/api/storage/ensure-shop-bucket", { method: "POST" });
-    }
-
     if (logoFile) {
       if (!isAllowedShopImage(logoFile)) {
         throw new Error("로고는 5MB 이하 PNG/JPEG/WebP/SVG만 가능합니다.");

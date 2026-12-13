@@ -5,6 +5,7 @@ import NotificationsCenter from "@/components/NotificationsCenter";
 
 export const metadata: Metadata = {
   title: "알림",
+  robots: { index: false, follow: false },
   description:
     "Side-Sync 알림 센터에서 지원 결과, 팀 초대, AI 기반 프로젝트 추천 등을 한곳에서 확인하세요.",
 };

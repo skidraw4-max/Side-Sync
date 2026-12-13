@@ -4,6 +4,7 @@ import { ShopApplyForm } from "@/components/shop/ShopApplyForm";
 
 export const metadata: Metadata = {
   title: "제작 신청",
+  alternates: { canonical: "/apply" },
   description: "색·폰트·UI 조합과 회사 정보로 Side Shop 회사 홈 제작을 신청합니다.",
 };
 
