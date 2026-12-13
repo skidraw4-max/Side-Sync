@@ -3,6 +3,13 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isSideShopAdmin } from "@/lib/side-shop/admin";
 import { generateShopSitePreview } from "@/lib/side-shop/generate-site";
+import {
+  isHandoffChecklistComplete,
+  parseHandoffChecklist,
+  type ShopHandoffChecklist,
+} from "@/lib/side-shop/handoff";
+import { notifyShopEvent, saveShopMailResult, type ShopMailEvent } from "@/lib/side-shop/mail";
+import { SIDE_SHOP_ORIGIN } from "@/lib/side-shop/constants";
 import type { ShopApplicationRow } from "@/lib/side-shop/site-content";
 
 type AdminAction =
@@ -10,12 +17,16 @@ type AdminAction =
   | "approve"
   | "needs_revision"
   | "reject"
-  | "publish";
+  | "publish"
+  | "save_checklist"
+  | "mark_applied"
+  | "discard_credential";
 
 interface PatchBody {
   action?: AdminAction;
   admin_note?: string;
   revision_note?: string;
+  checklist?: Partial<ShopHandoffChecklist>;
 }
 
 /**
@@ -61,7 +72,10 @@ export async function PATCH(
     action !== "approve" &&
     action !== "needs_revision" &&
     action !== "reject" &&
-    action !== "publish"
+    action !== "publish" &&
+    action !== "save_checklist" &&
+    action !== "mark_applied" &&
+    action !== "discard_credential"
   ) {
     return NextResponse.json({ error: "지원하지 않는 action입니다." }, { status: 400 });
   }
@@ -93,6 +107,68 @@ export async function PATCH(
   const application = appData as ShopApplicationRow;
   const now = new Date().toISOString();
 
+  if (action === "save_checklist" || action === "mark_applied") {
+    const checklist = parseHandoffChecklist({
+      ...parseHandoffChecklist(application.handoff_checklist),
+      ...body.checklist,
+    });
+    if (action === "save_checklist") {
+      const { error } = await (admin as any)
+        .from("shop_applications")
+        .update({ handoff_checklist: checklist, updated_at: now })
+        .eq("id", id);
+      if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+      return NextResponse.json({ data: { id, handoff_checklist: checklist } });
+    }
+
+    if (!isHandoffChecklistComplete(checklist)) {
+      return NextResponse.json(
+        { error: "로그인, 메인 교체, 로고·색 확인을 모두 체크해 주세요." },
+        { status: 400 }
+      );
+    }
+    if (application.handoff_status === "confirmed") {
+      return NextResponse.json({ error: "고객이 이미 반영을 확인했습니다." }, { status: 400 });
+    }
+
+    const alreadyApplied = application.handoff_status === "applied";
+    const { error } = await (admin as any)
+      .from("shop_applications")
+      .update({
+        handoff_status: "applied",
+        handoff_checklist: checklist,
+        cafe24_applied_at: application.cafe24_applied_at ?? now,
+        updated_at: now,
+      })
+      .eq("id", id);
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+    if (!alreadyApplied) {
+      const mail = await notifyShopEvent({
+        event: "handoff_applied",
+        brandName: application.brand_name ?? "",
+        contactEmail: application.contact_email,
+        storeUrl: application.cafe24_store_url,
+      });
+      await saveShopMailResult(admin, id, mail);
+    }
+    return NextResponse.json({ data: { id, handoff_status: "applied" } });
+  }
+
+  if (action === "discard_credential") {
+    const { error } = await (admin as any)
+      .from("shop_applications")
+      .update({ cafe24_design_login_password: null, updated_at: now })
+      .eq("id", id);
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    await (admin as any).from("shop_credential_access_log").insert({
+      application_id: id,
+      admin_user_id: user.id,
+      action: "discard",
+    });
+    return NextResponse.json({ data: { id, credential_discarded: true } });
+  }
+
   if (action === "in_review") {
     const { error } = await (admin as any)
       .from("shop_applications")
@@ -108,17 +184,21 @@ export async function PATCH(
   }
 
   if (action === "needs_revision") {
+    const afterPublish =
+      application.status === "published" || application.revision_cycle_after_publish === true;
     const { error } = await (admin as any)
       .from("shop_applications")
       .update({
         status: "needs_revision",
         revision_note: revisionNote,
         admin_note: adminNote || application.admin_note,
+        revision_cycle_after_publish: afterPublish,
         updated_at: now,
       })
       .eq("id", id);
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    await mailCustomer(admin, id, application, "needs_revision", revisionNote);
     return NextResponse.json({ data: { id, status: "needs_revision" } });
   }
 
@@ -135,6 +215,7 @@ export async function PATCH(
       .eq("id", id);
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    await mailCustomer(admin, id, application, "rejected", note);
     return NextResponse.json({ data: { id, status: "rejected" } });
   }
 
@@ -180,6 +261,8 @@ export async function PATCH(
         return NextResponse.json({ error: readyError.message }, { status: 500 });
       }
 
+      const previewUrl = `${SIDE_SHOP_ORIGIN}/s/${site.slug}?token=${site.previewToken}`;
+      await mailCustomer(admin, id, application, "preview_ready", null, previewUrl);
       return NextResponse.json({
         data: {
           id,
@@ -204,7 +287,7 @@ export async function PATCH(
   // publish
   const { data: siteRow } = await (admin as any)
     .from("shop_sites")
-    .select("id, status")
+    .select("id, status, published_at")
     .eq("application_id", id)
     .maybeSingle();
 
@@ -220,7 +303,7 @@ export async function PATCH(
     .from("shop_sites")
     .update({
       status: "published",
-      published_at: publishedAt,
+      published_at: siteRow.published_at ?? publishedAt,
       updated_at: publishedAt,
     })
     .eq("id", siteRow.id);
@@ -229,11 +312,15 @@ export async function PATCH(
     return NextResponse.json({ error: siteErr.message }, { status: 500 });
   }
 
+  const cycle = application.revision_cycle_after_publish === true;
+  const used = Number(application.post_publish_revisions_used ?? 0);
   const { error: appErr } = await (admin as any)
     .from("shop_applications")
     .update({
       status: "published",
-      published_at: publishedAt,
+      published_at: application.published_at ?? publishedAt,
+      post_publish_revisions_used: cycle ? used + 1 : used,
+      revision_cycle_after_publish: false,
       updated_at: publishedAt,
     })
     .eq("id", id);
@@ -243,6 +330,25 @@ export async function PATCH(
   }
 
   return NextResponse.json({ data: { id, status: "published" } });
+}
+
+async function mailCustomer(
+  admin: NonNullable<ReturnType<typeof createAdminClient>>,
+  id: string,
+  application: ShopApplicationRow,
+  event: ShopMailEvent,
+  note: string | null,
+  previewUrl?: string
+) {
+  const mail = await notifyShopEvent({
+    event,
+    brandName: application.brand_name ?? "",
+    contactEmail: application.contact_email,
+    note,
+    previewUrl,
+    storeUrl: application.cafe24_store_url,
+  });
+  await saveShopMailResult(admin, id, mail);
 }
 
 /** GET — 운영자: 신청 상세 */
@@ -277,11 +383,18 @@ export async function GET(
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   if (!data) return NextResponse.json({ error: "신청을 찾을 수 없습니다." }, { status: 404 });
 
+  const { cafe24_design_login_password: sealed, ...rest } = data as ShopApplicationRow;
   const { data: site } = await (admin as any)
     .from("shop_sites")
     .select("id, slug, status, preview_token, published_at, updated_at")
     .eq("application_id", id)
     .maybeSingle();
 
-  return NextResponse.json({ data: { ...data, site: site ?? null } });
+  return NextResponse.json({
+    data: {
+      ...rest,
+      has_design_password: Boolean(sealed),
+      site: site ?? null,
+    },
+  });
 }

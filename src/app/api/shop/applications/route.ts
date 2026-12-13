@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isSideShopAdmin } from "@/lib/side-shop/admin";
-import { openShopSecret } from "@/lib/side-shop/credentials";
 
 /** GET — 운영자: 전체 신청 목록 */
 export async function GET() {
@@ -26,7 +25,7 @@ export async function GET() {
   const { data, error } = await (admin as any)
     .from("shop_applications")
     .select(
-      "id, status, template_id, color_preset_id, font_preset_id, ui_preset_id, cafe24_store_url, cafe24_design_login_id, cafe24_design_login_password, business_name, brand_name, tagline, contact_email, contact_phone, submitted_at, approved_at, published_at, revision_note, admin_note, created_at, updated_at, user_id"
+      "id, status, template_id, color_preset_id, font_preset_id, ui_preset_id, cafe24_store_url, cafe24_design_login_id, cafe24_design_login_password, business_name, brand_name, tagline, contact_email, contact_phone, submitted_at, approved_at, published_at, revision_note, admin_note, created_at, updated_at, user_id, handoff_status, handoff_checklist, cafe24_applied_at, customer_confirmed_at, post_publish_revision_limit, post_publish_revisions_used, revision_cycle_after_publish, last_mail_error"
     )
     .order("created_at", { ascending: false })
     .limit(100);
@@ -55,12 +54,10 @@ export async function GET() {
   }
 
   const rows = (data ?? []).map((row: Record<string, unknown>) => {
-    const sealed = row.cafe24_design_login_password
-      ? String(row.cafe24_design_login_password)
-      : null;
+    const { cafe24_design_login_password: sealed, ...rest } = row;
     return {
-      ...row,
-      cafe24_design_login_password: sealed ? openShopSecret(sealed) : null,
+      ...rest,
+      has_design_password: Boolean(sealed),
       site: sitesByApp[String(row.id)] ?? null,
     };
   });

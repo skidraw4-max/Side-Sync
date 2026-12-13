@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { sealShopSecret } from "@/lib/side-shop/credentials";
+import { notifyShopEvent, saveShopMailResult } from "@/lib/side-shop/mail";
 import {
   getColorPreset,
   isColorPresetId,
@@ -151,6 +153,7 @@ export async function POST(request: Request) {
       .single();
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    await notifySubmitted(String(data.id), fields);
     return NextResponse.json({ data: { id: data.id } });
   }
 
@@ -161,5 +164,16 @@ export async function POST(request: Request) {
     .single();
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  await notifySubmitted(String(data.id), fields);
   return NextResponse.json({ data: { id: data.id } });
+}
+
+async function notifySubmitted(id: string, fields: Record<string, unknown>) {
+  const mail = await notifyShopEvent({
+    event: "submitted",
+    brandName: String(fields.brand_name ?? ""),
+    contactEmail: fields.contact_email ? String(fields.contact_email) : null,
+  });
+  const admin = createAdminClient();
+  if (admin) await saveShopMailResult(admin, id, mail);
 }

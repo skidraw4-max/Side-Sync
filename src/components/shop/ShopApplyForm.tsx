@@ -390,9 +390,10 @@ export function ShopApplyForm({
             <p className="text-xs font-bold text-[#B8D0FF]">Cafe24 디자인 편집 계정 *</p>
             <p className="mt-1 text-xs leading-relaxed text-slate-400">
               운영팀이 카페24 관리자에서 디자인을 직접 수정할 수 있도록,{" "}
-              <strong className="font-semibold text-slate-300">디자인 편집 권한이 있는</strong>{" "}
-              계정을 만들어 ID·비밀번호를 전달해 주세요. (대표 계정 공유보다 전용 운영자 계정
-              권장)
+              <strong className="font-semibold text-slate-300">디자인 편집 전용 부계정</strong>
+              을 만들어 ID·비밀번호를 전달해 주세요. 대표 계정은 공유하지 않습니다. 몰 반영을
+              확인하면 서버에 저장된 비밀번호는 삭제됩니다. 그때 카페24에서도 비밀번호를 변경해
+              주세요.
             </p>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>

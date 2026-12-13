@@ -35,16 +35,17 @@ export async function generateShopSitePreview(
 
   const { data: existing } = await (db as any)
     .from("shop_sites")
-    .select("id, slug")
+    .select("id, slug, status")
     .eq("application_id", application.id)
     .maybeSingle();
 
   if (existing?.id) {
+    const keepPublished = existing.status === "published";
     const { data, error } = await (db as any)
       .from("shop_sites")
       .update({
         template_id: templateId,
-        status: "preview",
+        status: keepPublished ? "published" : "preview",
         preview_token: previewToken,
         content,
         updated_at: now,

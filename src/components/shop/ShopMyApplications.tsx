@@ -13,6 +13,9 @@ interface MyApplication {
   id: string;
   status: string;
   template_id: string | null;
+  color_preset_id: string | null;
+  font_preset_id: string | null;
+  ui_preset_id: string | null;
   cafe24_store_url: string | null;
   business_name: string | null;
   brand_name: string | null;
@@ -22,6 +25,10 @@ interface MyApplication {
   admin_note: string | null;
   submitted_at: string | null;
   created_at: string;
+  handoff_status: string | null;
+  post_publish_revision_limit: number | null;
+  post_publish_revisions_used: number | null;
+  revision_cycle_after_publish: boolean | null;
   site: SiteBrief | null;
 }
 
@@ -43,6 +50,8 @@ export function ShopMyApplications() {
   const [rows, setRows] = useState<MyApplication[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [noteById, setNoteById] = useState<Record<string, string>>({});
 
   const load = useCallback(async () => {
     setError(null);
@@ -57,6 +66,34 @@ export function ShopMyApplications() {
     setRows((payload.data ?? []) as MyApplication[]);
     setLoading(false);
   }, []);
+
+  async function postAction(id: string, path: "confirm" | "revision") {
+    const note = (noteById[id] ?? "").trim();
+    if (path === "revision" && !note) {
+      setError("수정 내용을 입력해 주세요.");
+      return;
+    }
+    setBusyId(id);
+    setError(null);
+    try {
+      const res = await fetch(`/api/shop/my/applications/${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(path === "revision" ? { id, note } : { id }),
+      });
+      const payload = await res.json();
+      if (!res.ok) {
+        setError(payload?.error || "처리에 실패했습니다.");
+        return;
+      }
+      setNoteById((prev) => ({ ...prev, [id]: "" }));
+      await load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "처리 중 오류");
+    } finally {
+      setBusyId(null);
+    }
+  }
 
   useEffect(() => {
     void load();
@@ -126,7 +163,10 @@ export function ShopMyApplications() {
                     </span>
                   </p>
                   <p className="mt-1 text-xs text-slate-400">
-                    {row.business_name || "—"} · {row.template_id || "템플릿 없음"}
+                    {row.business_name || "—"} ·{" "}
+                    {[row.color_preset_id, row.font_preset_id, row.ui_preset_id]
+                      .filter(Boolean)
+                      .join(" / ") || row.template_id || "조합 없음"}
                   </p>
                   {row.tagline ? (
                     <p className="mt-1 text-xs text-slate-500">{row.tagline}</p>
@@ -137,6 +177,28 @@ export function ShopMyApplications() {
                 {row.id.slice(0, 8)}
               </p>
             </div>
+
+            {row.handoff_status === "applied" ? (
+              <div className="mt-3 rounded-xl border border-[#356AE6]/40 bg-[#356AE6]/10 px-3 py-3">
+                <p className="text-xs text-[#D6E4FF]">
+                  카페24에 디자인을 반영했습니다. 몰을 확인한 뒤 아래 버튼을 눌러 주세요.
+                  확인하면 저장된 디자인 비밀번호는 삭제됩니다. 카페24에서도 비밀번호를 변경해 주세요.
+                </p>
+                <button
+                  type="button"
+                  disabled={busyId === row.id}
+                  onClick={() => void postAction(row.id, "confirm")}
+                  className="mt-2 inline-flex min-h-9 items-center justify-center rounded-xl bg-[#356AE6] px-3 text-xs font-semibold text-white hover:bg-[#2B5AD4] disabled:opacity-50"
+                >
+                  몰에 반영된 것을 확인했습니다
+                </button>
+              </div>
+            ) : null}
+            {row.handoff_status === "confirmed" ? (
+              <p className="mt-3 rounded-xl border border-[#16A085]/40 bg-[#16A085]/10 px-3 py-2 text-xs text-emerald-100">
+                몰 반영을 확인했습니다. 카페24 디자인 계정 비밀번호를 변경해 주세요.
+              </p>
+            ) : null}
 
             {row.status === "needs_revision" && row.revision_note ? (
               <p className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-100">
@@ -165,6 +227,35 @@ export function ShopMyApplications() {
                 >
                   수정·재접수
                 </Link>
+              ) : null}
+              {row.status === "published" &&
+              (row.post_publish_revisions_used ?? 0) < (row.post_publish_revision_limit ?? 1) ? (
+                <div className="mt-3 w-full">
+                  <textarea
+                    rows={2}
+                    placeholder="게시 후 수정할 내용"
+                    value={noteById[row.id] ?? ""}
+                    onChange={(e) =>
+                      setNoteById((prev) => ({ ...prev, [row.id]: e.target.value }))
+                    }
+                    className="w-full rounded-xl border border-[#2E425C] bg-[#0F1A2A] px-3 py-2 text-sm text-[#F3F5F8] placeholder:text-slate-500 focus:border-[#356AE6] focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    disabled={busyId === row.id}
+                    onClick={() => void postAction(row.id, "revision")}
+                    className="mt-2 inline-flex min-h-9 items-center justify-center rounded-xl border border-[#2E425C] bg-[#0F1A2A] px-3 text-xs font-semibold text-[#F3F5F8] hover:bg-[#223550] disabled:opacity-50"
+                  >
+                    수정 요청 ({row.post_publish_revisions_used ?? 0}/
+                    {row.post_publish_revision_limit ?? 1})
+                  </button>
+                </div>
+              ) : null}
+              {row.status === "published" &&
+              (row.post_publish_revisions_used ?? 0) >= (row.post_publish_revision_limit ?? 1) ? (
+                <p className="w-full text-xs text-slate-500">
+                  게시 후 무료 수정을 모두 사용했습니다. 추가 수정은 운영팀에 문의해 주세요.
+                </p>
               ) : null}
               {row.cafe24_store_url ? (
                 <a

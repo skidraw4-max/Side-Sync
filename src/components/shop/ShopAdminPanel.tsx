@@ -2,6 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import {
+  parseHandoffChecklist,
+  type ShopHandoffChecklist,
+} from "@/lib/side-shop/handoff";
 
 interface SiteBrief {
   slug: string;
@@ -18,7 +22,7 @@ interface ApplicationListItem {
   ui_preset_id: string | null;
   cafe24_store_url: string | null;
   cafe24_design_login_id: string | null;
-  cafe24_design_login_password: string | null;
+  has_design_password: boolean;
   business_name: string | null;
   brand_name: string | null;
   tagline: string | null;
@@ -27,6 +31,12 @@ interface ApplicationListItem {
   created_at: string;
   revision_note: string | null;
   admin_note: string | null;
+  handoff_status: string | null;
+  handoff_checklist: unknown;
+  post_publish_revision_limit: number | null;
+  post_publish_revisions_used: number | null;
+  revision_cycle_after_publish: boolean | null;
+  last_mail_error: string | null;
   site: SiteBrief | null;
 }
 
@@ -43,6 +53,12 @@ const STATUS_LABEL: Record<string, string> = {
   generation_failed: "생성실패",
 };
 
+const HANDOFF_LABEL: Record<string, string> = {
+  pending: "몰 반영 전",
+  applied: "고객 확인 대기",
+  confirmed: "고객 확인 완료",
+};
+
 /** Side Shop 운영 승인 패널 */
 export function ShopAdminPanel() {
   const [rows, setRows] = useState<ApplicationListItem[]>([]);
@@ -50,7 +66,7 @@ export function ShopAdminPanel() {
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [noteById, setNoteById] = useState<Record<string, string>>({});
-  const [revealPw, setRevealPw] = useState<Record<string, boolean>>({});
+  const [revealedPw, setRevealedPw] = useState<Record<string, string>>({});
 
   const load = useCallback(async () => {
     setError(null);
@@ -72,7 +88,16 @@ export function ShopAdminPanel() {
 
   async function runAction(
     id: string,
-    action: "in_review" | "approve" | "needs_revision" | "reject" | "publish"
+    action:
+      | "in_review"
+      | "approve"
+      | "needs_revision"
+      | "reject"
+      | "publish"
+      | "discard_credential"
+      | "save_checklist"
+      | "mark_applied",
+    extra?: Record<string, unknown>
   ) {
     const note = (noteById[id] ?? "").trim();
     if ((action === "needs_revision" || action === "reject") && !note) {
@@ -90,6 +115,7 @@ export function ShopAdminPanel() {
           action,
           revision_note: note,
           admin_note: note,
+          ...extra,
         }),
       });
       const payload = await res.json();
@@ -97,9 +123,36 @@ export function ShopAdminPanel() {
         setError(payload?.error || "처리에 실패했습니다.");
         return;
       }
+      if (action === "discard_credential") {
+        setRevealedPw((prev) => {
+          const next = { ...prev };
+          delete next[id];
+          return next;
+        });
+      }
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "처리 중 오류");
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function revealPassword(id: string) {
+    setBusyId(id);
+    setError(null);
+    try {
+      const res = await fetch(`/api/shop/applications/${id}/credential-reveal`, {
+        method: "POST",
+      });
+      const payload = await res.json();
+      if (!res.ok) {
+        setError(payload?.error || "비밀번호를 열람하지 못했습니다.");
+        return;
+      }
+      setRevealedPw((prev) => ({ ...prev, [id]: String(payload.data?.password ?? "") }));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "열람 중 오류");
     } finally {
       setBusyId(null);
     }
@@ -131,6 +184,9 @@ export function ShopAdminPanel() {
                 : row.site?.slug
                   ? `/shop/s/${row.site.slug}`
                   : null;
+            const used = row.post_publish_revisions_used ?? 0;
+            const limit = row.post_publish_revision_limit ?? 1;
+            const handoff = row.handoff_status ?? "pending";
 
             return (
               <li
@@ -144,6 +200,9 @@ export function ShopAdminPanel() {
                       <span className="ml-2 text-xs font-semibold text-[#356AE6]">
                         {STATUS_LABEL[row.status] ?? row.status}
                       </span>
+                      <span className="ml-2 text-xs font-semibold text-slate-400">
+                        {HANDOFF_LABEL[handoff] ?? handoff}
+                      </span>
                     </p>
                     <p className="mt-1 text-xs text-slate-400">
                       {row.business_name || "—"} ·{" "}
@@ -151,6 +210,10 @@ export function ShopAdminPanel() {
                         .filter(Boolean)
                         .join(" / ") || row.template_id || "조합 없음"}{" "}
                       · {row.contact_email || "이메일 없음"}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-500">
+                      게시 후 수정 {used}/{limit}
+                      {row.revision_cycle_after_publish ? " · 수정 진행 중" : ""}
                     </p>
                     {row.tagline ? (
                       <p className="mt-1 text-xs text-slate-500">{row.tagline}</p>
@@ -174,27 +237,36 @@ export function ShopAdminPanel() {
                         <p className="mt-1 flex flex-wrap items-center gap-2">
                           <span className="text-slate-500">PW</span>
                           <span className="font-mono">
-                            {revealPw[row.id]
-                              ? row.cafe24_design_login_password || "(없음)"
-                              : "••••••••"}
+                            {revealedPw[row.id] || (row.has_design_password ? "••••••••" : "폐기됨")}
                           </span>
-                          <button
-                            type="button"
-                            className="text-[#356AE6] hover:underline"
-                            onClick={() =>
-                              setRevealPw((prev) => ({
-                                ...prev,
-                                [row.id]: !prev[row.id],
-                              }))
-                            }
-                          >
-                            {revealPw[row.id] ? "숨기기" : "보기"}
-                          </button>
+                          {row.has_design_password ? (
+                            <>
+                              <button
+                                type="button"
+                                disabled={busy}
+                                className="text-[#356AE6] hover:underline disabled:opacity-50"
+                                onClick={() => void revealPassword(row.id)}
+                              >
+                                보기
+                              </button>
+                              <button
+                                type="button"
+                                disabled={busy}
+                                className="text-amber-200 hover:underline disabled:opacity-50"
+                                onClick={() => void runAction(row.id, "discard_credential")}
+                              >
+                                폐기
+                              </button>
+                            </>
+                          ) : null}
                         </p>
                       </div>
                     ) : (
                       <p className="mt-2 text-xs text-amber-200/80">디자인 계정 미입력</p>
                     )}
+                    {row.last_mail_error ? (
+                      <p className="mt-2 text-xs text-amber-200/90">메일: {row.last_mail_error}</p>
+                    ) : null}
                   </div>
                   {previewHref ? (
                     <Link
@@ -205,6 +277,13 @@ export function ShopAdminPanel() {
                     </Link>
                   ) : null}
                 </div>
+
+                <HandoffEditor
+                  initial={parseHandoffChecklist(row.handoff_checklist)}
+                  handoffStatus={handoff}
+                  busy={busy}
+                  onRun={(action, checklist) => void runAction(row.id, action, { checklist })}
+                />
 
                 <textarea
                   rows={2}
@@ -249,6 +328,66 @@ export function ShopAdminPanel() {
           })}
         </ul>
       )}
+    </div>
+  );
+}
+
+function HandoffEditor({
+  initial,
+  handoffStatus,
+  busy,
+  onRun,
+}: {
+  initial: ShopHandoffChecklist;
+  handoffStatus: string;
+  busy: boolean;
+  onRun: (action: "save_checklist" | "mark_applied", checklist: ShopHandoffChecklist) => void;
+}) {
+  const [checks, setChecks] = useState(initial);
+
+  useEffect(() => {
+    setChecks({ login: initial.login, main: initial.main, brand: initial.brand });
+  }, [initial.login, initial.main, initial.brand]);
+
+  const items: { key: keyof ShopHandoffChecklist; label: string }[] = [
+    { key: "login", label: "계정 로그인" },
+    { key: "main", label: "메인 교체" },
+    { key: "brand", label: "로고·색 확인" },
+  ];
+  const complete = checks.login && checks.main && checks.brand;
+
+  return (
+    <div className="mt-4 rounded-xl border border-[#2E425C] bg-[#14263D] px-3 py-3">
+      <p className="text-xs font-semibold text-[#F3F5F8]">카페24 반영 체크</p>
+      <div className="mt-2 flex flex-wrap gap-3">
+        {items.map((item) => (
+          <label key={item.key} className="inline-flex items-center gap-2 text-xs text-slate-300">
+            <input
+              type="checkbox"
+              checked={checks[item.key]}
+              disabled={busy || handoffStatus === "confirmed"}
+              onChange={(e) =>
+                setChecks((prev) => ({ ...prev, [item.key]: e.target.checked }))
+              }
+              className="h-4 w-4 rounded border-[#2E425C]"
+            />
+            {item.label}
+          </label>
+        ))}
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <ActionBtn
+          disabled={busy || handoffStatus === "confirmed"}
+          onClick={() => onRun("save_checklist", checks)}
+          label="체크 저장"
+        />
+        <ActionBtn
+          disabled={busy || !complete || handoffStatus !== "pending"}
+          primary
+          onClick={() => onRun("mark_applied", checks)}
+          label="몰 반영 완료"
+        />
+      </div>
     </div>
   );
 }
