@@ -334,8 +334,7 @@ export default function ProjectDetailStitch({
       <div className="relative">
         {/* Top gradient banner */}
         <div
-          className="absolute left-0 right-0 top-0 h-32 -z-10 rounded-b-2xl bg-gradient-to-r from-blue-900 via-indigo-800 to-amber-900/40"
-          style={{ background: "linear-gradient(90deg, #1e3a8a 0%, #4338ca 40%, #b45309 100%)" }}
+          className="absolute left-0 right-0 top-0 h-32 -z-10 rounded-b-2xl bg-[#14263D]"
         />
 
         <main className="px-6 pb-16 pt-8 md:px-12 lg:px-24">
@@ -372,7 +371,7 @@ export default function ProjectDetailStitch({
                           className="h-12 w-12 rounded-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gray-200 text-base font-semibold text-slate-400">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#223550] text-base font-semibold text-slate-400">
                           {teamLeader.name[0]?.toUpperCase() ?? "?"}
                         </div>
                       )}
@@ -449,7 +448,7 @@ export default function ProjectDetailStitch({
                           </div>
                         )}
                         {m.icon === "lock" && (
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-200">
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#223550]">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="gray" strokeWidth="2">
                               <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                               <path d="M7 11V7a5 5 0 0 1 10 0v4" />
@@ -485,7 +484,7 @@ export default function ProjectDetailStitch({
                           {m.avatarUrl ? (
                             <img src={m.avatarUrl} alt="" className="h-10 w-10 rounded-full object-cover" />
                           ) : (
-                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 text-sm font-medium text-slate-400">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#223550] text-sm font-medium text-slate-400">
                               {m.name[0]?.toUpperCase() ?? "?"}
                             </div>
                           )}
@@ -531,7 +530,7 @@ export default function ProjectDetailStitch({
                             className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                               isJoined
                                 ? "bg-[#356AE6] text-white"
-                                : "border border-gray-300 bg-[#1A2B42] text-slate-300"
+                                : "border border-[#2E425C] bg-[#1A2B42] text-slate-300"
                             }`}
                           >
                             {status}
@@ -582,7 +581,7 @@ export default function ProjectDetailStitch({
 
                 {/* 참여 CTA: 모집 현황·프로젝트 정보 카드 아래 (비리더) */}
                 {!isLeader && (
-                  <div className="rounded-xl border border-[#356AE6]/15 bg-gradient-to-b from-white to-blue-50/40 p-6 shadow-md">
+                  <div className="rounded-xl border border-[#2E425C] bg-[#1A2B42] p-6 shadow-md">
                     <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
                       참여
                     </h3>
@@ -657,7 +656,7 @@ export default function ProjectDetailStitch({
                     <li
                       key={slot.role}
                       className={`rounded-xl border px-4 py-4 ${
-                        isFull ? "border-emerald-200 bg-emerald-50/60" : "border-[#2E425C] bg-[#223550]/80"
+                        isFull ? "border-[#16A085]/40 bg-[#16A085]/10" : "border-[#2E425C] bg-[#223550]/80"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -679,7 +678,7 @@ export default function ProjectDetailStitch({
                         </span>
                         <span>
                           {PROJECT.positionStatusPendingApply}{" "}
-                          <strong className="text-amber-800">{pending}</strong>
+                          <strong className="text-amber-300">{pending}</strong>
                         </span>
                         <span>
                           {PROJECT.positionStatusCapacity}{" "}
@@ -697,7 +696,7 @@ export default function ProjectDetailStitch({
 
       {/* 비리더 하단 고정 CTA */}
       {!isLeader && (
-        <div className="sticky bottom-0 z-20 border-t border-[#2E425C] bg-white/95 px-6 py-4 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] backdrop-blur-sm md:px-12 lg:px-24">
+        <div className="sticky bottom-16 z-20 border-t border-[#2E425C] bg-[#1A2B42]/95 px-6 py-4 shadow-[0_-4px_20px_rgba(0,0,0,0.25)] backdrop-blur-sm md:bottom-0 md:px-12 lg:px-24">
           <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-slate-400">
               {showMemberWorkspace

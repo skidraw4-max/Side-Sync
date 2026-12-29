@@ -39,6 +39,12 @@ const FALLBACK_PROJECTS: ProjectWithId[] = DEMO_PROJECTS.map((p, i) => ({
   recruitmentState: FALLBACK_RECRUITMENT[i % FALLBACK_RECRUITMENT.length],
 }));
 
+/** 프로덕션에서는 샘플 프로젝트를 실데이터처럼 보여 주지 않음 */
+function demoFallbackProjects(): ProjectWithId[] {
+  if (process.env.NODE_ENV === "production") return [];
+  return FALLBACK_PROJECTS;
+}
+
 type RowMinimal = Pick<
   Database["public"]["Tables"]["projects"]["Row"],
   | "id"
@@ -130,8 +136,9 @@ async function fetchProjects(searchQuery?: string): Promise<ProjectWithId[]> {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY !== "placeholder-key";
 
   if (!isConfigured) {
-    if (tokens.length === 0) return FALLBACK_PROJECTS;
-    const filtered = FALLBACK_PROJECTS.filter((p) =>
+    const fallback = demoFallbackProjects();
+    if (tokens.length === 0) return fallback;
+    const filtered = fallback.filter((p) =>
       projectMatchesSearchTokens(
         {
           title: p.title,
@@ -155,7 +162,7 @@ async function fetchProjects(searchQuery?: string): Promise<ProjectWithId[]> {
     if (tokens.length === 0) {
       const rows = await fetchAllProjectsRows(supabase);
       if (rows.length === 0) {
-        return FALLBACK_PROJECTS;
+        return demoFallbackProjects();
       }
       const leaderMap = await fetchLeaderMannerMapForProjectCards(
         supabase,
@@ -194,7 +201,7 @@ async function fetchProjects(searchQuery?: string): Promise<ProjectWithId[]> {
     );
   } catch (e) {
     console.warn("[useProjects] fetchProjects 실패:", e);
-    if (tokens.length === 0) return FALLBACK_PROJECTS;
+    if (tokens.length === 0) return demoFallbackProjects();
     return [];
   }
 }

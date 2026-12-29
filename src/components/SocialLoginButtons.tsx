@@ -5,12 +5,25 @@ import { createClient } from "@/lib/supabase/client";
 import { AUTH, COMMON } from "@/lib/constants/contents";
 import { getOAuthRedirectOrigin } from "@/lib/public-site-url";
 import { isLikelyInAppBrowserBlockingGoogleOAuth } from "@/lib/in-app-browser";
+import { safeInternalPath } from "@/lib/safe-internal-path";
 
 interface SocialLoginButtonsProps {
   className?: string;
+  /** 로그인·가입 후 돌아갈 내부 경로 */
+  redirectTo?: string;
 }
 
-export default function SocialLoginButtons({ className = "mt-8" }: SocialLoginButtonsProps) {
+function oauthCallbackUrl(redirectTo?: string): string {
+  const callback = new URL(`${getOAuthRedirectOrigin()}/auth/callback`);
+  const next = safeInternalPath(redirectTo, "");
+  if (next) callback.searchParams.set("next", next);
+  return callback.toString();
+}
+
+export default function SocialLoginButtons({
+  className = "mt-8",
+  redirectTo,
+}: SocialLoginButtonsProps) {
   const [isLoading, setIsLoading] = useState<string | null>(null);
   const [showInAppModal, setShowInAppModal] = useState(false);
   const [copyDone, setCopyDone] = useState(false);
@@ -24,7 +37,7 @@ export default function SocialLoginButtons({ className = "mt-8" }: SocialLoginBu
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${getOAuthRedirectOrigin()}/auth/callback`,
+          redirectTo: oauthCallbackUrl(redirectTo),
         },
       });
       if (error) {
@@ -38,7 +51,7 @@ export default function SocialLoginButtons({ className = "mt-8" }: SocialLoginBu
     } catch {
       setIsLoading(null);
     }
-  }, []);
+  }, [redirectTo]);
 
   const handleGoogleSignIn = async () => {
     if (inAppLikely) {
@@ -91,7 +104,7 @@ export default function SocialLoginButtons({ className = "mt-8" }: SocialLoginBu
         </p>
       ) : null}
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4">
         <button
           type="button"
           onClick={handleGoogleSignIn}
@@ -117,16 +130,6 @@ export default function SocialLoginButtons({ className = "mt-8" }: SocialLoginBu
             />
           </svg>
           {isLoading === "google" ? "연결 중..." : "Google"}
-        </button>
-        <button
-          type="button"
-          disabled
-          className="flex cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-[#03C75A] py-3 text-sm font-medium text-white opacity-60"
-        >
-          <span className="flex h-5 w-5 items-center justify-center rounded bg-[#1A2B42] font-bold text-[#03C75A] text-xs">
-            N
-          </span>
-          Naver (준비 중)
         </button>
       </div>
 

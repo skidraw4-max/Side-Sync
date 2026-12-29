@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ShopBottomNav from "@/components/shop/ShopBottomNav";
 import { SIDE_SHOP_ORIGIN, SIDE_SYNC_ORIGIN } from "@/lib/side-shop/constants";
 
 export const metadata: Metadata = {
@@ -35,12 +36,14 @@ export const metadata: Metadata = {
 export default function ShopLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-[#0F1A2A] text-[#F3F5F8]">
+      {/* 메인 앱 하단탭은 shop에서 /explore 등이 404가 되므로 숨김 */}
+      <style>{`nav[data-main-bottom-nav]{display:none !important}`}</style>
       <header className="border-b border-[#2E425C] bg-[#1A2B42]">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 md:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-6 lg:px-8">
           <Link href="/shop" className="text-base font-bold tracking-tight">
             Side Shop
           </Link>
-          <nav className="flex items-center gap-4 text-sm">
+          <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
             <Link href="/shop/templates" className="text-slate-400 hover:text-[#F3F5F8]">
               템플릿
             </Link>
@@ -55,7 +58,7 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <Link
               href={`${SIDE_SYNC_ORIGIN}/shop/admin`}
-              className="text-slate-500 hover:text-slate-300"
+              className="hidden text-slate-500 hover:text-slate-300 sm:inline"
             >
               운영
             </Link>
@@ -69,6 +72,7 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
         </div>
       </header>
       <main>{children}</main>
+      <ShopBottomNav />
       <footer className="border-t border-[#2E425C] bg-[#1A2B42] px-4 py-8 md:px-6 lg:px-8">
         <div className="mx-auto max-w-[1200px] text-sm text-slate-400">
           <p className="font-semibold text-[#F3F5F8]">Side Shop</p>

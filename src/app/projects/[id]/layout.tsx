@@ -22,6 +22,15 @@ export async function generateMetadata({
       description:
         demo.description.length > 155 ? `${demo.description.slice(0, 152)}…` : demo.description,
       alternates: { canonical: `/projects/${id}` },
+      openGraph: {
+        title: `${demo.title} | Side-Sync`,
+        description:
+          demo.description.length > 155 ? `${demo.description.slice(0, 152)}…` : demo.description,
+        url: `https://sidesync.io/projects/${id}`,
+        siteName: "Side-Sync",
+        locale: "ko_KR",
+        images: [{ url: "/images/og-image.png" }],
+      },
     };
   }
   const supabase = await createClient();
@@ -43,6 +52,20 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: `/projects/${id}` },
+    openGraph: {
+      title: `${title} | Side-Sync`,
+      description,
+      url: `https://sidesync.io/projects/${id}`,
+      siteName: "Side-Sync",
+      locale: "ko_KR",
+      images: [{ url: "/images/og-image.png" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | Side-Sync`,
+      description,
+      images: ["/images/og-image.png"],
+    },
     // 존재하지 않는 프로젝트는 색인하지 않음
     ...(p ? {} : { robots: { index: false, follow: false } }),
   };

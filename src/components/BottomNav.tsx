@@ -56,13 +56,20 @@ const NAV_ITEMS = [
 export default function BottomNav() {
   const pathname = usePathname();
 
+  if (pathname === "/shop" || pathname.startsWith("/shop/")) {
+    return null;
+  }
+
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
   };
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 flex h-16 items-center justify-around border-t border-[#2E425C] bg-[#1A2B42] px-2 pb-safe md:hidden">
+    <nav
+      data-main-bottom-nav
+      className="fixed bottom-0 left-0 right-0 z-40 flex h-16 items-center justify-around border-t border-[#2E425C] bg-[#1A2B42] px-2 pb-safe md:hidden"
+    >
       {NAV_ITEMS.map((item) => {
         if (item.isAdd) {
           return (

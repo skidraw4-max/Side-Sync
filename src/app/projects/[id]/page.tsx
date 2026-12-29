@@ -41,7 +41,7 @@ export default async function ProjectDetailPage({ params, searchParams }: Projec
       { label: "Public Beta", percent: 0, icon: "lock" as const },
     ];
     return (
-      <div className="min-h-screen bg-[#F9FAFB]">
+      <div className="min-h-screen bg-[#0F1A2A]">
         <div className="page-content-scale">
         <div className="border-b border-amber-200 bg-amber-50 px-6 py-2.5 text-center text-sm text-amber-900 md:px-12 lg:px-24">
           <span className="font-medium">샘플 프로젝트</span>
@@ -214,7 +214,7 @@ export default async function ProjectDetailPage({ params, searchParams }: Projec
       : defaultMilestones;
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB]">
+    <div className="min-h-screen bg-[#0F1A2A]">
       <div className="page-content-scale">
       {isLeader && (
         <div className="flex items-center justify-between gap-4 bg-[#356AE6] px-6 py-3 md:px-12 lg:px-24">

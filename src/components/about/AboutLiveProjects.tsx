@@ -58,7 +58,7 @@ function EcosystemCard({
           )}
         </div>
         <span className="mt-4 flex w-full items-center justify-center rounded-lg bg-[#356AE6] py-2.5 text-sm font-semibold text-white shadow-md transition group-hover:bg-blue-700">
-          Side-Sync에 지원하기
+          {closed ? "상세 보기" : "Side-Sync에 지원하기"}
         </span>
       </div>
     </Link>
@@ -68,7 +68,9 @@ function EcosystemCard({
 export default function AboutLiveProjects() {
   const { data: projects, isLoading, isError, error } = useProjects("");
 
-  const list = (projects ?? []).slice(0, 6);
+  const list = (projects ?? [])
+    .filter((p) => p.recruitmentState === "recruiting" || p.recruitmentState === "urgent")
+    .slice(0, 6);
 
   return (
     <section
@@ -82,10 +84,10 @@ export default function AboutLiveProjects() {
               id="about-live-projects-heading"
               className="text-2xl font-bold tracking-tight text-[#F3F5F8] md:text-3xl"
             >
-              Live Ecosystem Projects
+              지금 모집 중인 프로젝트
             </h2>
             <p className="mt-1 text-sm text-gray-500 md:text-base">
-              지금 모집 중인 프로젝트를 확인하고 팀에 합류해 보세요.
+              모집 중인 프로젝트를 확인하고 팀에 합류해 보세요.
             </p>
           </div>
           <Link

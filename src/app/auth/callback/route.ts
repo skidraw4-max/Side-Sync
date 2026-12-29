@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createRouteHandlerClient } from "@/lib/supabase/server";
 import { getPublicSiteOriginFromRequest } from "@/lib/public-site-url";
+import { safeInternalPath } from "@/lib/safe-internal-path";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -8,10 +9,7 @@ export async function GET(request: Request) {
   const code = searchParams.get("code");
   const oauthError = searchParams.get("error");
   const oauthErrorDescription = searchParams.get("error_description");
-  let next = searchParams.get("next") ?? "/projects";
-  if (!next.startsWith("/")) {
-    next = "/projects";
-  }
+  const next = safeInternalPath(searchParams.get("next"));
 
   if (oauthError) {
     const detail = oauthErrorDescription

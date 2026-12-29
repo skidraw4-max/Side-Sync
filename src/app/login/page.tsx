@@ -38,14 +38,14 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           <LoginForm redirectTo={afterLogin} />
 
           <div className="mt-8 flex items-center gap-4">
-            <div className="h-px flex-1 bg-gray-200" />
+            <div className="h-px flex-1 bg-[#2E425C]" />
             <span className="text-xs font-medium tracking-wide text-gray-500">
               또는 다음으로 로그인
             </span>
-            <div className="h-px flex-1 bg-gray-200" />
+            <div className="h-px flex-1 bg-[#2E425C]" />
           </div>
 
-          <SocialLoginButtons />
+          <SocialLoginButtons redirectTo={afterLogin} />
 
           <p className="mt-8 text-center text-sm text-slate-400">
             아직 계정이 없으신가요?{" "}

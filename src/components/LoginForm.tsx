@@ -4,11 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-
-function safeInternalPath(path: string | undefined): string {
-  if (!path || !path.startsWith("/") || path.startsWith("//")) return "/projects";
-  return path;
-}
+import { safeInternalPath } from "@/lib/safe-internal-path";
 
 export default function LoginForm({ redirectTo }: { redirectTo?: string }) {
   const router = useRouter();

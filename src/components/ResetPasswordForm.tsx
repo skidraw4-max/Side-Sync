@@ -49,45 +49,47 @@ export default function ResetPasswordForm() {
         return;
       }
 
-      const { data: first } = await supabase.auth.getSession();
-      if (cancelled) return;
-      if (first.session) {
-        markReady();
-        return;
-      }
+      const hash = window.location.hash;
+      const isRecoveryHash = hash.includes("type=recovery");
 
       const { data: subData } = supabase.auth.onAuthStateChange((event, session) => {
         if (cancelled || !session) return;
         if (event === "PASSWORD_RECOVERY") {
           markReady();
         }
-        if (event === "SIGNED_IN") {
-          const hash = window.location.hash;
-          if (hash.includes("type=recovery")) {
-            markReady();
-          }
+        if (event === "SIGNED_IN" && window.location.hash.includes("type=recovery")) {
+          markReady();
         }
       });
       subRef.current = subData.subscription;
 
       await new Promise((r) => setTimeout(r, 2000));
       if (cancelled || doneRef.current) return;
-      const { data: second } = await supabase.auth.getSession();
-      if (second.session) {
-        markReady();
-        return;
+      if (isRecoveryHash) {
+        const { data: second } = await supabase.auth.getSession();
+        if (second.session) {
+          markReady();
+          return;
+        }
       }
 
       await new Promise((r) => setTimeout(r, 2000));
       if (cancelled || doneRef.current) return;
-      const { data: third } = await supabase.auth.getSession();
-      if (third.session) {
-        markReady();
-        return;
+      if (isRecoveryHash) {
+        const { data: third } = await supabase.auth.getSession();
+        if (third.session) {
+          markReady();
+          return;
+        }
       }
 
       if (!cancelled && !doneRef.current) {
-        setFatal("유효하지 않거나 만료된 링크입니다. 비밀번호 찾기를 다시 시도해 주세요.");
+        const { data: existing } = await supabase.auth.getSession();
+        setFatal(
+          existing.session
+            ? "이 페이지는 메일로 받은 재설정 링크로만 이용할 수 있습니다. 비밀번호를 바꾸려면 비밀번호 찾기를 이용해 주세요."
+            : "유효하지 않거나 만료된 링크입니다. 비밀번호 찾기를 다시 시도해 주세요."
+        );
         setChecking(false);
         subRef.current?.unsubscribe();
         subRef.current = null;

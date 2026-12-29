@@ -12,7 +12,14 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function SignupPage() {
+type SignupPageProps = {
+  searchParams: Promise<{ next?: string; redirectTo?: string }>;
+};
+
+export default async function SignupPage({ searchParams }: SignupPageProps) {
+  const { next, redirectTo } = await searchParams;
+  const afterSignup = next || redirectTo;
+
   return (
     <div className="min-h-screen bg-[#223550]">
       <Header />
@@ -26,14 +33,14 @@ export default function SignupPage() {
           <SignupForm />
 
           <div className="mt-8 flex items-center gap-4">
-            <div className="h-px flex-1 bg-gray-200" />
+            <div className="h-px flex-1 bg-[#2E425C]" />
             <span className="text-xs font-medium tracking-wide text-gray-500">
               또는 다음으로 가입
             </span>
-            <div className="h-px flex-1 bg-gray-200" />
+            <div className="h-px flex-1 bg-[#2E425C]" />
           </div>
 
-          <SocialLoginButtons />
+          <SocialLoginButtons redirectTo={afterSignup} />
 
           <p className="mt-8 text-center text-sm text-slate-400">
             이미 계정이 있으신가요?{" "}
