@@ -2,9 +2,9 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import ProjectCard from "@/components/ProjectCard";
+import ExploreProjectCard from "@/components/explore/ExploreProjectCard";
+import ExploreProjectCardSkeleton from "@/components/explore/ExploreProjectCardSkeleton";
 import EmptyState from "@/components/EmptyState";
-import { ProjectCardSkeleton } from "@/components/Skeleton";
 import { useProjects, type ProjectWithId } from "@/hooks/useProjects";
 import type { ProjectRecruitmentState } from "@/lib/project-recruitment-state";
 import { cn } from "@/lib/cn";
@@ -61,14 +61,14 @@ export default function ExploreProjects() {
   const hasClientFilter = statusFilter !== "all" || techFilter !== null;
 
   return (
-    <section className="px-4 py-2 md:px-6 lg:px-8" aria-labelledby="explore-heading">
+    <section className="px-4 pb-2 pt-1 md:px-6 lg:px-8" aria-labelledby="explore-heading">
       <div className="mx-auto max-w-[1200px]">
-        <div className="mb-6 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0 flex-1">
             <h1 id="explore-heading" className="text-2xl font-bold tracking-tight text-[#F3F5F8] md:text-[1.75rem]">
               프로젝트 탐색
             </h1>
-            <p className="mt-1.5 max-w-2xl text-sm text-slate-400">
+            <p className="mt-1 max-w-2xl text-sm text-slate-400">
               본업을 유지하면서 사이드 프로젝트를 찾고, 함께할 사람을 모집하세요.
             </p>
           </div>
@@ -80,7 +80,7 @@ export default function ExploreProjects() {
           </Link>
         </div>
 
-        <div className="mb-6 flex flex-col gap-3">
+        <div className="mb-4 flex flex-col gap-2.5">
           <label className="sr-only" htmlFor="explore-project-search">
             프로젝트 검색
           </label>
@@ -163,9 +163,9 @@ export default function ExploreProjects() {
         </div>
 
         {isLoading && (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <ProjectCardSkeleton key={i} />
+              <ExploreProjectCardSkeleton key={i} />
             ))}
           </div>
         )}
@@ -180,16 +180,15 @@ export default function ExploreProjects() {
         )}
 
         {!isLoading && !isError && filtered.length > 0 && (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((project) => (
-              <ProjectCard
+              <ExploreProjectCard
                 key={project.id}
                 id={project.id}
                 title={project.title}
                 techStack={project.techStack}
                 mannerTemperature={project.mannerTemperature}
                 description={project.description}
-                gradient={project.gradient}
                 recruitmentState={project.recruitmentState}
                 recruitmentRoles={project.recruitmentRoles}
                 durationMonths={project.durationMonths}
